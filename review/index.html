@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NXS clip review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sometype+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working desk for one reviewer, terse and fast
+   IDEA: a tape log sheet, one row per clip, stamped OK or REDO
+   PICTURE: the vertical clips themselves, side by side
+   COLOUR and TYPE: NXS black, Audiotool cyan for OK, amber for redo; ES Build heads, Sometype Mono body
+   LAYOUT: fixed head with filters and Play all, then a grid of clip columns */
+@font-face{font-family:"ES Build";src:url(esbuild-bold.otf) format("opentype");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--bg:#121116;--bg2:#1b1a21;--line:#2c2b33;--ink:#ecebf0;--dim:#8d8b96;--cy:#28e5ff;--am:#ffb02e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Sometype Mono",ui-monospace,monospace;overflow-x:clip}
+h1,h2,.big{font-family:"ES Build","Sometype Mono",sans-serif;font-weight:700;margin:0;line-height:1.05}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--bg2);border-radius:2px}
+button:hover{border-color:var(--dim)}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+a{color:var(--cy)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:14px max(4vw,14px)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.top h1{font-size:clamp(26px,4vw,40px);margin-right:auto}
+.top h1 span{color:var(--cy)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tabs button{padding:0 12px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs b{font-weight:500;opacity:.65;margin-left:6px}
+.play{background:var(--cy);color:#061318;border-color:var(--cy);font-weight:700}
+.meter{display:flex;height:6px;margin-top:12px;background:var(--line)}
+.meter i{display:block;height:100%}
+main{padding:20px max(4vw,14px) 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:34px 22px}
+.clip{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.clip .hd{display:flex;align-items:baseline;gap:10px}
+.clip h2{font-size:24px}
+.by{color:var(--dim)}
+.st{margin-left:auto;font-size:13px;white-space:nowrap}
+.st.approved{color:var(--cy)}.st.changes{color:var(--am)}.st.review{color:var(--dim)}
+.vid{position:relative;aspect-ratio:9/16;background:#000;max-height:72vh;margin-inline:auto;width:100%}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.meta{font-size:13px;color:var(--dim)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.ok{flex:1}
+.ok[aria-pressed=true]{background:var(--cy);color:#061318;border-color:var(--cy)}
+textarea{width:100%;font-size:16px;background:var(--bg2);border:1px solid var(--line);padding:10px;border-radius:2px;resize:vertical}
+.cap{min-height:150px;font-size:14px}
+.notes{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.note{padding:8px 10px;background:var(--bg2);white-space:pre-wrap;overflow-wrap:anywhere}
+.note.claude{border-left:0;background:#0f2226}
+.note small{display:block;color:var(--dim);font-size:13px}
+details summary{cursor:pointer;color:var(--dim);font-size:13px;min-height:28px}
+.empty{color:var(--dim);padding:40px 0}
+.flash{color:var(--cy);font-size:13px;min-height:1em}
+#pa{position:fixed;inset:0;z-index:20;background:#08080b;display:none;grid-template-rows:auto minmax(0,1fr) auto;padding:max(10px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+#pa.on{display:grid}
+#pa .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:8px}
+#pa .bar .big{font-size:26px;margin-right:auto}
+#pa video{width:100%;height:100%;object-fit:contain;background:#000}
+#pa .ctl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding-top:8px}
+#pa .ctl textarea{grid-column:1/-1;min-height:60px}
+.snd{border:1px solid var(--line);padding:10px;display:flex;flex-direction:column;gap:8px}
+.snd summary{color:var(--ink);font-size:14px}
+.snd label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--dim)}
+.snd select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg2);border:1px solid var(--line);min-height:44px;padding:0 8px;border-radius:2px;width:100%}
+.sw{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink)}
+.sw input{width:22px;height:22px;accent-color:var(--cy)}
+.st.rerender{color:var(--cy)}
+.status{position:fixed;right:10px;bottom:8px;font-size:13px;color:var(--dim)}
+@media(max-width:600px){.top h1{font-size:26px}.clip h2{font-size:22px}#pa .ctl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <h1>NXS DEVICES <span>clip review</span></h1>
+  <button class="play" id="playall">Play all</button>
+ </div>
+ <div class="tabs" id="tabs"></div>
+ <div class="meter" id="meter" aria-hidden="true"></div>
+</header>
+<main>
+ <p class="flash" id="flash">Loading clips</p>
+ <div class="grid" id="grid"></div>
+</main>
+<div id="pa" role="dialog" aria-label="Play all">
+ <div class="bar"><span class="big" id="paname"></span><span class="by" id="pacount"></span><button id="paclose">Close</button></div>
+ <video id="pav" playsinline controls></video>
+ <div class="ctl">
+  <button id="paprev">Previous</button>
+  <button id="paok" class="ok">Approve</button>
+  <button id="pach">Request change</button>
+  <button id="panext">Next</button>
+  <textarea id="patx" placeholder="What should change in this clip?"></textarea>
+ </div>
+</div>
+<div class="status">v1.3</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LBL={review:'To review',changes:'Changes requested',rerender:'Re-render queued',approved:'Approved'};
+const MIDI=[['keys','Keys (Synthetic Tremolo)'],['lead','Lead (Eighty Vibes)'],['arp','Arp (Cased)'],['calling','Synth (Calling)'],['salvation','Pluck (Salvation)'],['within','Synth (Within)'],['bass','Bass (Renegade)'],['organ','Organ (Lofi Vinyl)'],['drums','Drum pattern'],['kick','Kick pattern']];
+const LOOPS=['vp_mix','vp_1','vp_2','vp_3','vp_4','vp_5'];
+const LOOPN={vp_mix:'Valley Pilgrim (all stems)',vp_1:'Valley Pilgrim stem 1',vp_2:'Valley Pilgrim stem 2',vp_3:'Valley Pilgrim stem 3',vp_4:'Valley Pilgrim stem 4',vp_5:'Valley Pilgrim stem 5'};
+const opt=(v,l,sel)=>`<option value="${esc(v)}"${String(v)===String(sel)?' selected':''}>${esc(l)}</option>`;
+let clips=[],state={},filter='review',db=null,paList=[],paI=0;
+try{filter=localStorage.getItem('nxsf')||'review'}catch(e){}
+
+const st=id=>state[id]||{};
+const status=id=>st(id).status||'review';
+const visible=()=>clips.filter(c=>filter==='all'||status(c.id)===filter);
+const fmt=t=>{const d=new Date(t);return d.toLocaleDateString(undefined,{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'})};
+
+function tabs(){
+  const n={review:0,changes:0,rerender:0,approved:0};clips.forEach(c=>n[status(c.id)]++);
+  const keys=['review','changes','rerender','approved','all'];
+  $('#tabs').innerHTML=keys.map(k=>`<button data-f="${k}" aria-pressed="${k===filter}">${k==='all'?'All':LBL[k]}<b>${k==='all'?clips.length:n[k]}</b></button>`).join('');
+  const tot=clips.length||1;
+  $('#meter').innerHTML=`<i style="width:${n.approved/tot*100}%;background:var(--cy)"></i><i style="width:${n.changes/tot*100}%;background:var(--am)"></i>`;
+}
+
+function card(c){
+  const s=st(c.id),stt=status(c.id),notes=s.notes||[];
+  return `<article class="clip" id="c-${esc(c.id)}" data-id="${esc(c.id)}">
+   <div class="hd"><h2>${esc(c.name)}</h2><span class="by">by ${esc(c.by)}</span><span class="st ${stt}">${LBL[stt]}</span></div>
+   <div class="vid"><video preload="none" playsinline controls poster="${esc(c.poster)}" src="${esc(c.file)}"></video></div>
+   <div class="meta">${esc(c.type)} . v${esc(c.v)} . ${esc(c.dur)} s</div>
+   <div class="row"><button class="ok" data-a="ok" aria-pressed="${stt==='approved'}">${stt==='approved'?'Approved':'Approve'}</button><button data-a="copy">Copy caption</button></div>
+   <textarea data-a="tx" placeholder="What should change? Notes for the next render"></textarea>
+   <div class="row"><button data-a="ch" style="flex:1">Request change</button></div>
+   ${notes.length?`<div class="notes">${notes.slice().reverse().map(n=>`<div class="note ${n.by==='claude'?'claude':''}"><small>${n.by==='claude'?'Claude':'Snad'} . ${esc(fmt(n.t))}</small>${esc(n.text)}</div>`).join('')}</div>`:''}
+   ${soundBlock(c)}
+   <details><summary>Caption</summary><textarea class="cap" data-a="cap">${esc(s.caption??c.caption)}</textarea></details>
+  </article>`;
+}
+
+function soundBlock(c){
+  const r=st(c.id).render||{};
+  const fx=r.fx??(c.fx!==false);
+  const isFx=!!c.loop;
+  const src=isFx?`<label>Loop<select data-a="loop">${LOOPS.map(l=>opt(l,LOOPN[l],r.loop??c.loop)).join('')}</select></label>`
+                 :`<label>MIDI<select data-a="midi">${MIDI.map(([v,l])=>opt(v,l,r.midi??c.midi)).join('')}</select></label>`;
+  const all=c.presets_all||[],pick=r.presets??c.presets_picked??[];
+  const pre=all.length?[0,1,2,3].map(i=>`<label>Preset ${i+1}<select data-a="pre">${all.map(([k,nm])=>opt(k,nm||('#'+k),pick[i])).join('')}</select></label>`).join('')
+                      :`<span class="meta">${c.sweep?'This device runs one sound with a knob sweep.':'No preset list for this device yet.'}</span>`;
+  return `<details class="snd"><summary>Sound settings</summary>
+   <label class="sw"><input type="checkbox" data-a="fx"${fx?' checked':''}> Reverb and delay</label>
+   ${src}${pre}
+   <button data-a="rr">Re-render with these settings</button></details>`;
+}
+
+function render(){
+  tabs();
+  const v=visible();
+  $('#grid').innerHTML=v.length?v.map(card).join(''):`<p class="empty">Nothing here.</p>`;
+}
+
+function flash(t){$('#flash').textContent=t}
+
+async function save(id,patch){
+  state[id]={...st(id),...patch};
+  render();
+  if(!db){flash('Not saved: database not available in this view');return}
+  try{await db.doc('clips/'+id).set(state[id]);flash('Saved')}catch(e){flash('Not saved: '+e.message)}
+}
+function addNote(id,text){
+  const notes=[...(st(id).notes||[]),{t:Date.now(),by:'snad',text}];
+  return save(id,{status:'changes',notes});
+}
+function approve(id){return save(id,{status:status(id)==='approved'?'review':'approved'})}
+
+$('#tabs').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  filter=b.dataset.f;try{localStorage.setItem('nxsf',filter)}catch(e){}
+  render();
+});
+
+$('#grid').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const el=b.closest('.clip'),id=el.dataset.id,c=clips.find(x=>x.id===id);
+  if(b.dataset.a==='ok')approve(id);
+  if(b.dataset.a==='ch'){const t=el.querySelector('[data-a=tx]').value.trim();if(!t){el.querySelector('[data-a=tx]').focus();return}addNote(id,t)}
+  if(b.dataset.a==='rr'){
+    const req={fx:el.querySelector('[data-a=fx]').checked,t:Date.now()};
+    const m=el.querySelector('[data-a=midi]'),l=el.querySelector('[data-a=loop]');
+    if(m)req.midi=m.value; if(l)req.loop=l.value;
+    const ps=[...el.querySelectorAll('[data-a=pre]')].map(x=>Number(x.value));
+    if(ps.length)req.presets=ps;
+    const all=Object.fromEntries((c.presets_all||[]).map(([k,n])=>[k,n]));
+    const txt='Re-render: '+(req.fx?'reverb and delay on':'reverb and delay off')+(req.midi?', MIDI '+req.midi:'')+(req.loop?', loop '+req.loop:'')+(req.presets?', presets '+req.presets.map(k=>all[k]||k).join(' / '):'');
+    const notes=[...(st(id).notes||[]),{t:Date.now(),by:'snad',text:txt}];
+    save(id,{status:'rerender',render:req,notes});
+  }
+  if(b.dataset.a==='copy'){try{await navigator.clipboard.writeText(st(id).caption??c.caption);flash('Caption copied: '+c.name)}catch(err){flash('Copy failed, open Caption and select the text')}}
+});
+$('#grid').addEventListener('change',e=>{
+  if(e.target.dataset.a!=='cap')return;
+  const id=e.target.closest('.clip').dataset.id;save(id,{caption:e.target.value});
+});
+$('#grid').addEventListener('play',e=>{
+  document.querySelectorAll('#grid video').forEach(v=>{if(v!==e.target)v.pause()});
+},true);
+$('#grid').addEventListener('error',e=>{
+  const v=e.target;if(v.tagName!=='VIDEO'||v.dataset.blob)return;
+  v.dataset.blob=1;fetch(v.getAttribute('src')).then(r=>r.blob()).then(b=>{v.src=URL.createObjectURL(b)}).catch(()=>{});
+},true);
+
+const pav=$('#pav');
+function paShow(){
+  const c=paList[paI];if(!c)return paClose();
+  $('#paname').textContent=c.name+' by '+c.by;
+  $('#pacount').textContent=(paI+1)+' / '+paList.length;
+  const a=status(c.id)==='approved';$('#paok').textContent=a?'Approved':'Approve';$('#paok').setAttribute('aria-pressed',a);
+  $('#patx').value='';
+  pav.src=c.file;pav.play().catch(()=>{});
+}
+function paClose(){pav.pause();$('#pa').classList.remove('on');render()}
+pav.addEventListener('error',()=>{const c=paList[paI];if(!c||pav.src.startsWith('blob:'))return;fetch(c.file).then(r=>r.blob()).then(b=>{pav.src=URL.createObjectURL(b);pav.play().catch(()=>{})}).catch(()=>{})});
+pav.addEventListener('ended',()=>{if(paI<paList.length-1){paI++;paShow()}});
+$('#playall').addEventListener('click',()=>{
+  document.querySelectorAll('#grid video').forEach(v=>v.pause());
+  paList=visible();if(!paList.length)return;paI=0;$('#pa').classList.add('on');paShow();
+});
+$('#paclose').addEventListener('click',paClose);
+$('#paprev').addEventListener('click',()=>{if(paI>0){paI--;paShow()}});
+$('#panext').addEventListener('click',()=>{if(paI<paList.length-1){paI++;paShow()}});
+$('#paok').addEventListener('click',async()=>{const c=paList[paI];await approve(c.id);paShow()});
+$('#pach').addEventListener('click',async()=>{
+  const c=paList[paI],t=$('#patx').value.trim();if(!t){$('#patx').focus();return}
+  pav.pause();await addNote(c.id,t);$('#patx').value='';$('#pacount').textContent=(paI+1)+' / '+paList.length+' . noted';
+});
+document.addEventListener('keydown',e=>{
+  if(!$('#pa').classList.contains('on')||e.target.tagName==='TEXTAREA')return;
+  if(e.key==='ArrowRight')$('#panext').click();
+  if(e.key==='ArrowLeft')$('#paprev').click();
+  if(e.key==='Escape')paClose();
+});
+
+fetch('clips.json').then(r=>r.json()).then(j=>{clips=j;render();flash('')}).catch(()=>flash('Clip list could not load'));
+
+(async()=>{
+  const timer=setTimeout(()=>flash('Database not reachable, changes are not saved'),10000);
+  try{db=await window.claude?.use?.('db')}catch(e){db=null}
+  if(!db){clearTimeout(timer);flash('Database not available in this view, changes are not saved');return}
+  db.collection('clips').onSnapshot(snap=>{
+    clearTimeout(timer);
+    const docs=snap.docs||snap;const next={};
+    docs.forEach(d=>{next[d.id]=typeof d.data==='function'?d.data():d.data});
+    state=next;
+    const ae=document.activeElement;if(ae&&((ae.tagName==='TEXTAREA'&&ae.value)||ae.tagName==='SELECT'))return;
+    if(document.querySelector('details.snd[open]')){tabs();return}
+    const playing=[...document.querySelectorAll('#grid video')].some(v=>!v.paused);
+    if(!$('#pa').classList.contains('on')&&!playing)render();else tabs();
+  },err=>{clearTimeout(timer);flash('Database error: '+(err&&err.message||err))});
+})();
+}
+</script>
+</body>
+</html>

@@ -89,8 +89,8 @@
  "nitidawt": {
   "midi": "keys",
   "next": [
-   587,
-   90
+   558,
+   91
   ],
   "stage": [
    205,
@@ -102,8 +102,8 @@
  "opal": {
   "midi": "keys",
   "next": [
-   691,
-   149
+   692,
+   151
   ],
   "stage": [
    295,
@@ -115,8 +115,8 @@
  "quack": {
   "midi": "keys",
   "next": [
-   652,
-   116
+   653,
+   117
   ],
   "stage": [
    205,
@@ -195,7 +195,7 @@
   ]
  },
  "tape": {
-  "loop": "drums",
+  "loop": "vp_mix",
   "next": [
    1181,
    200
@@ -208,7 +208,7 @@
   ]
  },
  "vocoder": {
-  "loop": "voice",
+  "loop": "vp_mix",
   "next": [
    1161,
    197
@@ -221,7 +221,7 @@
   ]
  },
  "teeth": {
-  "loop": "bass",
+  "loop": "vp_mix",
   "next": [
    775,
    177
@@ -234,7 +234,7 @@
   ]
  },
  "rhythm-wah": {
-  "loop": "keys",
+  "loop": "vp_mix",
   "next": [
    850,
    170
@@ -247,7 +247,7 @@
   ]
  },
  "tape-echo": {
-  "loop": "pluck",
+  "loop": "vp_mix",
   "next": [
    520,
    477
@@ -260,7 +260,7 @@
   ]
  },
  "duckott": {
-  "loop": "drums",
+  "loop": "vp_mix",
   "next": [
    754,
    170
@@ -273,7 +273,7 @@
   ]
  },
  "nitida-fx": {
-  "loop": "mix",
+  "loop": "vp_mix",
   "next": [
    861,
    153
@@ -286,7 +286,7 @@
   ]
  },
  "dome": {
-  "loop": "drums",
+  "loop": "vp_mix",
   "knob": [
    362,
    356
@@ -299,7 +299,7 @@
   ]
  },
  "bside": {
-  "loop": "mix",
+  "loop": "vp_mix",
   "knob": [
    1170,
    558
@@ -312,7 +312,7 @@
   ]
  },
  "cents": {
-  "loop": "keys",
+  "loop": "vp_mix",
   "knob": [
    1045,
    510
@@ -325,7 +325,7 @@
   ]
  },
  "hum": {
-  "loop": "mix",
+  "loop": "vp_mix",
   "stage": [
    205,
    140,
@@ -334,7 +334,7 @@
   ]
  },
  "xystereo": {
-  "loop": "pad",
+  "loop": "vp_mix",
   "knob": [
    720,
    623
@@ -347,7 +347,7 @@
   ]
  },
  "atlas": {
-  "loop": "pad",
+  "loop": "vp_mix",
   "knob": [
    456,
    670
@@ -378,6 +378,148 @@
    79,
    803,
    704
+  ]
+ },
+ "colossus": {
+  "auto": true,
+  "stage": [
+   205,
+   79,
+   1030,
+   425
+  ],
+  "midi": "keys",
+  "next": [
+   1169,
+   101
+  ]
+ },
+ "kamphof": {
+  "auto": true,
+  "stage": [
+   307,
+   79,
+   826,
+   640
+  ],
+  "midi": "keys",
+  "next": [
+   819,
+   113
+  ]
+ },
+ "brachinski": {
+  "auto": true,
+  "stage": [
+   294,
+   79,
+   852,
+   640
+  ],
+  "midi": "drums"
+ },
+ "ducking": {
+  "auto": true,
+  "stage": [
+   220,
+   140,
+   1000,
+   640
+  ],
+  "loop": "vp_mix",
+  "next": [
+   709,
+   172
+  ]
+ },
+ "studio-reverb": {
+  "auto": true,
+  "stage": [
+   276,
+   140,
+   889,
+   640
+  ],
+  "loop": "vp_mix",
+  "next": [
+   1118,
+   192
+  ]
+ },
+ "white": {
+  "auto": true,
+  "stage": [
+   205,
+   79,
+   1030,
+   616
+  ],
+  "midi": "keys",
+  "knob": [
+   1006,
+   381
+  ],
+  "lo": 0.15,
+  "hi": 0.9
+ },
+ "sine": {
+  "auto": true,
+  "stage": [
+   294,
+   79,
+   853,
+   640
+  ],
+  "midi": "keys",
+  "knob": [
+   767,
+   646
+  ],
+  "lo": 0.15,
+  "hi": 0.9
+ },
+ "al-dente": {
+  "auto": true,
+  "stage": [
+   205,
+   79,
+   1030,
+   618
+  ],
+  "midi": "keys",
+  "knob": [
+   528,
+   594
+  ],
+  "lo": 0.15,
+  "hi": 0.9
+ },
+ "punch": {
+  "auto": true,
+  "stage": [
+   205,
+   140,
+   1030,
+   420
+  ],
+  "loop": "vp_mix",
+  "next": [
+   1078,
+   176
+  ]
+ },
+ "nitida-keys": {
+  "auto": true,
+  "stage": [
+   205,
+   79,
+   1030,
+   382
+  ],
+  "midi": "keys",
+  "next": [
+   749,
+   93
   ]
  }
 }

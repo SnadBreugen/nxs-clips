@@ -142,5 +142,55 @@
   "name": "VOLLBRUCH",
   "type": "Modular synth rack",
   "by": "sandburgen"
+ },
+ "colossus": {
+  "name": "Colossus",
+  "type": "Analog polysynth",
+  "by": "olosch"
+ },
+ "kamphof": {
+  "name": "KAMPHOF II",
+  "type": "Analog polysynth",
+  "by": "sandburgen"
+ },
+ "brachinski": {
+  "name": "BRACHINSKI",
+  "type": "Drum synth",
+  "by": "sandburgen"
+ },
+ "ducking": {
+  "name": "DUCKing",
+  "type": "Sidechain compressor",
+  "by": "dquerg"
+ },
+ "studio-reverb": {
+  "name": "Studio Reverb",
+  "type": "Reverb",
+  "by": "olosch"
+ },
+ "white": {
+  "name": "WHITE",
+  "type": "Phase modulation synth",
+  "by": "splact"
+ },
+ "sine": {
+  "name": "Sine",
+  "type": "Sine synth",
+  "by": "joa"
+ },
+ "al-dente": {
+  "name": "AL DENTE",
+  "type": "Sequencer synth",
+  "by": "splact"
+ },
+ "punch": {
+  "name": "Punch",
+  "type": "Transient shaper",
+  "by": "olosch"
+ },
+ "nitida-keys": {
+  "name": "Nitida Keys",
+  "type": "Stage piano",
+  "by": "andreas"
  }
 }

@@ -1,0 +1,3031 @@
+[
+ {
+  "id": "cascade",
+  "name": "Cascade",
+  "type": "Polyphonic analog-style synth",
+  "by": "olosch",
+  "v": 2,
+  "file": "clips/cascade_v2.mp4",
+  "poster": "posters/cascade.jpg",
+  "dur": 15.3,
+  "caption": "Cascade by olosch is now on Audiotool. A polyphonic analog-style synth, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "Cascade Low End"
+   ],
+   [
+    2,
+    "Acid Rain"
+   ],
+   [
+    3,
+    "Boom Machine"
+   ],
+   [
+    4,
+    "Hoover Bass"
+   ],
+   [
+    5,
+    "MULTI · LP2 FILTER"
+   ],
+   [
+    6,
+    "Wobble Monster"
+   ],
+   [
+    7,
+    "Rubber Slap"
+   ],
+   [
+    8,
+    "LADDER FILTER"
+   ],
+   [
+    9,
+    "Morph Machine"
+   ],
+   [
+    10,
+    "Fifth Rumble"
+   ],
+   [
+    11,
+    "Cascade Solo"
+   ],
+   [
+    12,
+    "Sync Storm"
+   ],
+   [
+    13,
+    "Theremin Ghost"
+   ],
+   [
+    14,
+    "Hoover Lead"
+   ],
+   [
+    15,
+    "LADDER FILTER"
+   ],
+   [
+    16,
+    "SOFT FILTER"
+   ],
+   [
+    17,
+    "LADDER FILTER"
+   ],
+   [
+    18,
+    "Fifth Flight"
+   ],
+   [
+    19,
+    "Drone Pipes"
+   ],
+   [
+    20,
+    "SOFT FILTER"
+   ],
+   [
+    21,
+    "Cascade Brass"
+   ],
+   [
+    22,
+    "Garage Stab"
+   ],
+   [
+    23,
+    "Minor Seventh Stab"
+   ],
+   [
+    24,
+    "Sync Glass"
+   ],
+   [
+    25,
+    "MULTI · BP FILTER"
+   ],
+   [
+    26,
+    "LADDER FILTER"
+   ],
+   [
+    27,
+    "Dream Pulse"
+   ],
+   [
+    28,
+    "Phaser Chords"
+   ],
+   [
+    29,
+    "MULTI · LP2 FILTER"
+   ],
+   [
+    30,
+    "HARD FILTER"
+   ],
+   [
+    31,
+    "LADDER FILTER"
+   ],
+   [
+    32,
+    "Ensemble Glow"
+   ],
+   [
+    33,
+    "MULTI · LP2 FILTER"
+   ],
+   [
+    34,
+    "SOFT FILTER"
+   ],
+   [
+    35,
+    "Living Garden"
+   ],
+   [
+    36,
+    "MULTI · BP FILTER"
+   ],
+   [
+    37,
+    "Wide Screen"
+   ],
+   [
+    38,
+    "MULTI · LP2 FILTER"
+   ],
+   [
+    39,
+    "Raindrop Hold"
+   ],
+   [
+    40,
+    "Phase Ocean"
+   ],
+   [
+    41,
+    "Cascade Tines"
+   ],
+   [
+    42,
+    "MULTI · LP2 FILTER"
+   ],
+   [
+    43,
+    "Gospel Drawbars"
+   ],
+   [
+    44,
+    "Rock Organ"
+   ],
+   [
+    45,
+    "LADDER FILTER"
+   ],
+   [
+    46,
+    "SOFT FILTER"
+   ],
+   [
+    47,
+    "MULTI · LP2 FILTER"
+   ],
+   [
+    48,
+    "SOFT FILTER"
+   ],
+   [
+    49,
+    "Barking Tines"
+   ],
+   [
+    50,
+    "Harmonium"
+   ],
+   [
+    51,
+    "Cascade Pluck"
+   ],
+   [
+    52,
+    "Rosewood Marimba"
+   ],
+   [
+    53,
+    "Thumb Piano"
+   ],
+   [
+    54,
+    "MULTI · LP2 FILTER"
+   ],
+   [
+    55,
+    "Major Chord Pluck"
+   ],
+   [
+    56,
+    "SOFT FILTER"
+   ],
+   [
+    57,
+    "MULTI · LP2 FILTER"
+   ],
+   [
+    58,
+    "LADDER FILTER"
+   ],
+   [
+    59,
+    "Glass Drops"
+   ],
+   [
+    60,
+    "LADDER FILTER"
+   ],
+   [
+    61,
+    "Cascade Brass Section"
+   ],
+   [
+    62,
+    "Velvet Strings"
+   ],
+   [
+    63,
+    "MULTI · BP FILTER"
+   ],
+   [
+    64,
+    "Orchestra Hit"
+   ],
+   [
+    65,
+    "MULTI · LP2 FILTER"
+   ],
+   [
+    66,
+    "Muted Trumpet"
+   ],
+   [
+    67,
+    "LADDER FILTER"
+   ],
+   [
+    68,
+    "MULTI · BP FILTER"
+   ],
+   [
+    69,
+    "MULTI · LP2 FILTER"
+   ],
+   [
+    70,
+    "Bowed Basses"
+   ],
+   [
+    71,
+    "LADDER FILTER"
+   ],
+   [
+    72,
+    "Trance Gate"
+   ],
+   [
+    73,
+    "Random Filter"
+   ],
+   [
+    74,
+    "Chord Cascade"
+   ],
+   [
+    75,
+    "Rolling Bassline"
+   ],
+   [
+    76,
+    "Acid Arp"
+   ],
+   [
+    77,
+    "Octave Bounce"
+   ],
+   [
+    78,
+    "TWIN FILTER"
+   ],
+   [
+    79,
+    "MULTI · BP FILTER"
+   ],
+   [
+    80,
+    "Pulse Train"
+   ],
+   [
+    81,
+    "Grand Convergence"
+   ],
+   [
+    82,
+    "MULTI · LP2 FILTER"
+   ],
+   [
+    83,
+    "LADDER FILTER"
+   ],
+   [
+    84,
+    "Monolith"
+   ],
+   [
+    85,
+    "Factory Floor"
+   ],
+   [
+    86,
+    "MULTI · BP FILTER"
+   ],
+   [
+    87,
+    "MULTI · LP2 FILTER"
+   ],
+   [
+    88,
+    "Worn Cassette"
+   ],
+   [
+    89,
+    "Siren"
+   ],
+   [
+    90,
+    "Sonar"
+   ],
+   [
+    91,
+    "MULTI · LP2 FILTER"
+   ],
+   [
+    92,
+    "Cascade Low End"
+   ],
+   [
+    93,
+    "Acid Rain"
+   ],
+   [
+    94,
+    "Boom Machine"
+   ],
+   [
+    95,
+    "Hoover Bass"
+   ],
+   [
+    96,
+    "MULTI · LP2 FILTER"
+   ]
+  ],
+  "presets_picked": [
+   4,
+   22,
+   23,
+   51
+  ],
+  "midi": "within"
+ },
+ {
+  "id": "aurora",
+  "name": "Aurora",
+  "type": "String ensemble synth",
+  "by": "olosch",
+  "v": 2,
+  "file": "clips/aurora_v2.mp4",
+  "poster": "posters/aurora.jpg",
+  "dur": 15.3,
+  "caption": "Aurora by olosch is now on Audiotool. A string ensemble synth, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "Disco Stabs"
+   ],
+   [
+    2,
+    "Worn Tape"
+   ],
+   [
+    3,
+    "Dry Divider"
+   ],
+   [
+    4,
+    "Ensemble Strings"
+   ],
+   [
+    5,
+    "Bright Violins"
+   ],
+   [
+    6,
+    "Cello Pad"
+   ],
+   [
+    7,
+    "Slow Choir"
+   ],
+   [
+    8,
+    "Brass Strings"
+   ],
+   [
+    9,
+    "Synth Brass"
+   ],
+   [
+    10,
+    "Phased Space"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   2,
+   3,
+   5
+  ],
+  "midi": "organ"
+ },
+ {
+  "id": "bd8",
+  "name": "Bass Drum 8",
+  "type": "Kick and sub generator",
+  "by": "olosch",
+  "v": 2,
+  "file": "clips/bd8_v2.mp4",
+  "poster": "posters/bd8.jpg",
+  "dur": 15.3,
+  "caption": "Bass Drum 8 by olosch is now on Audiotool. A kick and sub generator, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #drummachine",
+  "loop": null,
+  "sweep": false,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": "kick"
+ },
+ {
+  "id": "lmdrum",
+  "name": "LM-Drum",
+  "type": "Vintage drum machine",
+  "by": "olosch",
+  "v": 2,
+  "file": "clips/lmdrum_v2.mp4",
+  "poster": "posters/lmdrum.jpg",
+  "dur": 15.3,
+  "caption": "LM-Drum by olosch is now on Audiotool. A vintage drum machine, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #drummachine",
+  "loop": null,
+  "sweep": false,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": "drums"
+ },
+ {
+  "id": "model-d",
+  "name": "Model D",
+  "type": "Monophonic analog synth",
+  "by": "olosch",
+  "v": 2,
+  "file": "clips/model-d_v2.mp4",
+  "poster": "posters/model-d.jpg",
+  "dur": 15.3,
+  "caption": "Model D by olosch is now on Audiotool. A monophonic analog synth, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "Sub Rumble"
+   ],
+   [
+    2,
+    "Deep Funk Bass"
+   ],
+   [
+    3,
+    "Zap Bass"
+   ],
+   [
+    4,
+    "Squelch Acid Funk"
+   ],
+   [
+    5,
+    "Funky 70s Lead"
+   ],
+   [
+    6,
+    "Lucky Man Solo Lead"
+   ],
+   [
+    7,
+    "Shine On Synthy Horns"
+   ],
+   [
+    8,
+    "Screaming Sync Lead"
+   ],
+   [
+    9,
+    "Autobahn Highway Melodic"
+   ],
+   [
+    10,
+    "Prog Rock Brass"
+   ],
+   [
+    11,
+    "Warm Poly Brass"
+   ],
+   [
+    12,
+    "Staccato Funk Stabs"
+   ],
+   [
+    13,
+    "Fanfare Fanatics"
+   ],
+   [
+    14,
+    "Blade Runner Ambient Pad"
+   ],
+   [
+    15,
+    "Modular Space Swell"
+   ],
+   [
+    16,
+    "Celestial Strings"
+   ],
+   [
+    17,
+    "Sub Terra Drone"
+   ],
+   [
+    18,
+    "Cosmic Sci-Fi FX"
+   ],
+   [
+    19,
+    "Deep Cosmic Winds"
+   ],
+   [
+    20,
+    "Droid Chatter"
+   ],
+   [
+    21,
+    "Laser Siren"
+   ],
+   [
+    22,
+    "Factory Default"
+   ],
+   [
+    23,
+    "Classic Fat Bass"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   2,
+   3,
+   12
+  ],
+  "midi": "bass"
+ },
+ {
+  "id": "nitidawt",
+  "name": "Nitida WT",
+  "type": "Wavetable synth",
+  "by": "andreas",
+  "v": 6,
+  "file": "clips/nitidawt_v6.mp4",
+  "poster": "posters/nitidawt.jpg",
+  "dur": 15.3,
+  "caption": "Nitida WT by andreas is now on Audiotool. A wavetable synth, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "02 · PRISM ENGINE"
+   ],
+   [
+    2,
+    "03 · SPLIT DUO"
+   ],
+   [
+    3,
+    "F#2Analog Hat Closed"
+   ],
+   [
+    4,
+    "05 · SUNBURST CHORDS"
+   ],
+   [
+    5,
+    "06 · WOBBLE LAB"
+   ],
+   [
+    6,
+    "07 · GRAVITY WELL"
+   ],
+   [
+    7,
+    "08 · SKYLINE SAW"
+   ],
+   [
+    8,
+    "09 · ISLAND PLUCK"
+   ],
+   [
+    9,
+    "10 · AURORA BLOOM"
+   ],
+   [
+    10,
+    "11 · DUST KEYS"
+   ],
+   [
+    11,
+    "12 · DEEP FIELD"
+   ],
+   [
+    12,
+    "01 · GRAVITY WELL"
+   ],
+   [
+    13,
+    "02 · BOOM GLIDE"
+   ],
+   [
+    14,
+    "03 · WOBBLE LAB"
+   ],
+   [
+    15,
+    "04 · GRIT ENGINE"
+   ],
+   [
+    16,
+    "05 · ACID WALK"
+   ],
+   [
+    17,
+    "06 · NINETY ORGAN"
+   ],
+   [
+    18,
+    "07 · DEEP PICK"
+   ],
+   [
+    19,
+    "08 · WOOD DONK"
+   ],
+   [
+    20,
+    "09 · NEURON SAW"
+   ],
+   [
+    21,
+    "10 · RUMBLE FLOOR"
+   ],
+   [
+    22,
+    "11 · NIGHT DRIVE LINE"
+   ],
+   [
+    23,
+    "12 · ROLLING PSY"
+   ],
+   [
+    24,
+    "13 · WOMP ROOM"
+   ],
+   [
+    25,
+    "14 · SLAP DRIVE"
+   ],
+   [
+    26,
+    "15 · DRIFT BASS"
+   ],
+   [
+    27,
+    "16 · SCREAM LAYER"
+   ],
+   [
+    28,
+    "17 · TECH ROLL"
+   ],
+   [
+    29,
+    "18 · SLIDE DRILL"
+   ],
+   [
+    30,
+    "19 · RIDDIM BASS"
+   ],
+   [
+    31,
+    "20 · TEAROUT BASS"
+   ],
+   [
+    32,
+    "21 · REESE SYNC"
+   ],
+   [
+    33,
+    "22 · DIGITAL GROWL"
+   ],
+   [
+    34,
+    "Harmonic Sweep"
+   ],
+   [
+    35,
+    "24 · ACID SQUELCH"
+   ],
+   [
+    36,
+    "25 · HOLLOW WOBBLE"
+   ],
+   [
+    37,
+    "26 · FORMANT GROWL"
+   ],
+   [
+    38,
+    "27 · BOOM KNOCK"
+   ],
+   [
+    39,
+    "FM (other osc)"
+   ],
+   [
+    40,
+    "Vintage Poly Saw"
+   ],
+   [
+    41,
+    "30 · WIDE SAW BASS"
+   ],
+   [
+    42,
+    "31 · LADDER MONO"
+   ],
+   [
+    43,
+    "32 · NEURO COMB"
+   ],
+   [
+    44,
+    "33 · BIT CRUSH BASS"
+   ],
+   [
+    45,
+    "34 · OCTAVER GROWL"
+   ],
+   [
+    46,
+    "35 · RUBBER LEGATO"
+   ],
+   [
+    47,
+    "36 · RANDOM STEP BASS"
+   ],
+   [
+    48,
+    "37 · BASIC SUB"
+   ],
+   [
+    49,
+    "38 · BASIC SAW BASS"
+   ],
+   [
+    50,
+    "01 · SKYLINE SAW"
+   ],
+   [
+    51,
+    "02 · GLASS SUPERSAW"
+   ],
+   [
+    52,
+    "03 · SYNC SCREAMER"
+   ],
+   [
+    53,
+    "04 · PWM LEAD"
+   ],
+   [
+    54,
+    "05 · CLASSIC MONO"
+   ],
+   [
+    55,
+    "06 · VOWEL TALK"
+   ],
+   [
+    56,
+    "07 · CHIPTUNE PULSE"
+   ],
+   [
+    57,
+    "08 · RAVE HOOVER"
+   ],
+   [
+    58,
+    "09 · LEGATO SCREAM"
+   ],
+   [
+    59,
+    "10 · FM BELL LEAD"
+   ],
+   [
+    60,
+    "11 · CHOIR LEAD"
+   ],
+   [
+    61,
+    "12 · TUBE MONO"
+   ],
+   [
+    62,
+    "13 · RING MOD LEAD"
+   ],
+   [
+    63,
+    "14 · SOFT WHISTLE"
+   ],
+   [
+    64,
+    "15 · SPLIT DUO"
+   ],
+   [
+    65,
+    "16 · VACUUM RAVE"
+   ],
+   [
+    66,
+    "17 · TEAR SYNC"
+   ],
+   [
+    67,
+    "18 · GOA SQUELCH"
+   ],
+   [
+    68,
+    "19 · PULSE DRIFT"
+   ],
+   [
+    69,
+    "20 · NEON BRASS"
+   ],
+   [
+    70,
+    "21 · HARD SCREECH"
+   ],
+   [
+    71,
+    "22 · GLITTER LEAD"
+   ],
+   [
+    72,
+    "23 · THIN ICE LEAD"
+   ],
+   [
+    73,
+    "24 · PIXEL RUN"
+   ],
+   [
+    74,
+    "25 · ROTOR LEAD"
+   ],
+   [
+    75,
+    "26 · BASIC MONO LEAD"
+   ],
+   [
+    76,
+    "Overtone Bloom"
+   ],
+   [
+    77,
+    "02 · VOWEL MORPH"
+   ],
+   [
+    78,
+    "03 · WARM ANALOG"
+   ],
+   [
+    79,
+    "04 · GLASS PAD"
+   ],
+   [
+    80,
+    "05 · DIGITAL SWEEP"
+   ],
+   [
+    81,
+    "06 · SYNC SWELL"
+   ],
+   [
+    82,
+    "07 · FORMANT CLOUDS"
+   ],
+   [
+    83,
+    "08 · FM GLASS PAD"
+   ],
+   [
+    84,
+    "09 · VINYL MEMORIES"
+   ],
+   [
+    85,
+    "10 · OCTAVE SWELL"
+   ],
+   [
+    86,
+    "11 · TAPE FLANGER PAD"
+   ],
+   [
+    87,
+    "12 · MACRO MORPHER"
+   ],
+   [
+    88,
+    "13 · STARLIGHT SAW PAD"
+   ],
+   [
+    89,
+    "14 · HAUNT PAD"
+   ],
+   [
+    90,
+    "15 · MOTOR CITY PAD"
+   ],
+   [
+    91,
+    "16 · BELLY GLOW"
+   ],
+   [
+    92,
+    "17 · AURORA BLOOM"
+   ],
+   [
+    93,
+    "18 · GLASS MOTION"
+   ],
+   [
+    94,
+    "19 · HALO CHOIR PAD"
+   ],
+   [
+    95,
+    "20 · CASSETTE PAD"
+   ],
+   [
+    96,
+    "21 · TITAN SWELL"
+   ]
+  ],
+  "presets_picked": [
+   8,
+   41,
+   48,
+   49
+  ],
+  "midi": "salvation"
+ },
+ {
+  "id": "opal",
+  "name": "Opal",
+  "type": "Six-operator FM synth",
+  "by": "olosch",
+  "v": 2,
+  "file": "clips/opal_v2.mp4",
+  "poster": "posters/opal.jpg",
+  "dur": 15.3,
+  "caption": "Opal by olosch is now on Audiotool. A six-operator FM synth, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    null
+   ],
+   [
+    2,
+    null
+   ],
+   [
+    3,
+    null
+   ],
+   [
+    4,
+    null
+   ],
+   [
+    5,
+    null
+   ],
+   [
+    6,
+    null
+   ],
+   [
+    7,
+    null
+   ],
+   [
+    8,
+    null
+   ],
+   [
+    9,
+    null
+   ],
+   [
+    10,
+    null
+   ],
+   [
+    11,
+    null
+   ],
+   [
+    12,
+    null
+   ],
+   [
+    13,
+    null
+   ],
+   [
+    14,
+    null
+   ],
+   [
+    15,
+    null
+   ],
+   [
+    16,
+    null
+   ],
+   [
+    17,
+    null
+   ],
+   [
+    18,
+    null
+   ],
+   [
+    19,
+    null
+   ],
+   [
+    20,
+    null
+   ],
+   [
+    21,
+    null
+   ],
+   [
+    22,
+    null
+   ],
+   [
+    23,
+    null
+   ],
+   [
+    24,
+    null
+   ],
+   [
+    25,
+    null
+   ],
+   [
+    26,
+    null
+   ],
+   [
+    27,
+    null
+   ],
+   [
+    28,
+    null
+   ],
+   [
+    29,
+    null
+   ],
+   [
+    30,
+    null
+   ],
+   [
+    31,
+    null
+   ],
+   [
+    32,
+    null
+   ],
+   [
+    33,
+    "ORGAN · 32"
+   ],
+   [
+    34,
+    null
+   ],
+   [
+    35,
+    null
+   ],
+   [
+    36,
+    null
+   ],
+   [
+    37,
+    null
+   ],
+   [
+    38,
+    null
+   ],
+   [
+    39,
+    null
+   ],
+   [
+    40,
+    null
+   ],
+   [
+    41,
+    null
+   ],
+   [
+    42,
+    null
+   ],
+   [
+    43,
+    null
+   ],
+   [
+    44,
+    null
+   ],
+   [
+    45,
+    null
+   ],
+   [
+    46,
+    null
+   ],
+   [
+    47,
+    null
+   ],
+   [
+    48,
+    null
+   ],
+   [
+    49,
+    null
+   ],
+   [
+    50,
+    null
+   ],
+   [
+    51,
+    null
+   ],
+   [
+    52,
+    null
+   ],
+   [
+    53,
+    null
+   ],
+   [
+    54,
+    null
+   ],
+   [
+    55,
+    null
+   ],
+   [
+    56,
+    null
+   ],
+   [
+    57,
+    null
+   ],
+   [
+    58,
+    null
+   ],
+   [
+    59,
+    null
+   ],
+   [
+    60,
+    null
+   ],
+   [
+    61,
+    null
+   ],
+   [
+    62,
+    null
+   ],
+   [
+    63,
+    null
+   ],
+   [
+    64,
+    null
+   ],
+   [
+    65,
+    "BASS FLANG"
+   ],
+   [
+    66,
+    null
+   ],
+   [
+    67,
+    null
+   ],
+   [
+    68,
+    null
+   ],
+   [
+    69,
+    null
+   ],
+   [
+    70,
+    null
+   ],
+   [
+    71,
+    null
+   ],
+   [
+    72,
+    null
+   ],
+   [
+    73,
+    null
+   ],
+   [
+    74,
+    null
+   ],
+   [
+    75,
+    null
+   ],
+   [
+    76,
+    null
+   ],
+   [
+    77,
+    null
+   ],
+   [
+    78,
+    null
+   ],
+   [
+    79,
+    null
+   ],
+   [
+    80,
+    null
+   ],
+   [
+    81,
+    null
+   ],
+   [
+    82,
+    null
+   ],
+   [
+    83,
+    null
+   ],
+   [
+    84,
+    null
+   ],
+   [
+    85,
+    null
+   ],
+   [
+    86,
+    null
+   ],
+   [
+    87,
+    null
+   ],
+   [
+    88,
+    null
+   ],
+   [
+    89,
+    null
+   ],
+   [
+    90,
+    null
+   ],
+   [
+    91,
+    null
+   ],
+   [
+    92,
+    null
+   ],
+   [
+    93,
+    null
+   ],
+   [
+    94,
+    null
+   ],
+   [
+    95,
+    null
+   ],
+   [
+    96,
+    null
+   ]
+  ],
+  "presets_picked": [
+   33,
+   65
+  ],
+  "midi": "within"
+ },
+ {
+  "id": "quack",
+  "name": "Quack",
+  "type": "Hybrid synth",
+  "by": "dquerg",
+  "v": 2,
+  "file": "clips/quack_v2.mp4",
+  "poster": "posters/quack.jpg",
+  "dur": 15.3,
+  "caption": "Quack by dquerg is now on Audiotool. A hybrid synth, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "ANALOG SHAPE"
+   ],
+   [
+    2,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    3,
+    "ANALOG SHAPE"
+   ],
+   [
+    4,
+    "REED KEYS"
+   ],
+   [
+    5,
+    "STACK STAB"
+   ],
+   [
+    6,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    7,
+    "HONKY-TONK"
+   ],
+   [
+    8,
+    "Modulator ×1"
+   ],
+   [
+    9,
+    "ANALOG SHAPE"
+   ],
+   [
+    10,
+    "CITY POP POLY"
+   ],
+   [
+    11,
+    "Modulator ×1"
+   ],
+   [
+    12,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    13,
+    "PRESSURE BASS"
+   ],
+   [
+    14,
+    "DEEP SUB"
+   ],
+   [
+    15,
+    "ROLLING REESE"
+   ],
+   [
+    16,
+    "ACID SQUELCH"
+   ],
+   [
+    17,
+    "GROWL FM"
+   ],
+   [
+    18,
+    "RUST BASS"
+   ],
+   [
+    19,
+    "CONVEYOR BASS"
+   ],
+   [
+    20,
+    "At C3 · drag F1 and F2"
+   ],
+   [
+    21,
+    "Modulator ×1"
+   ],
+   [
+    22,
+    "ANALOG SHAPE"
+   ],
+   [
+    23,
+    "BLOWN 808"
+   ],
+   [
+    24,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    25,
+    "ANALOG SHAPE"
+   ],
+   [
+    26,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    27,
+    "TALKING WOBBLE"
+   ],
+   [
+    28,
+    "RUMBLE MID BASS"
+   ],
+   [
+    29,
+    "FM JUMP BASS"
+   ],
+   [
+    30,
+    "ANALOG SHAPE"
+   ],
+   [
+    31,
+    "ANCHOR BASS"
+   ],
+   [
+    32,
+    "ANALOG SHAPE"
+   ],
+   [
+    33,
+    "FRACTURE LEAD"
+   ],
+   [
+    34,
+    "HYPER SAW"
+   ],
+   [
+    35,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    36,
+    "TUBE WHISTLE"
+   ],
+   [
+    37,
+    "TALKBOX LEAD"
+   ],
+   [
+    38,
+    "At C3 · drag F1 and F2"
+   ],
+   [
+    39,
+    "ANALOG SHAPE"
+   ],
+   [
+    40,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    41,
+    "ANALOG SHAPE"
+   ],
+   [
+    42,
+    "At C3 · drag F1 and F2"
+   ],
+   [
+    43,
+    "CARTOON LEAD"
+   ],
+   [
+    44,
+    "HOOVER"
+   ],
+   [
+    45,
+    "PSYCH BRASS"
+   ],
+   [
+    46,
+    "WAVY LEAD"
+   ],
+   [
+    47,
+    "SIREN LEAD"
+   ],
+   [
+    48,
+    "GRIT LEAD"
+   ],
+   [
+    49,
+    "CHANT LEAD"
+   ],
+   [
+    50,
+    "MOUTH BEND"
+   ],
+   [
+    51,
+    "DUB THROW"
+   ],
+   [
+    52,
+    "BAND BRASS"
+   ],
+   [
+    53,
+    "Modulator ×1"
+   ],
+   [
+    54,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    55,
+    "ANALOG SHAPE"
+   ],
+   [
+    56,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    57,
+    "At C3 · drag F1 and F2"
+   ],
+   [
+    58,
+    "ANALOG SHAPE"
+   ],
+   [
+    59,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    60,
+    "PAINTED DUSK"
+   ],
+   [
+    61,
+    "ANALOG SHAPE"
+   ],
+   [
+    62,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    63,
+    "ANALOG SHAPE"
+   ],
+   [
+    64,
+    "DRILL STRINGS"
+   ],
+   [
+    65,
+    "SHOEGAZE WASH"
+   ],
+   [
+    66,
+    "SWELL HALL"
+   ],
+   [
+    67,
+    "FAN PAD"
+   ],
+   [
+    68,
+    "VEIL PAD"
+   ],
+   [
+    69,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    70,
+    "ANALOG SHAPE"
+   ],
+   [
+    71,
+    "NYLON PLUCK"
+   ],
+   [
+    72,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    73,
+    "ANALOG SHAPE"
+   ],
+   [
+    74,
+    "WOOD MALLET"
+   ],
+   [
+    75,
+    "SUPERSAW PLUCK"
+   ],
+   [
+    76,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    77,
+    "TEMPLE BELL"
+   ],
+   [
+    78,
+    "ANALOG SHAPE"
+   ],
+   [
+    79,
+    "FM DETUNE"
+   ],
+   [
+    80,
+    "ANALOG SHAPE"
+   ],
+   [
+    81,
+    "RAVE STAB"
+   ],
+   [
+    82,
+    "FEATHER PLUCK"
+   ],
+   [
+    83,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    84,
+    "BRIDGE ZITHER"
+   ],
+   [
+    85,
+    "FIXED CLANG"
+   ],
+   [
+    86,
+    "FIFTH BELL"
+   ],
+   [
+    87,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    88,
+    "SHEET GONG"
+   ],
+   [
+    89,
+    "ORBIT TEXTURE"
+   ],
+   [
+    90,
+    "WIND TUNNEL"
+   ],
+   [
+    91,
+    "ANALOG SHAPE"
+   ],
+   [
+    92,
+    "TIDAL RESONANCE"
+   ],
+   [
+    93,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    94,
+    "HARMONIC CYCLE"
+   ],
+   [
+    95,
+    "PING-PONG GATE"
+   ],
+   [
+    96,
+    "MIRROR CANON"
+   ]
+  ],
+  "presets_picked": [
+   5,
+   13,
+   14,
+   18
+  ],
+  "midi": "keys"
+ },
+ {
+  "id": "reese",
+  "name": "Reese",
+  "type": "Mono bass synth",
+  "by": "sandburgen",
+  "v": 3,
+  "file": "clips/reese_v3.mp4",
+  "poster": "posters/reese.jpg",
+  "dur": 15.3,
+  "caption": "Reese by sandburgen is now on Audiotool. A mono bass synth, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "ARGO CITY"
+   ],
+   [
+    2,
+    "CHORUS"
+   ],
+   [
+    3,
+    "PHANTOM ZONE"
+   ],
+   [
+    4,
+    "DOOMSDAY"
+   ],
+   [
+    5,
+    "MXYZPTLK"
+   ],
+   [
+    6,
+    "KANDOR"
+   ],
+   [
+    7,
+    "ERADICATOR"
+   ],
+   [
+    8,
+    "WORLD ENGINE"
+   ],
+   [
+    9,
+    "RED K"
+   ],
+   [
+    10,
+    "WEGTHOR"
+   ],
+   [
+    11,
+    "BIZARRO"
+   ],
+   [
+    12,
+    "KRYPTONITE"
+   ],
+   [
+    13,
+    "LEGATO OFF"
+   ],
+   [
+    14,
+    "HOUSE OF EL"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "midi": "bass"
+ },
+ {
+  "id": "caticom",
+  "name": "Caticom",
+  "type": "Chiptune synth",
+  "by": "joa",
+  "v": 1,
+  "file": "clips/caticom_v1.mp4",
+  "poster": "posters/caticom.jpg",
+  "dur": 15.3,
+  "caption": "Caticom by joa is now on Audiotool. A chiptune synth, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": true,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": "keys"
+ },
+ {
+  "id": "sid",
+  "name": "SID 6581",
+  "type": "8-bit chip synth",
+  "by": "olosch",
+  "v": 1,
+  "file": "clips/sid_v1.mp4",
+  "poster": "posters/sid.jpg",
+  "dur": 15.3,
+  "caption": "SID 6581 by olosch is now on Audiotool. An 8-bit chip synth, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": true,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": "within"
+ },
+ {
+  "id": "nyan",
+  "name": "Nyan Vocalist",
+  "type": "Vocal synth",
+  "by": "joa",
+  "v": 1,
+  "file": "clips/nyan_v1.mp4",
+  "poster": "posters/nyan.jpg",
+  "dur": 15.3,
+  "caption": "Nyan Vocalist by joa is now on Audiotool. A vocal synth, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": true,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": "organ"
+ },
+ {
+  "id": "larynx",
+  "name": "Larynx",
+  "type": "Vocal tract synth",
+  "by": "rcnd",
+  "v": 1,
+  "file": "clips/larynx_v1.mp4",
+  "poster": "posters/larynx.jpg",
+  "dur": 15.3,
+  "caption": "Larynx by rcnd is now on Audiotool. A vocal tract synth, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": true,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": "organ"
+ },
+ {
+  "id": "tape",
+  "name": "Tape",
+  "type": "Tape machine",
+  "by": "olosch",
+  "v": 1,
+  "file": "clips/tape_v1.mp4",
+  "poster": "posters/tape.jpg",
+  "dur": 16.1,
+  "caption": "Tape by olosch is now on Audiotool. A tape machine, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_mix",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "Mix Bus Glue"
+   ],
+   [
+    2,
+    "Mastering Sheen"
+   ],
+   [
+    3,
+    "Warm Bus"
+   ],
+   [
+    4,
+    "Drum Smash"
+   ],
+   [
+    5,
+    "Kick Bump"
+   ],
+   [
+    6,
+    "Snare Crunch"
+   ],
+   [
+    7,
+    "Parallel Drums"
+   ],
+   [
+    8,
+    "Bass Thickener"
+   ],
+   [
+    9,
+    "Electric Piano"
+   ],
+   [
+    10,
+    "Vocal Warmth"
+   ],
+   [
+    11,
+    "Vocal Grit"
+   ],
+   [
+    12,
+    "Clean 30 ips"
+   ],
+   [
+    13,
+    "Hot Overload"
+   ],
+   [
+    14,
+    "Underbiased Fuzz"
+   ],
+   [
+    15,
+    "Cassette Demo"
+   ],
+   [
+    16,
+    "Worn Tape"
+   ],
+   [
+    17,
+    "Seasick"
+   ],
+   [
+    18,
+    "Broken Transport"
+   ],
+   [
+    19,
+    "Default Tape"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "midi": null
+ },
+ {
+  "id": "vocoder",
+  "name": "Vocoder",
+  "type": "Channel vocoder",
+  "by": "olosch",
+  "v": 1,
+  "file": "clips/vocoder_v1.mp4",
+  "poster": "posters/vocoder.jpg",
+  "dur": 16.1,
+  "caption": "Vocoder by olosch is now on Audiotool. A channel vocoder, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_mix",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "Classic Robot"
+   ],
+   [
+    2,
+    "Monotone Droid"
+   ],
+   [
+    3,
+    "Talking Lead"
+   ],
+   [
+    4,
+    "Disco Talkbox"
+   ],
+   [
+    5,
+    "CHOIR & HARMONY"
+   ],
+   [
+    6,
+    "Minor Choir"
+   ],
+   [
+    7,
+    "Seventh Heaven"
+   ],
+   [
+    8,
+    "Wide Pad Voice"
+   ],
+   [
+    9,
+    "Power Fifths"
+   ],
+   [
+    10,
+    "Octave Unison"
+   ],
+   [
+    11,
+    "CHARACTER"
+   ],
+   [
+    12,
+    "Tiny"
+   ],
+   [
+    13,
+    "Whisper"
+   ],
+   [
+    14,
+    "Radio Voice"
+   ],
+   [
+    15,
+    "Frozen Pad"
+   ],
+   [
+    16,
+    "External Carrier"
+   ],
+   [
+    17,
+    "External Wide"
+   ],
+   [
+    18,
+    "Keyboard Vocoder"
+   ],
+   [
+    19,
+    "Keyboard Strings"
+   ],
+   [
+    20,
+    "Default Vocoder"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "midi": null
+ },
+ {
+  "id": "teeth",
+  "name": "TEETH",
+  "type": "Comb, flanger and phaser filter",
+  "by": "fonder",
+  "v": 1,
+  "file": "clips/teeth_v1.mp4",
+  "poster": "posters/teeth.jpg",
+  "dur": 16.1,
+  "caption": "TEETH by fonder is now on Audiotool. A comb, flanger and phaser filter, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_mix",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "Comb 2"
+   ],
+   [
+    2,
+    "Comb Chord"
+   ],
+   [
+    3,
+    "Comb Notch"
+   ],
+   [
+    4,
+    "Flanger"
+   ],
+   [
+    5,
+    "Flanger 2"
+   ],
+   [
+    6,
+    "Phaser 4"
+   ],
+   [
+    7,
+    "Phaser 8"
+   ],
+   [
+    8,
+    "Phaser 12"
+   ],
+   [
+    9,
+    "Scream"
+   ],
+   [
+    10,
+    "Comb"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "midi": null
+ },
+ {
+  "id": "rhythm-wah",
+  "name": "Rhythm Wah",
+  "type": "Wah",
+  "by": "olosch",
+  "v": 1,
+  "file": "clips/rhythm-wah_v1.mp4",
+  "poster": "posters/rhythm-wah.jpg",
+  "dur": 16.1,
+  "caption": "Rhythm Wah by olosch is now on Audiotool. A wah, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_mix",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "PEDAL 31 % · 679 Hz"
+   ],
+   [
+    2,
+    "PEDAL 90 % · 1.85 kHz"
+   ],
+   [
+    3,
+    "PEDAL 78 % · 1.51 kHz"
+   ],
+   [
+    4,
+    "PEDAL 91 % · 1.88 kHz"
+   ],
+   [
+    5,
+    "PEDAL 95 % · 2.02 kHz"
+   ],
+   [
+    6,
+    "1/8T · 12 STEPS · 1 BAR"
+   ],
+   [
+    7,
+    "1/16 · 16 STEPS · 1 BAR"
+   ],
+   [
+    8,
+    "1/8 · 16 STEPS · 2 BARS"
+   ],
+   [
+    9,
+    "PEDAL 37 % · 723 Hz"
+   ],
+   [
+    10,
+    "PEDAL 100 % · 2.20 kHz"
+   ],
+   [
+    11,
+    "1/16 · 16 STEPS · 1 BAR"
+   ],
+   [
+    12,
+    "PEDAL 0 % · 400 Hz"
+   ],
+   [
+    13,
+    "PEDAL 100 % · 2.20 kHz"
+   ],
+   [
+    14,
+    "PEDAL 10 % · 475 Hz"
+   ],
+   [
+    15,
+    "1/8T · 12 STEPS · 1 BAR"
+   ],
+   [
+    16,
+    "1/16 · 16 STEPS · 1 BAR"
+   ],
+   [
+    17,
+    "PEDAL 13 % · 502 Hz"
+   ],
+   [
+    18,
+    "PEDAL 44 % · 386 Hz"
+   ],
+   [
+    19,
+    "PEDAL 50 % · 938 Hz"
+   ],
+   [
+    20,
+    "PEDAL 65 % · 1.21 kHz"
+   ],
+   [
+    21,
+    "PEDAL 0 % · 400 Hz"
+   ],
+   [
+    22,
+    "PEDAL 0 % · 170 Hz"
+   ],
+   [
+    23,
+    "PEDAL 31 % · 677 Hz"
+   ],
+   [
+    24,
+    "PEDAL 3 % · 421 Hz"
+   ],
+   [
+    25,
+    "PEDAL 34 % · 715 Hz"
+   ],
+   [
+    26,
+    "PEDAL 15 % · 517 Hz"
+   ],
+   [
+    27,
+    "PEDAL 78 % · 1.51 kHz"
+   ],
+   [
+    28,
+    "PEDAL 57 % · 1.07 kHz"
+   ],
+   [
+    29,
+    "PEDAL 64 % · 1.20 kHz"
+   ],
+   [
+    30,
+    "PEDAL 60 % · 1.12 kHz"
+   ],
+   [
+    31,
+    "1/8T · 12 STEPS · 1 BAR"
+   ],
+   [
+    32,
+    "1/16 · 16 STEPS · 1 BAR"
+   ],
+   [
+    33,
+    "1/8 · 16 STEPS · 2 BARS"
+   ],
+   [
+    34,
+    "PEDAL 69 % · 1.52 kHz"
+   ],
+   [
+    35,
+    "PEDAL 54 % · 1.00 kHz"
+   ],
+   [
+    36,
+    "1/16 · 16 STEPS · 1 BAR"
+   ],
+   [
+    37,
+    "PEDAL 0 % · 400 Hz"
+   ],
+   [
+    38,
+    "PEDAL 79 % · 1.53 kHz"
+   ],
+   [
+    39,
+    "PEDAL 10 % · 475 Hz"
+   ],
+   [
+    40,
+    "1/8T · 12 STEPS · 1 BAR"
+   ],
+   [
+    41,
+    "1/16 · 16 STEPS · 1 BAR"
+   ],
+   [
+    42,
+    "PEDAL 16 % · 523 Hz"
+   ],
+   [
+    43,
+    "PEDAL 67 % · 597 Hz"
+   ],
+   [
+    44,
+    "PEDAL 50 % · 938 Hz"
+   ],
+   [
+    45,
+    "PEDAL 65 % · 1.21 kHz"
+   ],
+   [
+    46,
+    "PEDAL 0 % · 400 Hz"
+   ],
+   [
+    47,
+    "PEDAL 0 % · 170 Hz"
+   ],
+   [
+    48,
+    "PEDAL 67 % · 1.26 kHz"
+   ],
+   [
+    49,
+    "PEDAL 2 % · 412 Hz"
+   ],
+   [
+    50,
+    "PEDAL 34 % · 720 Hz"
+   ],
+   [
+    51,
+    "PEDAL 23 % · 592 Hz"
+   ],
+   [
+    52,
+    "PEDAL 87 % · 1.76 kHz"
+   ],
+   [
+    53,
+    "PEDAL 72 % · 1.37 kHz"
+   ],
+   [
+    54,
+    "PEDAL 84 % · 1.68 kHz"
+   ],
+   [
+    55,
+    "PEDAL 90 % · 1.86 kHz"
+   ],
+   [
+    56,
+    "1/8T · 12 STEPS · 1 BAR"
+   ],
+   [
+    57,
+    "1/16 · 16 STEPS · 1 BAR"
+   ],
+   [
+    58,
+    "1/8 · 16 STEPS · 2 BARS"
+   ],
+   [
+    59,
+    "PEDAL 37 % · 718 Hz"
+   ],
+   [
+    60,
+    "PEDAL 100 % · 2.19 kHz"
+   ],
+   [
+    61,
+    "1/16 · 16 STEPS · 1 BAR"
+   ],
+   [
+    62,
+    "PEDAL 0 % · 400 Hz"
+   ],
+   [
+    63,
+    "PEDAL 100 % · 2.19 kHz"
+   ],
+   [
+    64,
+    "PEDAL 10 % · 478 Hz"
+   ],
+   [
+    65,
+    "1/8T · 12 STEPS · 1 BAR"
+   ],
+   [
+    66,
+    "1/16 · 16 STEPS · 1 BAR"
+   ],
+   [
+    67,
+    "PEDAL 15 % · 516 Hz"
+   ],
+   [
+    68,
+    "PEDAL 29 % · 292 Hz"
+   ],
+   [
+    69,
+    "PEDAL 50 % · 938 Hz"
+   ],
+   [
+    70,
+    "PEDAL 65 % · 1.21 kHz"
+   ],
+   [
+    71,
+    "PEDAL 0 % · 400 Hz"
+   ],
+   [
+    72,
+    "PEDAL 0 % · 170 Hz"
+   ],
+   [
+    73,
+    "PEDAL 35 % · 721 Hz"
+   ],
+   [
+    74,
+    "PEDAL 5 % · 436 Hz"
+   ],
+   [
+    75,
+    "PEDAL 50 % · 940 Hz"
+   ],
+   [
+    76,
+    "PEDAL 27 % · 638 Hz"
+   ],
+   [
+    77,
+    "PEDAL 95 % · 2.00 kHz"
+   ],
+   [
+    78,
+    "PEDAL 88 % · 1.78 kHz"
+   ],
+   [
+    79,
+    "PEDAL 92 % · 1.93 kHz"
+   ],
+   [
+    80,
+    "PEDAL 93 % · 1.96 kHz"
+   ],
+   [
+    81,
+    "1/8T · 12 STEPS · 1 BAR"
+   ],
+   [
+    82,
+    "1/16 · 16 STEPS · 1 BAR"
+   ],
+   [
+    83,
+    "1/8 · 16 STEPS · 2 BARS"
+   ],
+   [
+    84,
+    "PEDAL 71 % · 1.60 kHz"
+   ],
+   [
+    85,
+    "PEDAL 48 % · 904 Hz"
+   ],
+   [
+    86,
+    "1/16 · 16 STEPS · 1 BAR"
+   ],
+   [
+    87,
+    "PEDAL 0 % · 400 Hz"
+   ],
+   [
+    88,
+    "PEDAL 100 % · 2.20 kHz"
+   ],
+   [
+    89,
+    "PEDAL 11 % · 479 Hz"
+   ],
+   [
+    90,
+    "1/8T · 12 STEPS · 1 BAR"
+   ],
+   [
+    91,
+    "1/16 · 16 STEPS · 1 BAR"
+   ],
+   [
+    92,
+    "PEDAL 11 % · 482 Hz"
+   ],
+   [
+    93,
+    "PEDAL 15 % · 227 Hz"
+   ],
+   [
+    94,
+    "PEDAL 50 % · 938 Hz"
+   ],
+   [
+    95,
+    "PEDAL 65 % · 1.21 kHz"
+   ],
+   [
+    96,
+    "PEDAL 0 % · 400 Hz"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "midi": null
+ },
+ {
+  "id": "tape-echo",
+  "name": "Tape Echo",
+  "type": "Tape echo",
+  "by": "olosch",
+  "v": 1,
+  "file": "clips/tape-echo_v1.mp4",
+  "poster": "posters/tape-echo.jpg",
+  "dur": 16.1,
+  "caption": "Tape Echo by olosch is now on Audiotool. A tape echo, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_mix",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "Kingston Dub Chamber"
+   ],
+   [
+    2,
+    "Dub Chords Wash"
+   ],
+   [
+    3,
+    "Vintage Slapback 50s"
+   ],
+   [
+    4,
+    "Bright Spring Slap"
+   ],
+   [
+    5,
+    "Psych Rock Multi-Tap"
+   ],
+   [
+    6,
+    "Ghostly Flutter Trails"
+   ],
+   [
+    7,
+    "Infinite Self-Oscillator"
+   ],
+   [
+    8,
+    "Space Station Distress Call"
+   ],
+   [
+    9,
+    "Surf Spring Tank"
+   ],
+   [
+    10,
+    "Dotted Eighth Groove"
+   ],
+   [
+    11,
+    "Subtle Vocal Thickener"
+   ],
+   [
+    12,
+    "Triplet Bounce"
+   ],
+   [
+    13,
+    "Warm Tape Saturation"
+   ],
+   [
+    14,
+    "Dirty Overdriven Echoes"
+   ],
+   [
+    15,
+    "Shoegaze Wall of Sound"
+   ],
+   [
+    16,
+    "Ambient Cloud Reverb"
+   ],
+   [
+    17,
+    "Cavernous Multi-Head"
+   ],
+   [
+    18,
+    "Melted Cassette Tape"
+   ],
+   [
+    19,
+    "Dark Vintage Echoes"
+   ],
+   [
+    20,
+    "Wobbly Old Tape Loop"
+   ],
+   [
+    21,
+    "Berlin Techno Quarter Delay"
+   ],
+   [
+    22,
+    "16th Note Motorik Grid"
+   ],
+   [
+    23,
+    "Spaghetti Western Twang"
+   ],
+   [
+    24,
+    "Default Studio Setup"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "midi": null
+ },
+ {
+  "id": "duckott",
+  "name": "DUCKott",
+  "type": "Three-band compressor",
+  "by": "dquerg",
+  "v": 1,
+  "file": "clips/duckott_v1.mp4",
+  "poster": "posters/duckott.jpg",
+  "dur": 16.1,
+  "caption": "DUCKott by dquerg is now on Audiotool. A three-band compressor, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_mix",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "OTT"
+   ],
+   [
+    2,
+    "GENTLE DENSITY"
+   ],
+   [
+    3,
+    "CRISPY TOP"
+   ],
+   [
+    4,
+    "DRUM SMASH"
+   ],
+   [
+    5,
+    "VOCAL FORWARD"
+   ],
+   [
+    6,
+    "EVEN BASS"
+   ],
+   [
+    7,
+    "UPWARD ONLY"
+   ],
+   [
+    8,
+    "DOWNWARD ONLY"
+   ],
+   [
+    9,
+    "PAD SHIMMER"
+   ],
+   [
+    10,
+    "DEFAULT"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "midi": null
+ },
+ {
+  "id": "nitida-fx",
+  "name": "Nitida FX",
+  "type": "Effect rack",
+  "by": "andreas",
+  "v": 1,
+  "file": "clips/nitida-fx_v1.mp4",
+  "poster": "posters/nitida-fx.jpg",
+  "dur": 16.1,
+  "caption": "Nitida FX by andreas is now on Audiotool. An effect rack, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_mix",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "CURVE DRIVE"
+   ],
+   [
+    2,
+    "GAIN / WIDTH"
+   ],
+   [
+    3,
+    "Mono Bass 120 Hz"
+   ],
+   [
+    4,
+    "Parallel Crush"
+   ],
+   [
+    5,
+    "STEREO SPREAD"
+   ],
+   [
+    6,
+    "Highpass Clean-up"
+   ],
+   [
+    7,
+    "Stereo Detune"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "midi": null
+ },
+ {
+  "id": "dome",
+  "name": "DOME",
+  "type": "Confined reverb",
+  "by": "splact",
+  "v": 1,
+  "file": "clips/dome_v1.mp4",
+  "poster": "posters/dome.jpg",
+  "dur": 16.1,
+  "caption": "DOME by splact is now on Audiotool. A confined reverb, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_mix",
+  "sweep": true,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": null
+ },
+ {
+  "id": "bside",
+  "name": "B-SIDE",
+  "type": "Vinyl simulator",
+  "by": "splact",
+  "v": 1,
+  "file": "clips/bside_v1.mp4",
+  "poster": "posters/bside.jpg",
+  "dur": 16.1,
+  "caption": "B-SIDE by splact is now on Audiotool. A vinyl simulator, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_mix",
+  "sweep": true,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": null
+ },
+ {
+  "id": "cents",
+  "name": "CENTS",
+  "type": "Chord tuner",
+  "by": "splact",
+  "v": 1,
+  "file": "clips/cents_v1.mp4",
+  "poster": "posters/cents.jpg",
+  "dur": 16.1,
+  "caption": "CENTS by splact is now on Audiotool. A chord tuner, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_mix",
+  "sweep": true,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": null
+ },
+ {
+  "id": "hum",
+  "name": "HUM",
+  "type": "Mix pet",
+  "by": "splact",
+  "v": 1,
+  "file": "clips/hum_v1.mp4",
+  "poster": "posters/hum.jpg",
+  "dur": 16.1,
+  "caption": "HUM by splact is now on Audiotool. A mix pet, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_mix",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": null
+ },
+ {
+  "id": "xystereo",
+  "name": "XY Stereo",
+  "type": "Stereo tool",
+  "by": "kepz",
+  "v": 1,
+  "file": "clips/xystereo_v1.mp4",
+  "poster": "posters/xystereo.jpg",
+  "dur": 16.1,
+  "caption": "XY Stereo by kepz is now on Audiotool. A stereo tool, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_mix",
+  "sweep": true,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": null
+ },
+ {
+  "id": "atlas",
+  "name": "a-Atlas",
+  "type": "Spectral gate",
+  "by": "theclient",
+  "v": 1,
+  "file": "clips/atlas_v1.mp4",
+  "poster": "posters/atlas.jpg",
+  "dur": 16.1,
+  "caption": "a-Atlas by theclient is now on Audiotool. A spectral gate, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_mix",
+  "sweep": true,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": null
+ },
+ {
+  "id": "vollbruch",
+  "name": "VOLLBRUCH",
+  "type": "Modular synth rack",
+  "by": "sandburgen",
+  "v": 1,
+  "file": "clips/vollbruch_v1.mp4",
+  "poster": "posters/vollbruch.jpg",
+  "dur": 15.3,
+  "caption": "VOLLBRUCH by sandburgen is now on Audiotool. A modular synth rack, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "MATERIAL"
+   ],
+   [
+    2,
+    "DRIFT 40"
+   ],
+   [
+    3,
+    "DRIFT 55"
+   ],
+   [
+    4,
+    "VCA OPEN WITHOUT CV"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   4
+  ],
+  "midi": "salvation"
+ }
+]

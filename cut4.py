@@ -15,7 +15,7 @@ frames = sorted(glob.glob(f'{TAKE}/f*.png'))
 m = json.load(open(f'{TAKE}/meta.json'))
 T = len(frames) / FPS
 
-subprocess.run(['python3', os.path.join(ROOT,'level.py'), TAKE, str(T)], check=True)
+subprocess.run(['python3', os.path.join(ROOT,'level.py'), TAKE, str(T), DEV], check=True)
 
 # Einblendungen: Presetnamen bzw. Reglerfahrt, am Ende "Free in Audiotool"
 segs = []

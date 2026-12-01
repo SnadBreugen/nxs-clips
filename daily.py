@@ -1,0 +1,162 @@
+"""daily.py: neue oder geaenderte NXS-Plugins finden und rendern.
+
+1. a-plugins holen bzw. aktualisieren (../a-plugins oder $APLUGINS)
+2. Version jedes Plugins (Manifest "version") mit state.json vergleichen
+3. Fuer neue Devices autoconf.py, dann rec4.py + cut4.py
+4. Ergebnis: review/clips.json aktualisiert, Videos und Poster in review/clips und review/posters,
+   Liste der Neuzugaenge in out/new.json (fuer den Upload auf die Review-Seite)
+
+Optionen: FORCE=a,b (neu rendern, auch ohne Aenderung), ONLY=a,b (nur diese), MAX=8 (hoechstens so viele Devices pro Lauf), INCLUDE_AUDIOTOOL=1 (auch Audiotools eigene Devices)
+"""
+import json, os, re, subprocess, sys, glob, shutil, time
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+APLUGINS = os.path.abspath(os.environ.get('APLUGINS', os.path.join(ROOT, '..', 'a-plugins')))
+PORT = os.environ.get('APLUGINS_PORT', '8095')
+MAX = int(os.environ.get('MAX', '8'))
+ENV = {**os.environ, 'APLUGINS': APLUGINS, 'APLUGINS_PORT': PORT}
+STATE = os.path.join(ROOT, 'state.json')
+REVIEW = os.path.join(ROOT, 'review')
+FX_TAGS = 'audioeffects'
+
+
+def sh(*a, **k):
+    return subprocess.run(a, check=True, text=True, capture_output=True, **k).stdout
+
+
+def update_repo():
+    if os.path.isdir(os.path.join(APLUGINS, '.git')):
+        sh('git', '-C', APLUGINS, 'fetch', '--depth', '1', 'origin', 'main')
+        sh('git', '-C', APLUGINS, 'checkout', '-q', '--detach', 'FETCH_HEAD')
+    else:
+        sh('git', 'clone', '-q', '--depth', '1', 'https://github.com/audiotool/a-plugins', APLUGINS)
+    return sh('git', '-C', APLUGINS, 'rev-parse', '--short', 'HEAD').strip()
+
+
+def plugins():
+    out = {}
+    for f in sorted(glob.glob(os.path.join(APLUGINS, 'site', 'play', 'devices', '*.json'))):
+        m = json.load(open(f))
+        page = os.path.join(APLUGINS, 'site', m['id'], 'index.html')
+        if not os.path.exists(page):
+            continue
+        h = open(page, encoding='utf-8').read()
+        au = re.search(r'"author":\{"@type":"\w+","name":"([^"]+)"', h)
+        author = au.group(1) if au else ''
+        if author == 'Audiotool' and os.environ.get('INCLUDE_AUDIOTOOL') != '1':
+            continue
+        out[m['id']] = {'version': m.get('version', ''), 'kind': m.get('type', '')}
+    return out
+
+
+def serve():
+    for f in glob.glob(os.path.join(ROOT, 'loops', '*.wav')):
+        shutil.copy(f, os.path.join(APLUGINS, 'site', 'media', 'loops'))
+    try:
+        subprocess.run(['curl', '-s', '-o', '/dev/null', f'http://127.0.0.1:{PORT}/'], check=True)
+    except subprocess.CalledProcessError:
+        subprocess.Popen(['python3', '-m', 'http.server', PORT, '--bind', '127.0.0.1', '--directory', os.path.join(APLUGINS, 'site')],
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+        time.sleep(1.5)
+
+
+def caption(info, kind):
+    t = info['type']
+    art = 'An' if t[:1].lower() in 'aeiou' or t[:1] == '8' else 'A'
+    t2 = t if t[:2].isupper() else t[:1].lower() + t[1:]
+    tag = 'audioeffects' if kind == 'vst_effect' else 'drummachine' if re.search(r'drum|beat|kick|rhythm', t.lower()) else 'synthesizer'
+    return (f"{info['name']} by {info['by']} is now on Audiotool. {art} {t2}, built as an NXS device.\n\n"
+            f"Find all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #{tag}")
+
+
+def render(dev, v):
+    take = os.path.join(ROOT, 'T', dev)
+    shutil.rmtree(take, ignore_errors=True)
+    log = open(os.path.join(ROOT, 'T', dev + '.log'), 'w')
+    for cmd in (['python3', 'rec4.py', dev, take], ['python3', 'cut4.py', dev, take, f'out/nxs_{dev}_v{v}']):
+        r = subprocess.run(['timeout', '600'] + cmd, cwd=ROOT, env=ENV, stdout=log, stderr=subprocess.STDOUT)
+        if r.returncode:
+            return False
+    return os.path.exists(os.path.join(ROOT, 'out', f'nxs_{dev}_v{v}_hochkant.mp4'))
+
+
+def main():
+    os.makedirs(os.path.join(ROOT, 'T'), exist_ok=True)
+    os.makedirs(os.path.join(ROOT, 'out'), exist_ok=True)
+    os.makedirs(os.path.join(REVIEW, 'clips'), exist_ok=True)
+    os.makedirs(os.path.join(REVIEW, 'posters'), exist_ok=True)
+    head = update_repo()
+    state = json.load(open(STATE)) if os.path.exists(STATE) else {}
+    clips = json.load(open(os.path.join(REVIEW, 'clips.json')))
+    byid = {c['id']: c for c in clips}
+    P = plugins()
+    todo = [d for d in P if state.get(d, {}).get('version') != P[d]['version']]
+    todo.sort(key=lambda d: (d in state, d))          # neue zuerst, dann geaenderte
+    skipped = [d for d in todo if state.get(d, {}).get('failed') == P[d]['version']]
+    todo = [d for d in todo if d not in skipped]
+    force = [d for d in os.environ.get('FORCE', '').split(',') if d and d in P]
+    todo = force + [d for d in todo if d not in force]
+    if os.environ.get('ONLY'):
+        todo = [d for d in todo if d in os.environ['ONLY'].split(',')]
+    todo = todo[:MAX]
+    print(f'a-plugins {head}: {len(P)} Plugins, {len(todo)} zu rendern: {todo}', flush=True)
+    serve()
+    D = json.load(open(os.path.join(ROOT, 'devices.json')))
+    need_conf = [d for d in todo if d not in D or D[d].get('auto')]
+    how = {}
+    if need_conf:
+        r = subprocess.run(['python3', 'autoconf.py'] + need_conf, cwd=ROOT, env=ENV, capture_output=True, text=True)
+        print(r.stdout[-3000:], r.stderr[-2000:], flush=True)
+        try:
+            how = json.load(open(os.path.join(ROOT, 'out', 'autoconf.json')))
+        except Exception:
+            how = {}
+    D = json.load(open(os.path.join(ROOT, 'devices.json')))
+    I = json.load(open(os.path.join(ROOT, 'info.json')))
+    new = []
+    for d in todo:
+        if d not in D or d not in I:
+            state[d] = {**state.get(d, {}), 'failed': P[d]['version']}
+            new.append({'id': d, 'ok': False, 'reason': how.get(d, 'keine Konfiguration')})
+            continue
+        v = byid[d]['v'] + 1 if d in byid else 1
+        while os.path.exists(os.path.join(ROOT, 'out', f'nxs_{d}_v{v}_hochkant.mp4')):
+            v += 1
+        serve()
+        ok = render(d, v)
+        print(('OK ' if ok else 'FAIL ') + d + f' v{v}', flush=True)
+        if not ok:
+            state[d] = {**state.get(d, {}), 'failed': P[d]['version']}
+            new.append({'id': d, 'ok': False, 'reason': 'Render fehlgeschlagen, Log T/' + d + '.log'})
+            continue
+        src = os.path.join(ROOT, 'out', f'nxs_{d}_v{v}_hochkant.mp4')
+        fn = f'{d}_v{v}.mp4'
+        shutil.copy(src, os.path.join(REVIEW, 'clips', fn))
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', '1.2', '-i', src, '-frames:v', '1',
+                        '-vf', 'scale=360:-2', '-q:v', '4', os.path.join(REVIEW, 'posters', d + '.jpg')], check=True)
+        dur = float(sh('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src))
+        info = I[d]
+        entry = {'id': d, 'name': info['name'], 'type': info['type'], 'by': info['by'], 'v': v,
+                 'file': 'clips/' + fn, 'poster': f'posters/{d}.jpg', 'dur': round(dur, 1)}
+        changed = d in byid
+        if changed:
+            old = byid[d]
+            entry['caption'] = old.get('caption') or caption(info, P[d]['kind'])
+            old.update(entry)
+        else:
+            entry['caption'] = caption(info, P[d]['kind'])
+            clips.append(entry); byid[d] = entry
+        state[d] = {'version': P[d]['version'], 'v': v}
+        new.append({'id': d, 'ok': True, 'v': v, 'file': 'clips/' + fn, 'poster': f'posters/{d}.jpg',
+                    'updated': changed, 'how': how.get(d, 'manual' if not D[d].get('auto') else '')})
+    json.dump(clips, open(os.path.join(REVIEW, 'clips.json'), 'w'), indent=1, ensure_ascii=False)
+    json.dump(state, open(STATE, 'w'), indent=1, sort_keys=True)
+    subprocess.run(['python3', 'merge_presets.py'], cwd=ROOT)
+    json.dump({'aplugins': head, 'results': new, 'skipped_failed': skipped,
+               'left': max(0, len([d for d in P if state.get(d, {}).get('version') != P[d]['version']]) - len(skipped))},
+              open(os.path.join(ROOT, 'out', 'new.json'), 'w'), indent=1)
+    print(json.dumps(new, indent=1))
+
+
+if __name__ == '__main__':
+    main()

@@ -26,3 +26,16 @@ a-plugins wird nach `../a-plugins` geklont, falls nicht vorhanden (oder Pfad üb
 - `arrows.py`: Hilfsskript, um Preset-Pfeile automatisch zu finden.
 
 Neue Devices brauchen derzeit einen Eintrag in beiden Dateien. Geplant: das automatisch aus den Manifesten in `a-plugins/site/play/devices/` ableiten.
+
+## Täglicher Lauf
+
+`daily.py` holt a-plugins, vergleicht die Version jedes Plugins (Feld `version` im Manifest) mit `state.json` und rendert neue oder geänderte Plugins (höchstens `MAX`, Standard 8). Neue Devices richtet `autoconf.py` selbst ein:
+
+- Name, Typ und Bauer aus der Device-Seite
+- Bildausschnitt aus `.player-box`
+- Sound wechseln über das Preset-Menü, sonst über einen gefundenen "weiter"-Pfeil, sonst über einen Regler-Sweep
+- Instrumente bekommen MIDI passend zum Typ, Effekte den ersten Loop der Seite
+
+Ergebnis: `review/clips.json` (Liste für die Review-Seite), Videos und Poster in `review/clips` und `review/posters` (nicht im Repo), `out/new.json` (was neu ist). Audiotools eigene Devices bleiben draußen, außer mit `INCLUDE_AUDIOTOOL=1`.
+
+Review-Seite: https://claude.ai/artifact/CGsH3FgwRrkVEgrv3LpNgU (Artifact-Slug `5b4baa73-693d-497e-bcd7-906125674c6d`). `review/index.html` ist ihr Quelltext.

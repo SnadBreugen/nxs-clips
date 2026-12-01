@@ -2,3 +2,5 @@ T/
 out/
 __pycache__/
 *.log
+review/clips/
+review/posters/

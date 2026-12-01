@@ -1,0 +1,110 @@
+{
+ "atlas": {
+  "v": 1,
+  "version": "bc5b026d-6d8d-4fe1-9dae-1fbbf09c5396"
+ },
+ "aurora": {
+  "v": 2,
+  "version": "fe3022e7-e779-4b16-b22c-f1abcacf79ba"
+ },
+ "bd8": {
+  "v": 2,
+  "version": "da121ad3-1a33-4b64-a524-addf3424074e"
+ },
+ "bside": {
+  "v": 1,
+  "version": "3223ac5b-3b31-4659-883a-45c81cf78ab3"
+ },
+ "cascade": {
+  "v": 2,
+  "version": "573f789a-0cb0-4dee-8c03-0b5db10434f8"
+ },
+ "caticom": {
+  "v": 1,
+  "version": "ed899c32-1da7-4ef9-962e-e1ad4f8e84d6"
+ },
+ "cents": {
+  "v": 1,
+  "version": "278ef230-af45-4de2-af83-144a8ae8c6bf"
+ },
+ "dome": {
+  "v": 1,
+  "version": "dea31019-5527-49ab-88b3-83bf7b118a2d"
+ },
+ "duckott": {
+  "v": 1,
+  "version": "502dddf4-d050-4409-8ff9-26184c7e0a09"
+ },
+ "hum": {
+  "v": 1,
+  "version": "a724dd9e-514d-42bb-9343-da1ee699fe42"
+ },
+ "larynx": {
+  "v": 1,
+  "version": "7c6a6e5f-54c9-4e63-bdcf-70a2541fb7c0"
+ },
+ "lmdrum": {
+  "v": 2,
+  "version": "61828ed4-2f3e-4dca-a72b-6fa69684a1b6"
+ },
+ "model-d": {
+  "v": 2,
+  "version": "f51e3a53-1415-4697-9561-5f813bb6c769"
+ },
+ "nitida-fx": {
+  "v": 1,
+  "version": 30
+ },
+ "nitidawt": {
+  "v": 6,
+  "version": 145
+ },
+ "nyan": {
+  "v": 1,
+  "version": "7a68fb07-e72c-4762-ac4f-a735c7539f27"
+ },
+ "opal": {
+  "v": 2,
+  "version": "91e8d8b2-47d6-418b-95a8-4674a507d48f"
+ },
+ "quack": {
+  "v": 2,
+  "version": "cc61e91a-e04a-45db-97f4-fb6c87e233c2"
+ },
+ "reese": {
+  "v": 3,
+  "version": "40f0e502-5643-43bf-984c-7f41222d2519"
+ },
+ "rhythm-wah": {
+  "v": 1,
+  "version": "f04272f3-8f56-417f-ba58-551f48da9b6e"
+ },
+ "sid": {
+  "v": 1,
+  "version": "03d75512-ab7c-4b96-b5e9-a38acc6bc28b"
+ },
+ "tape": {
+  "v": 1,
+  "version": "de3d4811-860f-47ba-9da1-86af2b8bb610"
+ },
+ "tape-echo": {
+  "v": 1,
+  "version": "ca885b1e-c052-4ab0-a358-d57a9e7d1ca2"
+ },
+ "teeth": {
+  "v": 1,
+  "version": "35c97d41-bc51-4524-ae5d-d98de63b8c0f"
+ },
+ "vocoder": {
+  "v": 1,
+  "version": "2329922a-5873-4775-8642-51760659b730"
+ },
+ "vollbruch": {
+  "v": 1,
+  "version": "fcfc6c6a-ea3b-4224-9ff4-5752ec45c4c4"
+ },
+ "xystereo": {
+  "v": 1,
+  "version": "4c95ef81-a7eb-4a2b-aaf4-449a1344d0d3"
+ }
+}
