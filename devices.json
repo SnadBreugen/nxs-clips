@@ -195,7 +195,7 @@
   ]
  },
  "tape": {
-  "loop": "vp_mix",
+  "loop": "vp_2",
   "next": [
    1181,
    200
@@ -221,7 +221,7 @@
   ]
  },
  "teeth": {
-  "loop": "vp_mix",
+  "loop": "vp_2",
   "next": [
    775,
    177
@@ -234,7 +234,7 @@
   ]
  },
  "rhythm-wah": {
-  "loop": "vp_mix",
+  "loop": "vp_2",
   "next": [
    850,
    170
@@ -247,7 +247,7 @@
   ]
  },
  "tape-echo": {
-  "loop": "vp_mix",
+  "loop": "vp_2",
   "next": [
    520,
    477
@@ -260,7 +260,7 @@
   ]
  },
  "duckott": {
-  "loop": "vp_mix",
+  "loop": "vp_2",
   "next": [
    754,
    170
@@ -273,7 +273,7 @@
   ]
  },
  "nitida-fx": {
-  "loop": "vp_mix",
+  "loop": "vp_2",
   "next": [
    861,
    153
@@ -286,7 +286,7 @@
   ]
  },
  "dome": {
-  "loop": "vp_mix",
+  "loop": "vp_2",
   "knob": [
    362,
    356
@@ -299,7 +299,7 @@
   ]
  },
  "bside": {
-  "loop": "vp_mix",
+  "loop": "vp_2",
   "knob": [
    1170,
    558
@@ -312,7 +312,7 @@
   ]
  },
  "cents": {
-  "loop": "vp_mix",
+  "loop": "vp_2",
   "knob": [
    1045,
    510
@@ -325,7 +325,7 @@
   ]
  },
  "hum": {
-  "loop": "vp_mix",
+  "loop": "vp_2",
   "stage": [
    205,
    140,
@@ -334,7 +334,7 @@
   ]
  },
  "xystereo": {
-  "loop": "vp_mix",
+  "loop": "vp_2",
   "knob": [
    720,
    623
@@ -347,7 +347,7 @@
   ]
  },
  "atlas": {
-  "loop": "vp_mix",
+  "loop": "vp_2",
   "knob": [
    456,
    670
@@ -426,7 +426,7 @@
    1000,
    640
   ],
-  "loop": "vp_mix",
+  "loop": "vp_2",
   "next": [
    709,
    172
@@ -440,7 +440,7 @@
    889,
    640
   ],
-  "loop": "vp_mix",
+  "loop": "vp_2",
   "next": [
    1118,
    192
@@ -502,7 +502,7 @@
    1030,
    420
   ],
-  "loop": "vp_mix",
+  "loop": "vp_2",
   "next": [
    1078,
    176

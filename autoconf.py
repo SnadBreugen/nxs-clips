@@ -137,7 +137,7 @@ async def configure(b, dev, info):
     x1, y1 = min(1440, box['x'] + box['width']), min(1300, box['y'] + box['height'])
     cfg = {'auto': True, 'stage': [round(x0), round(y0), round(x1 - x0), round(y1 - y0)]}
     if info['kind'] == 'vst_effect' or not info['keys']:
-        cfg['loop'] = 'vp_mix'   # eigene Loops (Valley Pilgrim), nicht die Loops aus a-plugins
+        cfg['loop'] = 'vp_2'   # eigene Loops (Valley Pilgrim), nicht die Loops aus a-plugins
     else:
         cfg['midi'] = midi_for(info)
         if info['octave'] and int(info['octave']) <= 36 and cfg['midi'] not in ('drums', 'kick'):

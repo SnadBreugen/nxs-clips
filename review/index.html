@@ -99,14 +99,14 @@ details summary{cursor:pointer;color:var(--dim);font-size:13px;min-height:28px}
   <textarea id="patx" placeholder="What should change in this clip?"></textarea>
  </div>
 </div>
-<div class="status">v1.4</div>
+<div class="status">v1.5</div>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LBL={review:'To review',changes:'Changes requested',rerender:'Re-render queued',approved:'Approved'};
 const MIDI=[['keys','Keys (Synthetic Tremolo)'],['lead','Lead (Eighty Vibes)'],['arp','Arp (Cased)'],['calling','Synth (Calling)'],['salvation','Pluck (Salvation)'],['within','Synth (Within)'],['bass','Bass (Renegade)'],['organ','Organ (Lofi Vinyl)'],['drums','Drum pattern'],['kick','Kick pattern']];
-const LOOPS=['vp_mix','vp_1','vp_2','vp_3','vp_4','vp_5','vp_6'];
+const LOOPS=['vp_1','vp_2','vp_3','vp_4','vp_5','vp_6'];
 const LOOPN={vp_mix:'Valley Pilgrim (all stems)',vp_1:'Valley Pilgrim stem 1',vp_2:'Valley Pilgrim stem 2',vp_3:'Valley Pilgrim stem 3',vp_4:'Valley Pilgrim stem 4',vp_5:'Valley Pilgrim stem 5',vp_6:'Valley Pilgrim vocal'};
 const opt=(v,l,sel)=>`<option value="${esc(v)}"${String(v)===String(sel)?' selected':''}>${esc(l)}</option>`;
 let clips=[],state={},filter='review',db=null,paList=[],paI=0;
