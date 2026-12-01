@@ -1,0 +1,146 @@
+{
+ "aurora": {
+  "name": "Aurora",
+  "type": "String ensemble synth",
+  "by": "olosch"
+ },
+ "bd8": {
+  "name": "Bass Drum 8",
+  "type": "Kick and sub generator",
+  "by": "olosch"
+ },
+ "cascade": {
+  "name": "Cascade",
+  "type": "Polyphonic analog-style synth",
+  "by": "olosch"
+ },
+ "caticom": {
+  "name": "Caticom",
+  "type": "Chiptune synth",
+  "by": "joa",
+  "knob": "Cutoff"
+ },
+ "larynx": {
+  "name": "Larynx",
+  "type": "Vocal tract synth",
+  "by": "rcnd",
+  "knob": "Tract size"
+ },
+ "lmdrum": {
+  "name": "LM-Drum",
+  "type": "Vintage drum machine",
+  "by": "olosch"
+ },
+ "model-d": {
+  "name": "Model D",
+  "type": "Monophonic analog synth",
+  "by": "olosch"
+ },
+ "nitidawt": {
+  "name": "Nitida WT",
+  "type": "Wavetable synth",
+  "by": "andreas"
+ },
+ "nyan": {
+  "name": "Nyan Vocalist",
+  "type": "Vocal synth",
+  "by": "joa",
+  "knob": "Tract length"
+ },
+ "opal": {
+  "name": "Opal",
+  "type": "Six-operator FM synth",
+  "by": "olosch"
+ },
+ "quack": {
+  "name": "Quack",
+  "type": "Hybrid synth",
+  "by": "dquerg"
+ },
+ "reese": {
+  "name": "Reese",
+  "type": "Mono bass synth",
+  "by": "sandburgen"
+ },
+ "sid": {
+  "name": "SID 6581",
+  "type": "8-bit chip synth",
+  "by": "olosch",
+  "knob": "Cutoff"
+ },
+ "tape": {
+  "name": "Tape",
+  "type": "Tape machine",
+  "by": "olosch"
+ },
+ "vocoder": {
+  "name": "Vocoder",
+  "type": "Channel vocoder",
+  "by": "olosch"
+ },
+ "teeth": {
+  "name": "TEETH",
+  "type": "Comb, flanger and phaser filter",
+  "by": "fonder"
+ },
+ "rhythm-wah": {
+  "name": "Rhythm Wah",
+  "type": "Wah",
+  "by": "olosch"
+ },
+ "tape-echo": {
+  "name": "Tape Echo",
+  "type": "Tape echo",
+  "by": "olosch"
+ },
+ "duckott": {
+  "name": "DUCKott",
+  "type": "Three-band compressor",
+  "by": "dquerg"
+ },
+ "nitida-fx": {
+  "name": "Nitida FX",
+  "type": "Effect rack",
+  "by": "andreas"
+ },
+ "dome": {
+  "name": "DOME",
+  "type": "Confined reverb",
+  "by": "splact",
+  "knob": "Decay"
+ },
+ "bside": {
+  "name": "B-SIDE",
+  "type": "Vinyl simulator",
+  "by": "splact",
+  "knob": "Wow"
+ },
+ "cents": {
+  "name": "CENTS",
+  "type": "Chord tuner",
+  "by": "splact",
+  "knob": "Reference"
+ },
+ "hum": {
+  "name": "HUM",
+  "type": "Mix pet",
+  "by": "splact"
+ },
+ "xystereo": {
+  "name": "XY Stereo",
+  "type": "Stereo tool",
+  "by": "kepz",
+  "knob": "Width"
+ },
+ "atlas": {
+  "name": "a-Atlas",
+  "type": "Spectral gate",
+  "by": "theclient",
+  "knob": "Threshold"
+ },
+ "vollbruch": {
+  "name": "VOLLBRUCH",
+  "type": "Modular synth rack",
+  "by": "sandburgen"
+ }
+}
