@@ -100,12 +100,12 @@ details summary{cursor:pointer;color:var(--dim);font-size:13px;min-height:28px}
   <textarea id="patx" placeholder="What should change in this clip?"></textarea>
  </div>
 </div>
-<div class="status">v1.7</div>
+<div class="status">v1.8</div>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LBL={review:'To review',changes:'Changes requested',rerender:'Re-render queued',approved:'Approved'};
+const LBL={review:'To review',changes:'Changes requested',approved:'Approved'};
 const MIDI=[['keys','Keys (Synthetic Tremolo)'],['lead','Lead (Eighty Vibes)'],['arp','Arp (Cased)'],['calling','Synth (Calling)'],['salvation','Pluck (Salvation)'],['within','Synth (Within)'],['bass','Bass (Renegade)'],['organ','Organ (Lofi Vinyl)'],['drums','Drum pattern'],['kick','Kick pattern']];
 const LOOPS=['vp_1','vp_2','vp_3','vp_4','vp_5','vp_6'];
 const LOOPN={vp_mix:'Valley Pilgrim (all stems)',vp_1:'Valley Pilgrim stem 1',vp_2:'Valley Pilgrim stem 2',vp_3:'Valley Pilgrim stem 3',vp_4:'Valley Pilgrim stem 4',vp_5:'Valley Pilgrim stem 5',vp_6:'Valley Pilgrim vocal'};
@@ -115,13 +115,13 @@ const keep=new Set(); // Clips, die nach einem Klick in der aktuellen Ansicht bl
 try{filter=localStorage.getItem('nxsf')||'review'}catch(e){}
 
 const st=id=>state[id]||{};
-const status=id=>st(id).status||'review';
+const status=id=>{const x=st(id).status||'review';return x==='rerender'?'review':x};
 const visible=()=>clips.filter(c=>filter==='all'||status(c.id)===filter||keep.has(c.id));
 const fmt=t=>{const d=new Date(t);return d.toLocaleDateString(undefined,{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'})};
 
 function tabs(){
-  const n={review:0,changes:0,rerender:0,approved:0};clips.forEach(c=>n[status(c.id)]++);
-  const keys=['review','changes','rerender','approved','all'];
+  const n={review:0,changes:0,approved:0};clips.forEach(c=>n[status(c.id)]++);
+  const keys=['review','changes','approved','all'];
   $('#tabs').innerHTML=keys.map(k=>`<button data-f="${k}" aria-pressed="${k===filter}">${k==='all'?'All':LBL[k]}<b>${k==='all'?clips.length:n[k]}</b></button>`).join('');
   const tot=clips.length||1;
   $('#meter').innerHTML=`<i style="width:${n.approved/tot*100}%;background:var(--cy)"></i><i style="width:${n.changes/tot*100}%;background:var(--am)"></i>`;
@@ -130,7 +130,7 @@ function tabs(){
 function card(c){
   const s=st(c.id),stt=status(c.id),notes=s.notes||[];
   return `<article class="clip" id="c-${esc(c.id)}" data-id="${esc(c.id)}">
-   <div class="hd"><h2>${esc(c.name)}</h2><span class="by">by ${esc(c.by)}</span><span class="st ${stt}">${LBL[stt]}</span></div>
+   <div class="hd"><h2>${esc(c.name)}</h2><span class="by">by ${esc(c.by)}</span><span class="st ${stt}">${LBL[stt]}${s.render?' . rendering':''}</span></div>
    <div class="vid"><video preload="none" playsinline controls poster="${esc(c.poster)}" src="${esc(c.file)}"></video></div>
    <div class="meta">${esc(c.type)} . v${esc(c.v)} . ${esc(c.dur)} s</div>
    <div class="row"><button class="ok" data-a="ok" aria-pressed="${stt==='approved'}">${stt==='approved'?'Approved':'Approve'}</button><button data-a="copy">Copy caption</button><a class="dl" href="${esc(new URL(c.file,location.href).href)}" target="_blank" rel="noopener">Open video</a></div>
@@ -154,7 +154,7 @@ function soundBlock(c){
   return `<details class="snd"><summary>Sound settings</summary>
    <label class="sw"><input type="checkbox" data-a="fx"${fx?' checked':''}> Reverb and delay</label>
    ${src}${pre}
-   <button data-a="rr">Re-render with these settings</button></details>`;
+   <button data-a="rr">Apply</button><span class="meta">${r.t?'New version is being rendered with these settings. It replaces the clip here, usually within an hour.':'Changes are rendered in the background and replace the clip here.'}</span></details>`;
 }
 
 function render(){
@@ -196,7 +196,7 @@ $('#grid').addEventListener('click',async e=>{
     const ps=[...el.querySelectorAll('[data-a=pre]')].map(x=>Number(x.value));
     if(ps.length)req.presets=ps;
     const all=Object.fromEntries((c.presets_all||[]).map(([k,n])=>[k,n]));
-    const txt='Re-render: '+(req.fx?'reverb and delay on':'reverb and delay off')+(req.midi?', MIDI '+req.midi:'')+(req.loop?', loop '+req.loop:'')+(req.presets?', presets '+req.presets.map(k=>all[k]||k).join(' / '):'');
+    const txt='Settings: '+(req.fx?'reverb and delay on':'reverb and delay off')+(req.midi?', MIDI '+req.midi:'')+(req.loop?', loop '+req.loop:'')+(req.presets?', presets '+req.presets.map(k=>all[k]||k).join(' / '):'');
     const notes=[...(st(id).notes||[]),{t:Date.now(),by:'snad',text:txt}];
     save(id,{status:'rerender',render:req,notes});
   }
