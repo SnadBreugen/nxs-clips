@@ -99,7 +99,7 @@ details summary{cursor:pointer;color:var(--dim);font-size:13px;min-height:28px}
   <textarea id="patx" placeholder="What should change in this clip?"></textarea>
  </div>
 </div>
-<div class="status">v1.5</div>
+<div class="status">v1.6</div>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -110,11 +110,12 @@ const LOOPS=['vp_1','vp_2','vp_3','vp_4','vp_5','vp_6'];
 const LOOPN={vp_mix:'Valley Pilgrim (all stems)',vp_1:'Valley Pilgrim stem 1',vp_2:'Valley Pilgrim stem 2',vp_3:'Valley Pilgrim stem 3',vp_4:'Valley Pilgrim stem 4',vp_5:'Valley Pilgrim stem 5',vp_6:'Valley Pilgrim vocal'};
 const opt=(v,l,sel)=>`<option value="${esc(v)}"${String(v)===String(sel)?' selected':''}>${esc(l)}</option>`;
 let clips=[],state={},filter='review',db=null,paList=[],paI=0;
+const keep=new Set(); // Clips, die nach einem Klick in der aktuellen Ansicht bleiben, bis der Tab gewechselt wird
 try{filter=localStorage.getItem('nxsf')||'review'}catch(e){}
 
 const st=id=>state[id]||{};
 const status=id=>st(id).status||'review';
-const visible=()=>clips.filter(c=>filter==='all'||status(c.id)===filter);
+const visible=()=>clips.filter(c=>filter==='all'||status(c.id)===filter||keep.has(c.id));
 const fmt=t=>{const d=new Date(t);return d.toLocaleDateString(undefined,{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'})};
 
 function tabs(){
@@ -164,6 +165,7 @@ function render(){
 function flash(t){$('#flash').textContent=t}
 
 async function save(id,patch){
+  keep.add(id);
   state[id]={...st(id),...patch};
   render();
   if(!db){flash('Not saved: database not available in this view');return}
@@ -177,7 +179,7 @@ function approve(id){return save(id,{status:status(id)==='approved'?'review':'ap
 
 $('#tabs').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  filter=b.dataset.f;try{localStorage.setItem('nxsf',filter)}catch(e){}
+  filter=b.dataset.f;keep.clear();try{localStorage.setItem('nxsf',filter)}catch(e){}
   render();
 });
 
