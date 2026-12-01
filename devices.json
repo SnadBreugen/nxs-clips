@@ -208,7 +208,7 @@
   ]
  },
  "vocoder": {
-  "loop": "vp_mix",
+  "loop": "vp_6",
   "next": [
    1161,
    197

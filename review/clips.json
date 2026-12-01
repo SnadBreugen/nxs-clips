@@ -1842,8 +1842,8 @@
   "name": "Reese",
   "type": "Mono bass synth",
   "by": "sandburgen",
-  "v": 3,
-  "file": "clips/reese_v3.mp4",
+  "v": 4,
+  "file": "clips/reese_v4.mp4",
   "poster": "posters/reese.jpg",
   "dur": 15.3,
   "caption": "Reese by sandburgen is now on Audiotool. A mono bass synth, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
@@ -1921,8 +1921,8 @@
   "name": "Caticom",
   "type": "Chiptune synth",
   "by": "joa",
-  "v": 1,
-  "file": "clips/caticom_v1.mp4",
+  "v": 2,
+  "file": "clips/caticom_v2.mp4",
   "poster": "posters/caticom.jpg",
   "dur": 15.3,
   "caption": "Caticom by joa is now on Audiotool. A chiptune synth, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
@@ -1938,8 +1938,8 @@
   "name": "SID 6581",
   "type": "8-bit chip synth",
   "by": "olosch",
-  "v": 1,
-  "file": "clips/sid_v1.mp4",
+  "v": 2,
+  "file": "clips/sid_v2.mp4",
   "poster": "posters/sid.jpg",
   "dur": 15.3,
   "caption": "SID 6581 by olosch is now on Audiotool. An 8-bit chip synth, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
@@ -1955,8 +1955,8 @@
   "name": "Nyan Vocalist",
   "type": "Vocal synth",
   "by": "joa",
-  "v": 1,
-  "file": "clips/nyan_v1.mp4",
+  "v": 3,
+  "file": "clips/nyan_v3.mp4",
   "poster": "posters/nyan.jpg",
   "dur": 15.3,
   "caption": "Nyan Vocalist by joa is now on Audiotool. A vocal synth, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
@@ -1972,8 +1972,8 @@
   "name": "Larynx",
   "type": "Vocal tract synth",
   "by": "rcnd",
-  "v": 1,
-  "file": "clips/larynx_v1.mp4",
+  "v": 2,
+  "file": "clips/larynx_v2.mp4",
   "poster": "posters/larynx.jpg",
   "dur": 15.3,
   "caption": "Larynx by rcnd is now on Audiotool. A vocal tract synth, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
@@ -1989,10 +1989,10 @@
   "name": "Tape",
   "type": "Tape machine",
   "by": "olosch",
-  "v": 1,
-  "file": "clips/tape_v1.mp4",
+  "v": 2,
+  "file": "clips/tape_v2.mp4",
   "poster": "posters/tape.jpg",
-  "dur": 16.1,
+  "dur": 15.2,
   "caption": "Tape by olosch is now on Audiotool. A tape machine, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
   "loop": "vp_mix",
   "sweep": false,
@@ -2088,12 +2088,12 @@
   "name": "Vocoder",
   "type": "Channel vocoder",
   "by": "olosch",
-  "v": 1,
-  "file": "clips/vocoder_v1.mp4",
+  "v": 2,
+  "file": "clips/vocoder_v2.mp4",
   "poster": "posters/vocoder.jpg",
-  "dur": 16.1,
+  "dur": 15.2,
   "caption": "Vocoder by olosch is now on Audiotool. A channel vocoder, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_mix",
+  "loop": "vp_6",
   "sweep": false,
   "fx": true,
   "presets_all": [
@@ -2191,10 +2191,10 @@
   "name": "TEETH",
   "type": "Comb, flanger and phaser filter",
   "by": "fonder",
-  "v": 1,
-  "file": "clips/teeth_v1.mp4",
+  "v": 2,
+  "file": "clips/teeth_v2.mp4",
   "poster": "posters/teeth.jpg",
-  "dur": 16.1,
+  "dur": 15.2,
   "caption": "TEETH by fonder is now on Audiotool. A comb, flanger and phaser filter, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
   "loop": "vp_mix",
   "sweep": false,
@@ -2254,10 +2254,10 @@
   "name": "Rhythm Wah",
   "type": "Wah",
   "by": "olosch",
-  "v": 1,
-  "file": "clips/rhythm-wah_v1.mp4",
+  "v": 2,
+  "file": "clips/rhythm-wah_v2.mp4",
   "poster": "posters/rhythm-wah.jpg",
-  "dur": 16.1,
+  "dur": 15.2,
   "caption": "Rhythm Wah by olosch is now on Audiotool. A wah, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
   "loop": "vp_mix",
   "sweep": false,
@@ -2265,23 +2265,23 @@
   "presets_all": [
    [
     1,
-    "PEDAL 31 % · 679 Hz"
+    null
    ],
    [
     2,
-    "PEDAL 90 % · 1.85 kHz"
+    "Quarter Pump"
    ],
    [
     3,
-    "PEDAL 78 % · 1.51 kHz"
+    "Offbeat Quack"
    ],
    [
     4,
-    "PEDAL 91 % · 1.88 kHz"
+    "Swung Eighths"
    ],
    [
     5,
-    "PEDAL 95 % · 2.02 kHz"
+    "Dotted Push"
    ],
    [
     6,
@@ -2297,11 +2297,11 @@
    ],
    [
     9,
-    "PEDAL 37 % · 723 Hz"
+    "Ballad Breath"
    ],
    [
     10,
-    "PEDAL 100 % · 2.20 kHz"
+    "Call and Response"
    ],
    [
     11,
@@ -2309,15 +2309,15 @@
    ],
    [
     12,
-    "PEDAL 0 % · 400 Hz"
+    "Chop"
    ],
    [
     13,
-    "PEDAL 100 % · 2.20 kHz"
+    "Skank"
    ],
    [
     14,
-    "PEDAL 10 % · 475 Hz"
+    "Backbeat Swell"
    ],
    [
     15,
@@ -2329,330 +2329,46 @@
    ],
    [
     17,
-    "PEDAL 13 % · 502 Hz"
+    "Funk Sixteenths"
    ],
    [
     18,
-    "PEDAL 44 % · 386 Hz"
+    "Bass Funk"
    ],
    [
     19,
-    "PEDAL 50 % · 938 Hz"
+    "Manual Pedal"
    ],
    [
     20,
-    "PEDAL 65 % · 1.21 kHz"
+    "Parked Wah"
    ],
    [
     21,
-    "PEDAL 0 % · 400 Hz"
+    "Touch Wah"
    ],
    [
     22,
-    "PEDAL 0 % · 170 Hz"
+    "Bass Envelope"
    ],
    [
     23,
-    "PEDAL 31 % · 677 Hz"
+    "Slow Sweep"
    ],
    [
     24,
-    "PEDAL 3 % · 421 Hz"
+    "Quarter Sweep"
    ],
    [
     25,
-    "PEDAL 34 % · 715 Hz"
-   ],
-   [
-    26,
-    "PEDAL 15 % · 517 Hz"
-   ],
-   [
-    27,
-    "PEDAL 78 % · 1.51 kHz"
-   ],
-   [
-    28,
-    "PEDAL 57 % · 1.07 kHz"
-   ],
-   [
-    29,
-    "PEDAL 64 % · 1.20 kHz"
-   ],
-   [
-    30,
-    "PEDAL 60 % · 1.12 kHz"
-   ],
-   [
-    31,
-    "1/8T · 12 STEPS · 1 BAR"
-   ],
-   [
-    32,
-    "1/16 · 16 STEPS · 1 BAR"
-   ],
-   [
-    33,
-    "1/8 · 16 STEPS · 2 BARS"
-   ],
-   [
-    34,
-    "PEDAL 69 % · 1.52 kHz"
-   ],
-   [
-    35,
-    "PEDAL 54 % · 1.00 kHz"
-   ],
-   [
-    36,
-    "1/16 · 16 STEPS · 1 BAR"
-   ],
-   [
-    37,
-    "PEDAL 0 % · 400 Hz"
-   ],
-   [
-    38,
-    "PEDAL 79 % · 1.53 kHz"
-   ],
-   [
-    39,
-    "PEDAL 10 % · 475 Hz"
-   ],
-   [
-    40,
-    "1/8T · 12 STEPS · 1 BAR"
-   ],
-   [
-    41,
-    "1/16 · 16 STEPS · 1 BAR"
-   ],
-   [
-    42,
-    "PEDAL 16 % · 523 Hz"
-   ],
-   [
-    43,
-    "PEDAL 67 % · 597 Hz"
-   ],
-   [
-    44,
-    "PEDAL 50 % · 938 Hz"
-   ],
-   [
-    45,
-    "PEDAL 65 % · 1.21 kHz"
-   ],
-   [
-    46,
-    "PEDAL 0 % · 400 Hz"
-   ],
-   [
-    47,
-    "PEDAL 0 % · 170 Hz"
-   ],
-   [
-    48,
-    "PEDAL 67 % · 1.26 kHz"
-   ],
-   [
-    49,
-    "PEDAL 2 % · 412 Hz"
-   ],
-   [
-    50,
-    "PEDAL 34 % · 720 Hz"
-   ],
-   [
-    51,
-    "PEDAL 23 % · 592 Hz"
-   ],
-   [
-    52,
-    "PEDAL 87 % · 1.76 kHz"
-   ],
-   [
-    53,
-    "PEDAL 72 % · 1.37 kHz"
-   ],
-   [
-    54,
-    "PEDAL 84 % · 1.68 kHz"
-   ],
-   [
-    55,
-    "PEDAL 90 % · 1.86 kHz"
-   ],
-   [
-    56,
-    "1/8T · 12 STEPS · 1 BAR"
-   ],
-   [
-    57,
-    "1/16 · 16 STEPS · 1 BAR"
-   ],
-   [
-    58,
-    "1/8 · 16 STEPS · 2 BARS"
-   ],
-   [
-    59,
-    "PEDAL 37 % · 718 Hz"
-   ],
-   [
-    60,
-    "PEDAL 100 % · 2.19 kHz"
-   ],
-   [
-    61,
-    "1/16 · 16 STEPS · 1 BAR"
-   ],
-   [
-    62,
-    "PEDAL 0 % · 400 Hz"
-   ],
-   [
-    63,
-    "PEDAL 100 % · 2.19 kHz"
-   ],
-   [
-    64,
-    "PEDAL 10 % · 478 Hz"
-   ],
-   [
-    65,
-    "1/8T · 12 STEPS · 1 BAR"
-   ],
-   [
-    66,
-    "1/16 · 16 STEPS · 1 BAR"
-   ],
-   [
-    67,
-    "PEDAL 15 % · 516 Hz"
-   ],
-   [
-    68,
-    "PEDAL 29 % · 292 Hz"
-   ],
-   [
-    69,
-    "PEDAL 50 % · 938 Hz"
-   ],
-   [
-    70,
-    "PEDAL 65 % · 1.21 kHz"
-   ],
-   [
-    71,
-    "PEDAL 0 % · 400 Hz"
-   ],
-   [
-    72,
-    "PEDAL 0 % · 170 Hz"
-   ],
-   [
-    73,
-    "PEDAL 35 % · 721 Hz"
-   ],
-   [
-    74,
-    "PEDAL 5 % · 436 Hz"
-   ],
-   [
-    75,
-    "PEDAL 50 % · 940 Hz"
-   ],
-   [
-    76,
-    "PEDAL 27 % · 638 Hz"
-   ],
-   [
-    77,
-    "PEDAL 95 % · 2.00 kHz"
-   ],
-   [
-    78,
-    "PEDAL 88 % · 1.78 kHz"
-   ],
-   [
-    79,
-    "PEDAL 92 % · 1.93 kHz"
-   ],
-   [
-    80,
-    "PEDAL 93 % · 1.96 kHz"
-   ],
-   [
-    81,
-    "1/8T · 12 STEPS · 1 BAR"
-   ],
-   [
-    82,
-    "1/16 · 16 STEPS · 1 BAR"
-   ],
-   [
-    83,
-    "1/8 · 16 STEPS · 2 BARS"
-   ],
-   [
-    84,
-    "PEDAL 71 % · 1.60 kHz"
-   ],
-   [
-    85,
-    "PEDAL 48 % · 904 Hz"
-   ],
-   [
-    86,
-    "1/16 · 16 STEPS · 1 BAR"
-   ],
-   [
-    87,
-    "PEDAL 0 % · 400 Hz"
-   ],
-   [
-    88,
-    "PEDAL 100 % · 2.20 kHz"
-   ],
-   [
-    89,
-    "PEDAL 11 % · 479 Hz"
-   ],
-   [
-    90,
-    "1/8T · 12 STEPS · 1 BAR"
-   ],
-   [
-    91,
-    "1/16 · 16 STEPS · 1 BAR"
-   ],
-   [
-    92,
-    "PEDAL 11 % · 482 Hz"
-   ],
-   [
-    93,
-    "PEDAL 15 % · 227 Hz"
-   ],
-   [
-    94,
-    "PEDAL 50 % · 938 Hz"
-   ],
-   [
-    95,
-    "PEDAL 65 % · 1.21 kHz"
-   ],
-   [
-    96,
-    "PEDAL 0 % · 400 Hz"
+    "Init"
    ]
   ],
   "presets_picked": [
-   1,
    2,
    3,
-   4
+   4,
+   5
   ],
   "midi": null
  },
@@ -2661,10 +2377,10 @@
   "name": "Tape Echo",
   "type": "Tape echo",
   "by": "olosch",
-  "v": 1,
-  "file": "clips/tape-echo_v1.mp4",
+  "v": 2,
+  "file": "clips/tape-echo_v2.mp4",
   "poster": "posters/tape-echo.jpg",
-  "dur": 16.1,
+  "dur": 15.2,
   "caption": "Tape Echo by olosch is now on Audiotool. A tape echo, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
   "loop": "vp_mix",
   "sweep": false,
@@ -2780,10 +2496,10 @@
   "name": "DUCKott",
   "type": "Three-band compressor",
   "by": "dquerg",
-  "v": 1,
-  "file": "clips/duckott_v1.mp4",
+  "v": 2,
+  "file": "clips/duckott_v2.mp4",
   "poster": "posters/duckott.jpg",
-  "dur": 16.1,
+  "dur": 15.2,
   "caption": "DUCKott by dquerg is now on Audiotool. A three-band compressor, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
   "loop": "vp_mix",
   "sweep": false,
@@ -2843,10 +2559,10 @@
   "name": "Nitida FX",
   "type": "Effect rack",
   "by": "andreas",
-  "v": 1,
-  "file": "clips/nitida-fx_v1.mp4",
+  "v": 2,
+  "file": "clips/nitida-fx_v2.mp4",
   "poster": "posters/nitida-fx.jpg",
-  "dur": 16.1,
+  "dur": 15.2,
   "caption": "Nitida FX by andreas is now on Audiotool. An effect rack, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
   "loop": "vp_mix",
   "sweep": false,
@@ -2862,7 +2578,7 @@
    ],
    [
     3,
-    "Mono Bass 120 Hz"
+    "Bass Weight"
    ],
    [
     4,
@@ -2879,6 +2595,362 @@
    [
     7,
     "Stereo Detune"
+   ],
+   [
+    8,
+    "CURVE DRIVE"
+   ],
+   [
+    9,
+    "Tame Harshness"
+   ],
+   [
+    10,
+    "MULTIMODE FILTER"
+   ],
+   [
+    11,
+    "Envelope Filter"
+   ],
+   [
+    12,
+    "STEREO SPREAD"
+   ],
+   [
+    13,
+    "GAIN / WIDTH"
+   ],
+   [
+    14,
+    "PLATE REVERB"
+   ],
+   [
+    15,
+    "Rotary Speaker"
+   ],
+   [
+    16,
+    "Lo-Fi Radio"
+   ],
+   [
+    17,
+    "MULTIMODE FILTER"
+   ],
+   [
+    18,
+    "1/8 Ping-Pong"
+   ],
+   [
+    19,
+    "Stereo Ensemble"
+   ],
+   [
+    20,
+    "OPTICAL LEVELER"
+   ],
+   [
+    21,
+    "CURVE DRIVE"
+   ],
+   [
+    22,
+    "GAIN / WIDTH"
+   ],
+   [
+    23,
+    "Bass Weight"
+   ],
+   [
+    24,
+    "Parallel Crush"
+   ],
+   [
+    25,
+    "STEREO SPREAD"
+   ],
+   [
+    26,
+    "Highpass Clean-up"
+   ],
+   [
+    27,
+    "Stereo Detune"
+   ],
+   [
+    28,
+    "CURVE DRIVE"
+   ],
+   [
+    29,
+    "Tame Harshness"
+   ],
+   [
+    30,
+    "MULTIMODE FILTER"
+   ],
+   [
+    31,
+    "Envelope Filter"
+   ],
+   [
+    32,
+    "STEREO SPREAD"
+   ],
+   [
+    33,
+    "GAIN / WIDTH"
+   ],
+   [
+    34,
+    "PLATE REVERB"
+   ],
+   [
+    35,
+    "Rotary Speaker"
+   ],
+   [
+    36,
+    "Lo-Fi Radio"
+   ],
+   [
+    37,
+    "MULTIMODE FILTER"
+   ],
+   [
+    38,
+    "1/8 Ping-Pong"
+   ],
+   [
+    39,
+    "Stereo Ensemble"
+   ],
+   [
+    40,
+    "OPTICAL LEVELER"
+   ],
+   [
+    41,
+    "CURVE DRIVE"
+   ],
+   [
+    42,
+    "GAIN / WIDTH"
+   ],
+   [
+    43,
+    "Bass Weight"
+   ],
+   [
+    44,
+    "Parallel Crush"
+   ],
+   [
+    45,
+    "STEREO SPREAD"
+   ],
+   [
+    46,
+    "Highpass Clean-up"
+   ],
+   [
+    47,
+    "Stereo Detune"
+   ],
+   [
+    48,
+    "CURVE DRIVE"
+   ],
+   [
+    49,
+    "Tame Harshness"
+   ],
+   [
+    50,
+    "MULTIMODE FILTER"
+   ],
+   [
+    51,
+    "Envelope Filter"
+   ],
+   [
+    52,
+    "STEREO SPREAD"
+   ],
+   [
+    53,
+    "GAIN / WIDTH"
+   ],
+   [
+    54,
+    "PLATE REVERB"
+   ],
+   [
+    55,
+    "Rotary Speaker"
+   ],
+   [
+    56,
+    "Lo-Fi Radio"
+   ],
+   [
+    57,
+    "MULTIMODE FILTER"
+   ],
+   [
+    58,
+    "1/8 Ping-Pong"
+   ],
+   [
+    59,
+    "Stereo Ensemble"
+   ],
+   [
+    60,
+    "OPTICAL LEVELER"
+   ],
+   [
+    61,
+    "CURVE DRIVE"
+   ],
+   [
+    62,
+    "GAIN / WIDTH"
+   ],
+   [
+    63,
+    "Bass Weight"
+   ],
+   [
+    64,
+    "Parallel Crush"
+   ],
+   [
+    65,
+    "STEREO SPREAD"
+   ],
+   [
+    66,
+    "Highpass Clean-up"
+   ],
+   [
+    67,
+    "Stereo Detune"
+   ],
+   [
+    68,
+    "CURVE DRIVE"
+   ],
+   [
+    69,
+    "Tame Harshness"
+   ],
+   [
+    70,
+    "MULTIMODE FILTER"
+   ],
+   [
+    71,
+    "Envelope Filter"
+   ],
+   [
+    72,
+    "STEREO SPREAD"
+   ],
+   [
+    73,
+    "GAIN / WIDTH"
+   ],
+   [
+    74,
+    "PLATE REVERB"
+   ],
+   [
+    75,
+    "Rotary Speaker"
+   ],
+   [
+    76,
+    "Lo-Fi Radio"
+   ],
+   [
+    77,
+    "MULTIMODE FILTER"
+   ],
+   [
+    78,
+    "1/8 Ping-Pong"
+   ],
+   [
+    79,
+    "Stereo Ensemble"
+   ],
+   [
+    80,
+    "OPTICAL LEVELER"
+   ],
+   [
+    81,
+    "CURVE DRIVE"
+   ],
+   [
+    82,
+    "GAIN / WIDTH"
+   ],
+   [
+    83,
+    "Bass Weight"
+   ],
+   [
+    84,
+    "Parallel Crush"
+   ],
+   [
+    85,
+    "STEREO SPREAD"
+   ],
+   [
+    86,
+    "Highpass Clean-up"
+   ],
+   [
+    87,
+    "Stereo Detune"
+   ],
+   [
+    88,
+    "CURVE DRIVE"
+   ],
+   [
+    89,
+    "Tame Harshness"
+   ],
+   [
+    90,
+    "MULTIMODE FILTER"
+   ],
+   [
+    91,
+    "Envelope Filter"
+   ],
+   [
+    92,
+    "STEREO SPREAD"
+   ],
+   [
+    93,
+    "GAIN / WIDTH"
+   ],
+   [
+    94,
+    "PLATE REVERB"
+   ],
+   [
+    95,
+    "Rotary Speaker"
+   ],
+   [
+    96,
+    "Lo-Fi Radio"
    ]
   ],
   "presets_picked": [
@@ -2894,10 +2966,10 @@
   "name": "DOME",
   "type": "Confined reverb",
   "by": "splact",
-  "v": 1,
-  "file": "clips/dome_v1.mp4",
+  "v": 2,
+  "file": "clips/dome_v2.mp4",
   "poster": "posters/dome.jpg",
-  "dur": 16.1,
+  "dur": 15.2,
   "caption": "DOME by splact is now on Audiotool. A confined reverb, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
   "loop": "vp_mix",
   "sweep": true,
@@ -2911,10 +2983,10 @@
   "name": "B-SIDE",
   "type": "Vinyl simulator",
   "by": "splact",
-  "v": 1,
-  "file": "clips/bside_v1.mp4",
+  "v": 2,
+  "file": "clips/bside_v2.mp4",
   "poster": "posters/bside.jpg",
-  "dur": 16.1,
+  "dur": 15.2,
   "caption": "B-SIDE by splact is now on Audiotool. A vinyl simulator, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
   "loop": "vp_mix",
   "sweep": true,
@@ -2928,10 +3000,10 @@
   "name": "CENTS",
   "type": "Chord tuner",
   "by": "splact",
-  "v": 1,
-  "file": "clips/cents_v1.mp4",
+  "v": 2,
+  "file": "clips/cents_v2.mp4",
   "poster": "posters/cents.jpg",
-  "dur": 16.1,
+  "dur": 15.2,
   "caption": "CENTS by splact is now on Audiotool. A chord tuner, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
   "loop": "vp_mix",
   "sweep": true,
@@ -2945,10 +3017,10 @@
   "name": "HUM",
   "type": "Mix pet",
   "by": "splact",
-  "v": 1,
-  "file": "clips/hum_v1.mp4",
+  "v": 2,
+  "file": "clips/hum_v2.mp4",
   "poster": "posters/hum.jpg",
-  "dur": 16.1,
+  "dur": 15.2,
   "caption": "HUM by splact is now on Audiotool. A mix pet, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
   "loop": "vp_mix",
   "sweep": false,
@@ -2962,10 +3034,10 @@
   "name": "XY Stereo",
   "type": "Stereo tool",
   "by": "kepz",
-  "v": 1,
-  "file": "clips/xystereo_v1.mp4",
+  "v": 2,
+  "file": "clips/xystereo_v2.mp4",
   "poster": "posters/xystereo.jpg",
-  "dur": 16.1,
+  "dur": 15.2,
   "caption": "XY Stereo by kepz is now on Audiotool. A stereo tool, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
   "loop": "vp_mix",
   "sweep": true,
@@ -2979,10 +3051,10 @@
   "name": "a-Atlas",
   "type": "Spectral gate",
   "by": "theclient",
-  "v": 1,
-  "file": "clips/atlas_v1.mp4",
+  "v": 2,
+  "file": "clips/atlas_v2.mp4",
   "poster": "posters/atlas.jpg",
-  "dur": 16.1,
+  "dur": 15.2,
   "caption": "a-Atlas by theclient is now on Audiotool. A spectral gate, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
   "loop": "vp_mix",
   "sweep": true,
@@ -2996,8 +3068,8 @@
   "name": "VOLLBRUCH",
   "type": "Modular synth rack",
   "by": "sandburgen",
-  "v": 1,
-  "file": "clips/vollbruch_v1.mp4",
+  "v": 2,
+  "file": "clips/vollbruch_v2.mp4",
   "poster": "posters/vollbruch.jpg",
   "dur": 15.3,
   "caption": "VOLLBRUCH by sandburgen is now on Audiotool. A modular synth rack, built as an NXS device.\n\nFind all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
@@ -3020,11 +3092,165 @@
    [
     4,
     "VCA OPEN WITHOUT CV"
+   ],
+   [
+    5,
+    "MATERIAL"
+   ],
+   [
+    6,
+    "VCA OPEN WITHOUT CV"
+   ],
+   [
+    7,
+    "DRIFT 25"
+   ],
+   [
+    8,
+    "FEEDBACK"
+   ],
+   [
+    9,
+    "MATERIAL"
+   ],
+   [
+    10,
+    "FEEDBACK"
+   ],
+   [
+    11,
+    "METAL BASS"
+   ],
+   [
+    12,
+    "FEEDBACK"
+   ],
+   [
+    13,
+    "VCA OPEN WITHOUT CV"
+   ],
+   [
+    14,
+    "FEEDBACK"
+   ],
+   [
+    15,
+    "VCA OPEN WITHOUT CV"
+   ],
+   [
+    16,
+    "DENOMINATOR"
+   ],
+   [
+    17,
+    "WAVE 80"
+   ],
+   [
+    18,
+    "MODULUS"
+   ],
+   [
+    19,
+    "FEEDBACK"
+   ],
+   [
+    20,
+    "VCA OPEN WITHOUT CV"
+   ],
+   [
+    21,
+    "1 BAR"
+   ],
+   [
+    22,
+    "FEEDBACK"
+   ],
+   [
+    23,
+    "VCA OPEN WITHOUT CV"
+   ],
+   [
+    24,
+    "FEEDBACK"
+   ],
+   [
+    25,
+    "EXPONENT"
+   ],
+   [
+    26,
+    "FEEDBACK"
+   ],
+   [
+    27,
+    "VCA OPEN WITHOUT CV"
+   ],
+   [
+    28,
+    "INTEGRAL"
+   ],
+   [
+    29,
+    "INFINITUM"
+   ],
+   [
+    30,
+    "VCA OPEN WITHOUT CV"
+   ],
+   [
+    31,
+    "QUOTIENT"
+   ],
+   [
+    32,
+    "LOGARITHMUS"
+   ],
+   [
+    33,
+    "FEEDBACK"
+   ],
+   [
+    34,
+    "DIVIDEND"
+   ],
+   [
+    35,
+    "CENTUM"
+   ],
+   [
+    36,
+    "WAVE 20"
+   ],
+   [
+    37,
+    "ALGORITHMUS"
+   ],
+   [
+    38,
+    "VCA OPEN WITHOUT CV"
+   ],
+   [
+    39,
+    "FEEDBACK"
+   ],
+   [
+    40,
+    "VCA OPEN WITHOUT CV"
+   ],
+   [
+    41,
+    "FEEDBACK"
+   ],
+   [
+    42,
+    "DRIFT 60"
    ]
   ],
   "presets_picked": [
    1,
-   4
+   4,
+   5,
+   11
   ],
   "midi": "salvation"
  }
