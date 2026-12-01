@@ -63,6 +63,7 @@ details summary{cursor:pointer;color:var(--dim);font-size:13px;min-height:28px}
 #pa video{width:100%;height:100%;object-fit:contain;background:#000}
 #pa .ctl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding-top:8px}
 #pa .ctl textarea{grid-column:1/-1;min-height:60px}
+.dl{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);text-decoration:none;border-radius:2px}
 .snd{border:1px solid var(--line);padding:10px;display:flex;flex-direction:column;gap:8px}
 .snd summary{color:var(--ink);font-size:14px}
 .snd label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--dim)}
@@ -99,7 +100,7 @@ details summary{cursor:pointer;color:var(--dim);font-size:13px;min-height:28px}
   <textarea id="patx" placeholder="What should change in this clip?"></textarea>
  </div>
 </div>
-<div class="status">v1.6</div>
+<div class="status">v1.7</div>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -132,7 +133,7 @@ function card(c){
    <div class="hd"><h2>${esc(c.name)}</h2><span class="by">by ${esc(c.by)}</span><span class="st ${stt}">${LBL[stt]}</span></div>
    <div class="vid"><video preload="none" playsinline controls poster="${esc(c.poster)}" src="${esc(c.file)}"></video></div>
    <div class="meta">${esc(c.type)} . v${esc(c.v)} . ${esc(c.dur)} s</div>
-   <div class="row"><button class="ok" data-a="ok" aria-pressed="${stt==='approved'}">${stt==='approved'?'Approved':'Approve'}</button><button data-a="copy">Copy caption</button></div>
+   <div class="row"><button class="ok" data-a="ok" aria-pressed="${stt==='approved'}">${stt==='approved'?'Approved':'Approve'}</button><button data-a="copy">Copy caption</button><a class="dl" href="${esc(new URL(c.file,location.href).href)}" target="_blank" rel="noopener">Open video</a></div>
    <textarea data-a="tx" placeholder="What should change? Notes for the next render"></textarea>
    <div class="row"><button data-a="ch" style="flex:1">Request change</button></div>
    ${notes.length?`<div class="notes">${notes.slice().reverse().map(n=>`<div class="note ${n.by==='claude'?'claude':''}"><small>${n.by==='claude'?'Claude':'Snad'} . ${esc(fmt(n.t))}</small>${esc(n.text)}</div>`).join('')}</div>`:''}
