@@ -134,6 +134,8 @@ def finalize(review, catalog, notes_path=None):
         x['poster'] = old.get('poster')
         x['rendered_t'] = old.get('rendered_t') or now
         x['done'] = list(old.get('done') or [])
+        if old.get('live') or os.path.exists(os.path.join(OUT, 'live', f'live__{d}.json')):
+            x['live'] = True
         if d in new and d in ids:
             if old.get('file') and old['file'] != ids[d]:
                 trash.append(old['file'])

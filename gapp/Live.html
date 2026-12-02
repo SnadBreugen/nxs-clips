@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Sometype+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121116;--bg2:#1b1a21;--line:#2c2b33;--ink:#ecebf0;--dim:#8d8b96;--cy:#28e5ff;--am:#ffb02e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Sometype Mono",ui-monospace,monospace}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--bg2);border-radius:2px}
+button:hover:not(:disabled){border-color:var(--dim)}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+a{color:var(--cy)}
+header{border-bottom:1px solid var(--line);padding:14px max(3vw,14px);display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px}
+h1{font-size:26px;margin:0 auto 0 0;font-weight:700}
+h1 span{color:var(--cy)}
+main{padding:20px max(3vw,14px) 70px;display:flex;flex-direction:column;gap:18px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px 14px;align-items:end;border:1px solid var(--line);padding:14px}
+.ctl label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--dim)}
+select{width:100%;background:var(--bg2);border:1px solid var(--line);min-height:40px;padding:0 6px;border-radius:2px;font-size:14px}
+.sw{flex-direction:row!important;align-items:center;gap:8px!important;color:var(--ink)!important;font-size:14px!important;min-height:40px}
+.sw input{width:20px;height:20px;accent-color:var(--cy)}
+.row{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}
+.ok{background:var(--cy);color:#061318;border-color:var(--cy);font-weight:700}
+.go{border-color:var(--cy);color:var(--cy)}
+.sec{font-size:13px;color:var(--dim);grid-column:1/-1;min-height:1.5em}
+.sec b{color:var(--cy);font-weight:500}
+.msg{font-size:13px;color:var(--cy);min-height:1.2em}
+.err{color:var(--am)}
+#host{overflow:auto}
+.ver{position:fixed;right:10px;bottom:8px;font-size:12px;color:var(--dim)}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">NXS DEVICES <span>live preview</span></h1>
+  <a href="<?= url ?>">Back to clips</a>
+</header>
+<main>
+  <p class="msg" id="msg">Loading device ...</p>
+  <div class="ctl" id="ctl" hidden></div>
+  <div id="host"></div>
+</main>
+<div class="ver">v2.4</div>
+<script>
+{
+const ID = <?!= JSON.stringify(id) ?>;
+const FAKE = 'https://nxs.live/';
+const MIDI=[['keys','Keys (Synthetic Tremolo)'],['lead','Lead (Eighty Vibes)'],['arp','Arp (Cased)'],['calling','Synth (Calling)'],['salvation','Pluck (Salvation)'],['within','Synth (Within)'],['bass','Bass (Renegade)'],['organ','Organ (Lofi Vinyl)'],['drums','Drum pattern'],['kick','Kick pattern']];
+const LOOPS=[['vp_1','Valley Pilgrim Stem 1'],['vp_2','Valley Pilgrim Stem 2'],['vp_3','Valley Pilgrim Stem 3'],['vp_4','Valley Pilgrim Stem 4'],['vp_5','Valley Pilgrim Stem 5'],['vp_6','Valley Pilgrim Vocal']];
+const BASS=/bass|sub\b|\bbs\b|808/i;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const msg=(t,err)=>{const m=$('#msg');m.textContent=t;m.className='msg'+(err?' err':'')};
+function call(fn,...a){return new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a))}
+const b64=d=>{const bin=atob(d),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u};
+
+// Player-Dateien kommen aus dem Drive: Netzwerkzugriffe auf FAKE werden umgeleitet
+const MIME={js:'application/javascript',css:'text/css',json:'application/json'};
+const ofetch=window.fetch.bind(window);
+window.fetch=async(u,o)=>{
+  const s=String(u&&u.url?u.url:u);
+  if(!s.startsWith(FAKE))return ofetch(u,o);
+  const p=s.slice(FAKE.length).split('?')[0];
+  const ext=p.split('.').pop();
+  return new Response(b64(await call('getAsset',p)),{status:200,headers:{'content-type':MIME[ext]||'application/octet-stream'}});
+};
+if(window.AudioWorklet){const oadd=AudioWorklet.prototype.addModule;AudioWorklet.prototype.addModule=async function(u,o){
+  const s=String(u);if(!s.startsWith(FAKE))return oadd.call(this,u,o);
+  const r=await window.fetch(s);return oadd.call(this,URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:'application/javascript'})),o)}}
+
+let L,N,clip,rev,P=null,playing=false,timer=null,src=null,held=new Map(),section=-1,stemCache={};
+
+function opts(list,sel){return list.map(([v,l])=>`<option value="${esc(v)}"${String(v)===String(sel)?' selected':''}>${esc(l)}</option>`).join('')}
+function current(){
+  const r=rev&&rev.render&&clip&&rev.render.t>(clip.rendered_t||0)?rev.render:{};
+  return{fx:r.fx??(clip?clip.fx!==false:true),midi:r.midi??(clip&&clip.midi)??(L.drums?'drums':'keys'),loop:r.loop??(clip&&clip.loop)??'vp_2',presets:r.presets??(clip&&clip.presets_picked)??L.names.slice(0,4).map(x=>x[0])};
+}
+function controls(){
+  const c=current(),names=L.names.map(([k,n])=>[k,n||('#'+k)]);
+  const srcSel=L.loop?`<label>Loop<select id="src">${opts(LOOPS,c.loop)}</select></label>`:`<label>MIDI<select id="src">${opts(MIDI,c.midi)}</select></label>`;
+  const pre=names.length?[0,1,2,3].map(i=>`<label>Preset ${i+1} (bars ${i*2+1} to ${i*2+2})<select class="pre">${opts(names,c.presets[i])}</select></label>`).join(''):'<span class="sec">This device has no presets.</span>';
+  $('#ctl').innerHTML=`${srcSel}${pre}<label class="sw"><input type="checkbox" id="fx"${c.fx?' checked':''}> Reverb and delay (added in the render)</label>
+    <div class="sec" id="sec">Press Play. The first start loads the sound, this takes a few seconds.</div>
+    <div class="row"><button class="go" id="play">Play</button><button class="ok" id="apply">Apply and render</button></div><div class="msg" id="amsg"></div>`;
+  $('#ctl').hidden=false;
+  $('#play').onclick=()=>playing?stop():start();
+  $('#apply').onclick=apply;
+  $('#src').onchange=()=>{if(playing){stop();start()}};
+}
+
+function presetFor(i){const s=[...document.querySelectorAll('.pre')];if(!s.length)return null;const el=s[i%s.length];return{k:el.value,name:el.options[el.selectedIndex].text}}
+function applySnap(k){const p=L.snaps[String(k)];if(!p||!P.device)return;const d=P.device;for(const[id,v]of p.v)d.setNormalized(id,v);
+  if(p.s!==null&&p.s!==undefined){d.customState=p.s;d.node.port.postMessage({t:'state',state:p.s});d.toFrame({t:'cs',v:p.s})}}
+function releaseAll(){for(const n of held.keys())P.router.release('seq',n);held.clear()}
+
+async function start(){
+  P=window.__aPluginsPlayer;
+  if(!P||!P.device){$('#sec').textContent='Loading sound ...';const sec=document.querySelector('section.player');if(sec)sec.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true}));
+    for(let i=0;i<80&&!(window.__aPluginsPlayer&&window.__aPluginsPlayer.device&&window.__aPluginsPlayer.device.node);i++)await new Promise(r=>setTimeout(r,150));
+    P=window.__aPluginsPlayer;
+    if(!P||!P.device){$('#sec').textContent='The sound did not load. Click the device once, then press Play again.';return}}
+  if(P.ctx.state!=='running')await P.ctx.resume();
+  playing=true;$('#play').textContent='Stop';section=-1;
+  const beat=60/N.bpm,secBeats=N.every*4;
+  if(L.loop){
+    const stem=$('#src').value;
+    if(!stemCache[stem]){$('#sec').textContent='Loading stem ...';stemCache[stem]=await P.ctx.decodeAudioData(b64(await call('getPreview','loop_'+stem+'.m4a')).buffer)}
+    if(!playing)return;
+    if(!window.__lg){window.__lg=P.ctx.createGain();window.__lg.gain.value=0.55;window.__lg.connect(P.device.node)}
+    src=P.ctx.createBufferSource();src.buffer=stemCache[stem];src.loop=true;src.connect(window.__lg);src.start();
+  }
+  const secLen=L.loop?N.loopLen/2:secBeats*beat;
+  const kind=L.loop?null:N.kinds[$('#src').value];
+  const t0=performance.now();
+  const tick=()=>{
+    if(!playing)return;
+    const t=(performance.now()-t0)/1000,si=Math.floor(t/secLen);
+    if(si!==section){section=si;releaseAll();const p=presetFor(si%4);if(p){applySnap(p.k)}
+      $('#sec').innerHTML=`Bars ${(si%4)*2+1} to ${(si%4)*2+2}`+(p?`: <b>${esc(p.name)}</b>`:'')}
+    if(kind){
+      const pos=(t/beat)%kind.beats;let ns=kind.notes;
+      const p=presetFor(section%4);
+      if(p&&BASS.test(p.name)){const low={};for(const n of ns){const k=n[0].toFixed(2);if(!low[k]||n[1]<low[k][1])low[k]=n}ns=Object.values(low);let top=Math.max(...ns.map(n=>n[1])),sh=0;while(top+sh>55)sh-=12;ns=ns.map(n=>[n[0],n[1]+sh,n[2],n[3]])}
+      const want=new Map();for(const[s,n,d,v]of ns)if(pos>=s&&pos<s+Math.max(0.05,d-0.01))want.set(n,v);
+      for(const n of [...held.keys()])if(!want.has(n)){P.router.release('seq',n);held.delete(n)}
+      for(const[n,v]of want)if(!held.has(n)){P.router.press('seq',n,v);held.set(n,v)}
+    }
+    timer=setTimeout(tick,4);
+  };
+  tick();
+}
+function stop(){playing=false;clearTimeout(timer);if(P)releaseAll();if(src){try{src.stop()}catch(e){}src.disconnect();src=null}$('#play').textContent='Play';$('#sec').textContent='Stopped.'}
+
+async function apply(){
+  const p={fx:$('#fx').checked};
+  if(L.loop)p.loop=$('#src').value;else p.midi=$('#src').value;
+  const ps=[...document.querySelectorAll('.pre')];
+  if(ps.length){p.presets=ps.map(x=>Number(x.value));p.presetNames=ps.map(x=>x.options[x.selectedIndex].text)}
+  $('#apply').disabled=true;
+  try{await call('act',ID,'render',p);$('#amsg').textContent='Saved. The clip is re-rendered with these settings and replaces itself on the clips page.'}
+  catch(err){$('#amsg').textContent='Error: '+(err.message||err)}
+  $('#apply').disabled=false;
+}
+
+async function boot(){
+  try{
+    const d=JSON.parse(await call('getLive',ID));L=d.live;N=d.notes;clip=d.clip;rev=d.review;
+    $('#title').innerHTML=esc(clip?clip.name:ID)+' <span>live preview</span>';
+    const css=document.createElement('style');css.textContent=new TextDecoder().decode(b64(await call('getAsset','play/player.css')));document.head.appendChild(css);
+    const sec=document.createElement('section');sec.className='player';sec.id='play';
+    for(const[k,v]of Object.entries(L.attrs))sec.setAttribute(k,v);
+    sec.setAttribute('data-base',FAKE+'play/');sec.setAttribute('data-loop-base',FAKE+'loops/');
+    $('#host').appendChild(sec);
+    controls();
+    const js=new TextDecoder().decode(b64(await call('getAsset','play/player.js')));
+    const s=document.createElement('script');s.src=URL.createObjectURL(new Blob([js],{type:'application/javascript'}));document.body.appendChild(s);
+    msg('The sound is dry here. Mastering, reverb and delay are added in the render.');
+  }catch(err){msg('Could not load the live preview: '+(err.message||err),true)}
+}
+boot();
+}
+</script>
+</body>
+</html>

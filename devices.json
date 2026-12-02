@@ -116,7 +116,7 @@
   ]
  },
  "opal": {
-  "midi": "keys",
+  "midi": "within",
   "next": [
    692,
    151
@@ -126,6 +126,14 @@
    89,
    850,
    693
+  ],
+  "space": true,
+  "fixed_midi": true,
+  "presets": [
+   31,
+   33,
+   63,
+   54
   ]
  },
  "quack": {
@@ -220,7 +228,7 @@
   ]
  },
  "larynx": {
-  "midi": "keys",
+  "midi": "calling",
   "stage": [
    241,
    93,
@@ -229,7 +237,13 @@
   ],
   "iselect": 0,
   "space": true,
-  "fixed_midi": true
+  "fixed_midi": true,
+  "presets": [
+   1,
+   6,
+   4,
+   5
+  ]
  },
  "tape": {
   "loop": "vp_2",
@@ -252,7 +266,7 @@
   ]
  },
  "vocoder": {
-  "loop": "vp_6",
+  "loop": "vp_1",
   "next": [
    1161,
    197
@@ -262,10 +276,18 @@
    140,
    985,
    640
+  ],
+  "space": true,
+  "fixed_loop": true,
+  "presets": [
+   1,
+   2,
+   3,
+   4
   ]
  },
  "teeth": {
-  "loop": "vp_2",
+  "loop": "vp_1",
   "next": [
    775,
    177
@@ -275,6 +297,14 @@
    159,
    969,
    602
+  ],
+  "space": true,
+  "fixed_loop": true,
+  "presets": [
+   1,
+   2,
+   3,
+   4
   ]
  },
  "rhythm-wah": {

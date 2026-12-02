@@ -460,6 +460,8 @@ async def main():
                                     args=['--autoplay-policy=no-user-gesture-required','--enable-unsafe-swiftshader','--use-angle=swiftshader','--ignore-gpu-blocklist'])
         if ('next' in C or C.get('iselect') is not None or C.get('ilist')) and not C.get('keep_order'):
             TARGETS.extend(await scan_presets(b))
+            # fuer die Live-Vorschau der Seite: Preset-Zustaende merken
+            json.dump({'names': ALLNAMES, 'snaps': {str(k): v for k, v in SNAPS.items()}}, open(f'{OUT}/snaps.json', 'w'))
         # 1) Ton
         pg = await open_page(b)
         sweep = None

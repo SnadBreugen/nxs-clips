@@ -1,4 +1,4 @@
-// NXS clip review, Google Workspace Web-App (v2.3)
+// NXS clip review, Google Workspace Web-App (v2.4)
 // Daten: nxs-catalog.json (schreibt die Render-Pipeline), nxs-review.json (schreibt nur diese Seite)
 // Clips: Ordner Approved im Drive-Ordner "NXS Clips", Werkstatt im eigenen Ordner "NXS Werkstatt (intern)"
 // Neu-Marken: ein Clip gilt als neu, bis der Besitzer der Seite ihn abgespielt hat (seen_t)
@@ -8,9 +8,16 @@ const WERK = '1JafLFJh-OjYKKSMVVTwAds_8ZJRRt037';
 const APPR = '10Ey_HKYQxC3mLfsO6nEfXFr_iFF906dS';
 const REVIEW = '1nfckXZKuraF-SB68liU0F7NK9yr1AK7A';
 const PREV = '1c66mw6B4ivK2-4-S4_Cxal88cMAsxkAM'; // Vorhoer-Dateien fuer Stems und MIDI (im Ordner NXS Werkstatt (intern))
+const LIVE = '1yeWpkYmyQBLMzNc-hNCKMhcJox5ZjZSl'; // Dateien fuer die Live-Vorschau (Player, Devices, Noten, Presets)
 const SEEN_BASE = 1796200000000; // alles, was vor v2.1 gerendert wurde, gilt als gesehen
 
-function doGet() {
+function doGet(e) {
+  if (e && e.parameter && e.parameter.live) {
+    const t = HtmlService.createTemplateFromFile('Live');
+    t.id = String(e.parameter.live).replace(/[^a-z0-9-]/g, '');
+    t.url = ScriptApp.getService().getUrl();
+    return t.evaluate().setTitle('NXS live preview').addMetaTag('viewport', 'width=device-width, initial-scale=1');
+  }
   return HtmlService.createHtmlOutputFromFile('Index')
     .setTitle('NXS clip review')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
@@ -53,11 +60,31 @@ function owner_() {
 }
 
 function getData() {
-  return JSON.stringify({ catalog: catalog_(), review: review_(), me: who_(), owner: owner_(), seenBase: SEEN_BASE });
+  return JSON.stringify({ catalog: catalog_(), review: review_(), me: who_(), owner: owner_(), seenBase: SEEN_BASE, url: ScriptApp.getService().getUrl() });
 }
 
 function getVideo(fileId) {
   return Utilities.base64Encode(DriveApp.getFileById(fileId).getBlob().getBytes());
+}
+
+function liveFile_(name) {
+  const it = DriveApp.getFolderById(LIVE).getFilesByName(name);
+  if (!it.hasNext()) throw new Error('Missing live file: ' + name);
+  return it.next();
+}
+
+function getAsset(path) {
+  if (!/^[A-Za-z0-9_.\-\/]+$/.test(path) || path.indexOf('..') >= 0) throw new Error('Unknown file');
+  return Utilities.base64Encode(liveFile_(path.split('/').join('__')).getBlob().getBytes());
+}
+
+function getLive(id) {
+  const live = JSON.parse(liveFile_('live__' + id + '.json').getBlob().getDataAsString());
+  const notes = JSON.parse(liveFile_('live__notes.json').getBlob().getDataAsString());
+  const cat = catalog_(), r = review_();
+  const clip = cat.clips.find(x => x.id === id) || null;
+  if (clip) delete clip.poster;
+  return JSON.stringify({ live, notes, clip, review: r.clips[id] || null });
 }
 
 function getPreview(name) {

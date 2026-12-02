@@ -35,6 +35,7 @@ main{padding:20px max(3vw,14px) 70px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .row>*{flex:1}
 .ok{background:var(--cy);color:#061318;border-color:var(--cy);font-weight:700}
+.dl.live{border-color:var(--cy);color:var(--cy)}
 .dl{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);text-decoration:none;border-radius:2px}
 textarea{width:100%;font-size:15px;background:var(--bg2);border:1px solid var(--line);padding:8px;border-radius:2px;resize:vertical;min-height:58px}
 select{width:100%;background:var(--bg2);border:1px solid var(--line);min-height:40px;padding:0 6px;border-radius:2px;font-size:14px}
@@ -65,7 +66,7 @@ summary{cursor:pointer;min-height:38px;display:flex;align-items:center;font-size
   <button class="tab" id="t-appr" aria-pressed="false">Approved</button>
 </header>
 <main><div class="grid" id="grid"><p class="load">Loading clips ...</p></div></main>
-<div class="ver">v2.3</div>
+<div class="ver">v2.4</div>
 <script>
 {
 const MIDI=[['keys','Keys (Synthetic Tremolo)'],['lead','Lead (Eighty Vibes)'],['arp','Arp (Cased)'],['calling','Synth (Calling)'],['salvation','Pluck (Salvation)'],['within','Synth (Within)'],['bass','Bass (Renegade)'],['organ','Organ (Lofi Vinyl)'],['drums','Drum pattern'],['kick','Kick pattern']];
@@ -73,7 +74,7 @@ const LOOPS=[['vp_1','Valley Pilgrim Stem 1'],['vp_2','Valley Pilgrim Stem 2'],[
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=t=>{const d=new Date(t);return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
 const $=s=>document.querySelector(s);
-let cat=[],rev={},view='werk',gone=[],owner=false,seenBase=0;
+let cat=[],rev={},view='werk',gone=[],owner=false,seenBase=0,appUrl='';
 
 const R=id=>rev[id]||(rev[id]={status:'werkstatt',request:null,render:null,caption:null,log:[]});
 const V=e=>{const s=R(e.id).status;return s==='approved'?'appr':s==='parked'?'park':'werk'};
@@ -99,6 +100,7 @@ function cardHTML(e){
   <div class="meta">${esc(e.type)} . v${esc(e.v)} . ${esc(e.dur)} s</div>
   <div class="row">${appr?'<button data-a="unapprove">Back to in progress</button>':park?'<button data-a="unpark">Back to in progress</button>':'<button class="ok" data-a="approve">Approve</button><button data-a="park">Needs work</button>'}
     <a class="dl" href="https://drive.google.com/file/d/${esc(e.file)}/view" target="_blank" rel="noopener">Download</a></div>
+  ${e.live&&appUrl&&!appr?`<a class="dl live" href="${esc(appUrl)}?live=${encodeURIComponent(e.id)}" target="_blank" rel="noopener">Live preview: try presets and MIDI</a>`:''}
   ${r.request?`<div class="open"><small>${esc(r.request.by)} . ${esc(fmt(r.request.t))}</small>${esc(r.request.text)}<div class="row" style="margin-top:6px"><button data-a="resolve">Done</button></div></div>`:''}
   ${appr?'':`<textarea data-k="req" placeholder="What should change?"></textarea><div class="row"><button data-a="request" disabled>Request change</button></div>`}
   ${appr?'':`<details data-d="snd"><summary>Sound settings</summary><div class="fields">
@@ -218,7 +220,7 @@ grid.addEventListener('click',async ev=>{
   }
 });
 
-call('getData').then(s=>{const d=JSON.parse(s);cat=d.catalog.clips;rev=d.review.clips||{};owner=!!d.owner;seenBase=d.seenBase||0;list()}).catch(err=>{$('#grid').innerHTML='<p class="empty">Could not load data: '+esc(err.message||err)+'</p>'});
+call('getData').then(s=>{const d=JSON.parse(s);cat=d.catalog.clips;rev=d.review.clips||{};owner=!!d.owner;seenBase=d.seenBase||0;appUrl=d.url||'';list()}).catch(err=>{$('#grid').innerHTML='<p class="empty">Could not load data: '+esc(err.message||err)+'</p>'});
 }
 </script>
 </body>

@@ -1056,8 +1056,8 @@
   "name": "Opal",
   "type": "Six-operator FM synth",
   "by": "olosch",
-  "v": 4,
-  "file": "clips/opal_v4.mp4",
+  "v": 5,
+  "file": "clips/opal_v5.mp4",
   "poster": "posters/opal.jpg",
   "dur": 15.3,
   "caption": "Opal by olosch is now on Audiotool. A six-operator FM synth, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
@@ -1454,7 +1454,7 @@
    31,
    33,
    63,
-   65
+   54
   ],
   "midi": "within"
  },
@@ -2000,8 +2000,8 @@
   "name": "Larynx",
   "type": "Vocal tract synth",
   "by": "rcnd",
-  "v": 7,
-  "file": "clips/larynx_v7.mp4",
+  "v": 8,
+  "file": "clips/larynx_v8.mp4",
   "poster": "posters/larynx.jpg",
   "dur": 15.3,
   "caption": "Larynx by rcnd is now on Audiotool. A vocal tract synth, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
@@ -2052,11 +2052,11 @@
   ],
   "presets_picked": [
    1,
-   3,
+   6,
    4,
    5
   ],
-  "midi": "keys"
+  "midi": "calling"
  },
  {
   "id": "tape",
@@ -2162,12 +2162,12 @@
   "name": "Vocoder",
   "type": "Channel vocoder",
   "by": "olosch",
-  "v": 3,
-  "file": "clips/vocoder_v3.mp4",
+  "v": 4,
+  "file": "clips/vocoder_v4.mp4",
   "poster": "posters/vocoder.jpg",
   "dur": 15.2,
   "caption": "Vocoder by olosch is now on Audiotool. A channel vocoder, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_mix",
+  "loop": "vp_1",
   "sweep": false,
   "fx": true,
   "presets_all": [
@@ -2265,12 +2265,12 @@
   "name": "TEETH",
   "type": "Comb, flanger and phaser filter",
   "by": "fonder",
-  "v": 3,
-  "file": "clips/teeth_v3.mp4",
+  "v": 4,
+  "file": "clips/teeth_v4.mp4",
   "poster": "posters/teeth.jpg",
   "dur": 15.2,
   "caption": "TEETH by fonder is now on Audiotool. A comb, flanger and phaser filter, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_mix",
+  "loop": "vp_1",
   "sweep": false,
   "fx": true,
   "presets_all": [
