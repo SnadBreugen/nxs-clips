@@ -39,3 +39,12 @@ Neue Devices brauchen derzeit einen Eintrag in beiden Dateien. Geplant: das auto
 Ergebnis: `review/clips.json` (Liste für die Review-Seite), Videos und Poster in `review/clips` und `review/posters` (nicht im Repo), `out/new.json` (was neu ist). Audiotools eigene Devices bleiben draußen, außer mit `INCLUDE_AUDIOTOOL=1`.
 
 Review-Seite: https://claude.ai/artifact/CGsH3FgwRrkVEgrv3LpNgU (Artifact-Slug `5b4baa73-693d-497e-bcd7-906125674c6d`). `review/index.html` ist ihr Quelltext.
+
+## Review-Seite in Google Workspace (ab v2.0)
+
+Link (nur mit Audiotool-Konto): https://script.google.com/a/macros/audiotool.com/s/AKfycbyQ40GYfsKGdsfqLY_8y06oLoRYLtqMjFqIWIzC7dKfeE8xx72HHZqOjhPkVG2q2adPkg/exec
+
+Quelltext: `gapp/Code.gs` und `gapp/Index.html` (Apps-Script-Projekt von Snad). Daten im Drive-Ordner "NXS Clips":
+- `nxs-catalog.json`: schreibt die Pipeline (neue Datei pro Lauf, alte in den Papierkorb), enthält Clips mit Drive-Datei-ID, `rendered_t` und `done`-Notizen.
+- `nxs-review.json`: schreibt nur die Seite (Status, Änderungswünsche, Render-Wünsche `render` mit Zeitstempel `t`, Captions, Protokoll). Ein Render-Wunsch ist offen, solange `render.t` größer als `rendered_t` im Katalog ist.
+- Ordner `Werkstatt` und `Approved` mit den Videos. Approve verschiebt die Datei, Captions.txt in Approved schreibt die Seite.
