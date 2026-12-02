@@ -12,7 +12,7 @@ for c in clips:
             j = json.load(open(f)); src = j
             if 'presets_all' in j: j = {'all': j['presets_all'], 'picked': j['presets_picked'], 'midi': j.get('midi'), 'loop': j.get('loop')}
             src = j; break
-    c['loop'] = C.get('loop')
+    c['loop'] = ((src or {}).get('loop') if C.get('loop') and src and src.get('loop') else C.get('loop'))
     c['sweep'] = 'knob' in C
     c['fx'] = C.get('space', True) is not False
     if src:

@@ -1,4 +1,4 @@
-// NXS clip review, Google Workspace Web-App (v2.1)
+// NXS clip review, Google Workspace Web-App (v2.2)
 // Daten: nxs-catalog.json (schreibt die Render-Pipeline), nxs-review.json (schreibt nur diese Seite)
 // Clips: Ordner Approved im Drive-Ordner "NXS Clips", Werkstatt im eigenen Ordner "NXS Werkstatt (intern)"
 // Neu-Marken: ein Clip gilt als neu, bis der Besitzer der Seite ihn abgespielt hat (seen_t)
@@ -7,6 +7,7 @@ const ROOT = '1-Lj_BPZBACb1CPxMXLP-w5O8wrmOQzP9';
 const WERK = '1JafLFJh-OjYKKSMVVTwAds_8ZJRRt037';
 const APPR = '10Ey_HKYQxC3mLfsO6nEfXFr_iFF906dS';
 const REVIEW = '1nfckXZKuraF-SB68liU0F7NK9yr1AK7A';
+const PREV = '1c66mw6B4ivK2-4-S4_Cxal88cMAsxkAM'; // Vorhoer-Dateien fuer Stems und MIDI (im Ordner NXS Werkstatt (intern))
 const SEEN_BASE = 1796200000000; // alles, was vor v2.1 gerendert wurde, gilt als gesehen
 
 function doGet() {
@@ -57,6 +58,13 @@ function getData() {
 
 function getVideo(fileId) {
   return Utilities.base64Encode(DriveApp.getFileById(fileId).getBlob().getBytes());
+}
+
+function getPreview(name) {
+  if (!/^(loop|midi)_[a-z0-9_]+\.m4a$/.test(name)) throw new Error('Unbekannte Vorhoer-Datei');
+  const it = DriveApp.getFolderById(PREV).getFilesByName(name);
+  if (!it.hasNext()) throw new Error('Vorhoer-Datei fehlt: ' + name);
+  return Utilities.base64Encode(it.next().getBlob().getBytes());
 }
 
 function moveFile_(fileId, folderId) {

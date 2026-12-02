@@ -14,7 +14,7 @@ for d, r in R.items():
     C = D[d]
     if 'fx' in r: C['space'] = bool(r['fx'])
     if r.get('midi') and 'loop' not in C: C['midi'] = r['midi']; C['fixed_midi'] = True
-    if r.get('loop') and 'loop' in C: C['loop'] = r['loop']
+    if r.get('loop') and 'loop' in C: C['loop'] = r['loop']; C['fixed_loop'] = True
     if r.get('presets'): C['presets'] = [int(k) for k in r['presets']]
 json.dump(D, open(P, 'w'), indent=1, ensure_ascii=False)
 print(','.join(d for d in R if d in D))

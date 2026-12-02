@@ -1,5 +1,6 @@
-import asyncio, json, base64, sys, os, re, numpy as np, mido
+import asyncio, json, base64, sys, os, re, math, numpy as np, mido
 ROOT = os.path.dirname(os.path.abspath(__file__))
+APLUGINS = os.path.abspath(os.environ.get('APLUGINS', os.path.join(ROOT, '..', 'a-plugins')))
 APP = os.environ.get('APLUGINS_PORT', '8095')
 from playwright.async_api import async_playwright
 
@@ -62,6 +63,11 @@ def load_midi(kind):
 
 
 LOOP = C.get('loop')
+if LOOP == 'vp_2' and not C.get('fixed_loop'):
+    # Default-Stem pro Device wechseln (fest je Device), Vocal-Stem nur auf Wunsch
+    import zlib
+    LOOP = ['vp_1', 'vp_2', 'vp_3', 'vp_4', 'vp_5'][zlib.crc32(('s' + DEV).encode()) % 5]
+    print('loop', LOOP)
 if LOOP:
     LOOPLEN = 7.619048 if LOOP.startswith('vp') else 8.057324   # vp_*: Valley Pilgrim, 4 Takte bei 126 BPM
     DUR = 2 * LOOPLEN
@@ -126,7 +132,8 @@ async ([seq, end, loop, loff]) => {
       }
       if (window.__retrig) { window.__retrig = false; for (const [n, v] of held) { R.release('seq', n); R.press('seq', n, v); } }
       if (window.__sweep) { const s = window.__sweep; const x = Math.min(1, Math.max(0, (now - s.t0) / (s.t1 - s.t0)));
-        const v = s.lo + (s.hi - s.lo) * x * x * (3 - 2 * x); if (Math.abs(v - (s.last ?? -1)) > 0.003) { P.device.setNormalized(s.id, v); s.last = v; } }
+        for (const k of s.list) { const v = k.lo + (k.hi - k.lo) * (0.5 - 0.5 * Math.cos(2 * Math.PI * k.cyc * x + k.ph));
+          if (Math.abs(v - (k.last ?? -1)) > 0.003) { P.device.setNormalized(k.id, v); k.last = v; } } }
       if (now < end) setTimeout(tick, 3); else res();
     };
     tick();
@@ -155,6 +162,50 @@ async def open_page(b):
         await pg.mouse.click(x, y); await pg.wait_for_timeout(400)
     await pg.mouse.move(1, 1)
     return pg
+
+
+def sweep_val(k, x):
+    return k['lo'] + (k['hi'] - k['lo']) * (0.5 - 0.5 * math.cos(2 * math.pi * k['cyc'] * x + k['ph']))
+
+
+KNOBS_JS = """()=>{const out=[];for(const e of document.querySelectorAll('[role=slider],input[type=range],[class*=knob i],[class*=dial i],[class*=rotary i],canvas,svg')){
+ const r=e.getBoundingClientRect();if(r.width<24||r.height<24||r.width>220||r.height>220)continue;
+ const lab=((e.getAttribute('aria-label')||'')+' '+(e.title||'')+' '+((e.closest('[class]')||e).innerText||'')).toLowerCase().slice(0,80);
+ out.push([r.x+r.width/2,r.y+r.height/2,r.width*r.height,lab])}return out}"""
+PREF = ['cutoff', 'filter', 'reso', 'freq', 'tone', 'drive', 'mod', 'lfo', 'rate', 'depth', 'morph', 'timbre', 'vowel', 'formant', 'pulse', 'width', 'color', 'colour', 'size', 'decay', 'feedback', 'time']
+AVOID = re.compile(r'vol|level|gain|output|master|out\b|tune|pitch|octave|glide|attack|release', re.I)
+
+
+async def find_extra(pg, skip, want=2):
+    """Weitere Regler fuer die Bewegung suchen: jeder muss genau einen stufenlosen Parameter aendern."""
+    fr = [f for f in pg.frames if f != pg.main_frame]
+    if not fr: return []
+    fr = fr[0]
+    el = await pg.query_selector('iframe.player-frame') or await pg.query_selector('iframe')
+    fb = await el.bounding_box()
+    sz = await fr.evaluate("()=>[innerWidth,innerHeight]")
+    sc = fb['width'] / sz[0]
+    ks = await fr.evaluate(KNOBS_JS)
+    ks.sort(key=lambda k: (-max([1 if p in k[3] else 0 for p in PREF] + [0]), -k[2]))
+    man = {p['id']: p for p in json.load(open(os.path.join(APLUGINS, 'site', 'play', 'devices', DEV + '.json'))).get('params', [])}
+    snap = "()=>Object.fromEntries([...window.__aPluginsPlayer.device.normalized])"
+    got, seen = [], {skip}
+    for x, y, _, lab in ks[:24]:
+        if len(got) >= want: break
+        if AVOID.search(lab): continue
+        px, py = fb['x'] + x * sc, fb['y'] + y * sc
+        a = await pg.evaluate(snap)
+        await pg.mouse.move(px, py); await pg.mouse.down(); await pg.mouse.move(px, py - 40, steps=6); await pg.mouse.up()
+        await pg.mouse.move(1, 1); await pg.wait_for_timeout(250)
+        c = await pg.evaluate(snap)
+        diff = [k for k, v in c.items() if a.get(k) != v]
+        for k in diff:
+            await pg.evaluate(f"()=>window.__aPluginsPlayer.device.setNormalized({int(k)},{a[k]})")
+        if len(diff) != 1: continue
+        pid = int(diff[0]); mp = man.get(pid, {})
+        if pid in seen or mp.get('stepped') or (mp.get('min', 0) <= -24 and mp.get('max', 0) <= 24): continue
+        seen.add(pid); got.append([pid, float(a[diff[0]])])
+    return got
 
 
 async def find_param(pg, x, y):
@@ -322,8 +373,19 @@ async def main():
         if 'knob' in C:
             pid = await find_param(pg, *C['knob'])
             if pid is not None:
-                sweep = {'id': pid, 'lo': C.get('lo', 0.12), 'hi': C.get('hi', 0.9), 't0': BAR, 't1': 6 * BAR}
-                await pg.evaluate(f"()=>window.__aPluginsPlayer.device.setNormalized({pid},{sweep['lo']})")
+                # Bewegung ohne Presets: Hauptregler hin und zurueck, dazu bis zu zwei weitere Regler versetzt
+                lst = [{'id': pid, 'lo': C.get('lo', 0.08), 'hi': C.get('hi', 0.95), 'cyc': 1.5, 'ph': 0.0}]
+                extra = C.get('extra')
+                if extra is None:
+                    extra = await find_extra(pg, pid)
+                    D = json.load(open(os.path.join(ROOT, 'devices.json'))); D[DEV]['extra'] = extra
+                    json.dump(D, open(os.path.join(ROOT, 'devices.json'), 'w'), indent=1, ensure_ascii=False)
+                for j, (eid, c0) in enumerate(extra[:2]):
+                    lst.append({'id': eid, 'lo': max(0.05, c0 - 0.35), 'hi': min(0.95, c0 + 0.35), 'cyc': [1.0, 2.0][j], 'ph': [1.6, 0.8][j]})
+                print('sweep', lst, flush=True)
+                sweep = {'list': lst, 't0': 0.5 * BAR, 't1': DUR}
+                for k in lst:
+                    await pg.evaluate(f"()=>window.__aPluginsPlayer.device.setNormalized({k['id']},{sweep_val(k, 0)})")
         names = []
         l0 = []
         if TARGETS and SNAPS:
@@ -398,7 +460,8 @@ async def main():
         CUR.clear()
         pg = await open_page(b)
         if sweep:
-            await pg.evaluate(f"()=>window.__aPluginsPlayer.device.setNormalized({sweep['id']},{sweep['lo']})")
+            for k in sweep['list']:
+                await pg.evaluate(f"()=>window.__aPluginsPlayer.device.setNormalized({k['id']},{sweep_val(k, 0)})")
         if 'next' in C or 'pads' in C or C.get('select'):
             await step(pg, 0); await pg.wait_for_timeout(500)
         if LOOP:
@@ -421,8 +484,8 @@ async def main():
                 await step(pg, ci + 1); ci += 1
             if sweep:
                 x = min(1, max(0, (t - sweep['t0']) / (sweep['t1'] - sweep['t0'])))
-                v = sweep['lo'] + (sweep['hi'] - sweep['lo']) * x * x * (3 - 2 * x)
-                js += f"P.device.setNormalized({sweep['id']},{v});"
+                for k in sweep['list']:
+                    js += f"P.device.setNormalized({k['id']},{sweep_val(k, x)});"
             want = {nn for (s0, nn, d, vv) in SEQ if s0 <= t < s0 + d}
             js += ''.join([f"P.router.release('seq',{k});" for k in held - want] + [f"P.router.press('seq',{k},100);" for k in want - held])
             held = want

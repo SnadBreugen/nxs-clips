@@ -44,6 +44,7 @@ details{border:1px solid var(--line);padding:0 10px}
 details[open]{padding-bottom:10px}
 summary{cursor:pointer;min-height:38px;display:flex;align-items:center;font-size:14px}
 .fields{display:flex;flex-direction:column;gap:8px}
+.pick{display:flex;gap:6px;align-items:stretch}.pick select{flex:1}.pick button{flex:none}
 .fields label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--dim)}
 .sw{flex-direction:row!important;align-items:center;gap:8px!important;color:var(--ink)!important;font-size:14px!important}
 .sw input{width:20px;height:20px;accent-color:var(--cy)}
@@ -63,7 +64,7 @@ summary{cursor:pointer;min-height:38px;display:flex;align-items:center;font-size
   <button class="tab" id="t-appr" aria-pressed="false">Approved</button>
 </header>
 <main><div class="grid" id="grid"><p class="load">Lade Clips ...</p></div></main>
-<div class="ver">v2.1</div>
+<div class="ver">v2.2</div>
 <script>
 {
 const MIDI=[['keys','Keys (Synthetic Tremolo)'],['lead','Lead (Eighty Vibes)'],['arp','Arp (Cased)'],['calling','Synth (Calling)'],['salvation','Pluck (Salvation)'],['within','Synth (Within)'],['bass','Bass (Renegade)'],['organ','Organ (Lofi Vinyl)'],['drums','Drum pattern'],['kick','Kick pattern']];
@@ -88,7 +89,7 @@ function cardHTML(e){
   const r=R(e.id),c=cur(e),appr=r.status==='approved';
   const marks=(unseen(e)?`<span class="mark new">${esc(newLabel(e))}</span>`:'')+(r.request?'<span class="mark req">Änderungswunsch</span>':'')+(rendering(e.id)?'<span class="mark rnd">wird neu gerendert</span>':'');
   const all=e.presets_all||[];
-  const src=e.loop?`<label>Loop<select data-k="loop">${opts(LOOPS,c.loop)}</select></label>`:`<label>MIDI<select data-k="midi">${opts(MIDI,c.midi)}</select></label>`;
+  const src=e.loop?`<label>Loop<span class="pick"><select data-k="loop">${opts(LOOPS,c.loop)}</select><button type="button" data-a="hear">Vorhören</button></span></label>`:`<label>MIDI<span class="pick"><select data-k="midi">${opts(MIDI,c.midi)}</select><button type="button" data-a="hear">Vorhören</button></span></label>`;
   const pre=all.length?[0,1,2,3].map(i=>`<label>Preset ${i+1}<select data-k="pre">${opts(all.map(([k,n])=>[k,n||('#'+k)]),c.presets[i])}</select></label>`).join(''):`<span class="meta">${e.sweep?'Dieses Device läuft mit einem Regler-Sweep.':'Keine Presetliste vorhanden.'}</span>`;
   const log=[...(r.log||[]),...(e.done||[]).map(d=>({t:d.t,by:'Claude',text:d.text}))].sort((a,b)=>b.t-a.t);
   return `<div class="hd"><b>${esc(e.name)}</b><span class="by">by ${esc(e.by)}</span>${marks}</div>
@@ -111,6 +112,7 @@ function cardHTML(e){
 function snapshot(el){const s={};el.querySelectorAll('select,input').forEach((x,i)=>s[i]=x.type==='checkbox'?x.checked:x.value);return JSON.stringify(s)}
 
 function paint(el,e){
+  if(hearBtn&&el.contains(hearBtn))stopHear();
   const open=[...el.querySelectorAll('details[open]')].map(d=>d.dataset.d);
   el.innerHTML=cardHTML(e);
   open.forEach(d=>{const x=el.querySelector(`details[data-d="${d}"]`);if(x)x.open=true});
@@ -135,6 +137,22 @@ function counts(){
 
 function tab(v){view=v;$('#t-werk').setAttribute('aria-pressed',v==='werk');$('#t-appr').setAttribute('aria-pressed',v==='appr');list();window.scrollTo(0,0)}
 $('#t-werk').onclick=()=>tab('werk');$('#t-appr').onclick=()=>tab('appr');
+
+const aud=new Audio(),pcache={};let hearBtn=null;
+function stopHear(){aud.pause();if(hearBtn)hearBtn.textContent='Vorhören';hearBtn=null}
+aud.onended=stopHear;
+async function hear(b){
+  if(hearBtn===b){stopHear();return}
+  stopHear();
+  const sel=b.parentNode.querySelector('select'),name=(sel.dataset.k==='loop'?'loop_':'midi_')+sel.value+'.m4a';
+  document.querySelectorAll('video').forEach(x=>x.pause());
+  b.textContent='Lädt ...';hearBtn=b;
+  try{
+    if(!pcache[name]){const d=await call('getPreview',name);const bin=atob(d),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);pcache[name]=URL.createObjectURL(new Blob([u],{type:'audio/mp4'}))}
+    if(hearBtn!==b)return;
+    aud.src=pcache[name];aud.loop=name.startsWith('loop_');await aud.play();b.textContent='Stopp';
+  }catch(err){if(hearBtn===b){hearBtn=null;b.textContent='Vorhören'}msg(b.closest('.card'),'Vorhören nicht möglich')}
+}
 
 function msg(el,t){const m=el.querySelector('.msg');if(m){m.textContent=t;clearTimeout(m._t);m._t=setTimeout(()=>m.textContent='',4000)}}
 
@@ -161,6 +179,7 @@ grid.addEventListener('input',ev=>{
   const k=ev.target.dataset.k;
   if(k==='req')el.querySelector('[data-a=request]').disabled=!ev.target.value.trim();
   if(k==='cap'){const e=E(el.dataset.id);el.querySelector('[data-a=caption]').disabled=ev.target.value===(R(e.id).caption??e.caption)}
+  if((k==='midi'||k==='loop')&&hearBtn&&el.contains(hearBtn))stopHear();
   if(k==='fx'||k==='midi'||k==='loop'||k==='pre'){const b=el.querySelector('[data-a=render]');if(b)b.disabled=snapshot(el)===el.dataset.base}
 });
 grid.addEventListener('change',ev=>{if(ev.target.matches('select,input'))ev.target.dispatchEvent(new Event('input',{bubbles:true}))});
@@ -168,7 +187,8 @@ grid.addEventListener('click',async ev=>{
   const b=ev.target.closest('button');if(!b)return;
   const el=b.closest('.card');if(!el)return;
   const id=el.dataset.id,e=E(id),a=b.dataset.a;
-  if(a==='play'){
+  if(a==='hear')return hear(b);
+  if(a==='play'){stopHear();
     b.textContent='Lädt ...';b.disabled=true;
     try{const d=await call('getVideo',e.file);const bin=atob(d),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
       const v=document.createElement('video');v.src=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));v.controls=true;v.playsInline=true;
