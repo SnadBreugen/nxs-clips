@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Sometype+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121116;--bg2:#1b1a21;--line:#2c2b33;--ink:#ecebf0;--dim:#8d8b96;--cy:#28e5ff;--am:#ffb02e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Sometype Mono",ui-monospace,monospace}
+button,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--bg2);border-radius:2px}
+button:hover:not(:disabled){border-color:var(--dim)}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+a{color:var(--cy)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:14px max(3vw,14px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+h1{font-size:26px;margin:0 auto 0 0;font-weight:700}
+h1 span{color:var(--cy)}
+.tab{border:0;background:none;padding:0 4px;border-bottom:2px solid transparent;border-radius:0;color:var(--dim)}
+.tab[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--cy)}
+main{padding:20px max(3vw,14px) 70px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:30px 22px;align-items:start}
+.card{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:10px}
+.hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.hd b{font-size:20px}
+.by{color:var(--dim);font-size:13px}
+.mark{font-size:12px;padding:1px 6px;border:1px solid currentColor}
+.mark.req{color:var(--am)}.mark.rnd{color:var(--cy)}
+.vid{position:relative;aspect-ratio:9/16;background:#000;width:100%;overflow:hidden}
+.vid img,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.vid .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-height:48px;padding:0 20px;background:rgba(18,17,22,.85);border-color:var(--cy);color:var(--cy)}
+.meta{font-size:12px;color:var(--dim)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row>*{flex:1}
+.ok{background:var(--cy);color:#061318;border-color:var(--cy);font-weight:700}
+.dl{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);text-decoration:none;border-radius:2px}
+textarea{width:100%;font-size:15px;background:var(--bg2);border:1px solid var(--line);padding:8px;border-radius:2px;resize:vertical;min-height:58px}
+select{width:100%;background:var(--bg2);border:1px solid var(--line);min-height:40px;padding:0 6px;border-radius:2px;font-size:14px}
+.open{border-left:2px solid var(--am);padding:6px 10px;background:var(--bg2);font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.open small{display:block;color:var(--dim);font-size:12px}
+details{border:1px solid var(--line);padding:0 10px}
+details[open]{padding-bottom:10px}
+summary{cursor:pointer;min-height:38px;display:flex;align-items:center;font-size:14px}
+.fields{display:flex;flex-direction:column;gap:8px}
+.fields label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--dim)}
+.sw{flex-direction:row!important;align-items:center;gap:8px!important;color:var(--ink)!important;font-size:14px!important}
+.sw input{width:20px;height:20px;accent-color:var(--cy)}
+.log{font-size:13px;display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto}
+.log div{border-bottom:1px solid var(--line);padding-bottom:4px;overflow-wrap:anywhere}
+.log small{color:var(--dim)}
+.msg{font-size:12px;color:var(--cy);min-height:1em}
+.gone{border-top:1px solid var(--line);padding:12px 0;color:var(--dim);font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.empty,.load{color:var(--dim);padding:40px 0}
+.ver{position:fixed;right:10px;bottom:8px;font-size:12px;color:var(--dim)}
+</style>
+</head>
+<body>
+<header>
+  <h1>NXS DEVICES <span>clip review</span></h1>
+  <button class="tab" id="t-werk" aria-pressed="true">Werkstatt</button>
+  <button class="tab" id="t-appr" aria-pressed="false">Approved</button>
+</header>
+<main><div class="grid" id="grid"><p class="load">Lade Clips ...</p></div></main>
+<div class="ver">v2.0</div>
+<script>
+{
+const MIDI=[['keys','Keys (Synthetic Tremolo)'],['lead','Lead (Eighty Vibes)'],['arp','Arp (Cased)'],['calling','Synth (Calling)'],['salvation','Pluck (Salvation)'],['within','Synth (Within)'],['bass','Bass (Renegade)'],['organ','Organ (Lofi Vinyl)'],['drums','Drum pattern'],['kick','Kick pattern']];
+const LOOPS=[['vp_1','Valley Pilgrim Stem 1'],['vp_2','Valley Pilgrim Stem 2'],['vp_3','Valley Pilgrim Stem 3'],['vp_4','Valley Pilgrim Stem 4'],['vp_5','Valley Pilgrim Stem 5'],['vp_6','Valley Pilgrim Vocal']];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>{const d=new Date(t);return d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})};
+const $=s=>document.querySelector(s);
+let cat=[],rev={},view='werk',gone=[];
+
+const R=id=>rev[id]||(rev[id]={status:'werkstatt',request:null,render:null,caption:null,log:[]});
+const E=id=>cat.find(x=>x.id===id);
+const rendering=id=>{const r=R(id).render;return !!(r&&r.t>(E(id).rendered_t||0))};
+const cur=e=>{const r=R(e.id).render;const p=(r&&rendering(e.id))?r:{};return{fx:p.fx??(e.fx!==false),midi:p.midi??e.midi,loop:p.loop??e.loop,presets:p.presets??e.presets_picked??[]}};
+
+function call(fn,...a){return new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a))}
+
+function opts(list,sel){return list.map(([v,l])=>`<option value="${esc(v)}"${String(v)===String(sel)?' selected':''}>${esc(l)}</option>`).join('')}
+
+function cardHTML(e){
+  const r=R(e.id),c=cur(e),appr=r.status==='approved';
+  const marks=(r.request?'<span class="mark req">Änderungswunsch</span>':'')+(rendering(e.id)?'<span class="mark rnd">wird neu gerendert</span>':'');
+  const all=e.presets_all||[];
+  const src=e.loop?`<label>Loop<select data-k="loop">${opts(LOOPS,c.loop)}</select></label>`:`<label>MIDI<select data-k="midi">${opts(MIDI,c.midi)}</select></label>`;
+  const pre=all.length?[0,1,2,3].map(i=>`<label>Preset ${i+1}<select data-k="pre">${opts(all.map(([k,n])=>[k,n||('#'+k)]),c.presets[i])}</select></label>`).join(''):`<span class="meta">${e.sweep?'Dieses Device läuft mit einem Regler-Sweep.':'Keine Presetliste vorhanden.'}</span>`;
+  const log=[...(r.log||[]),...(e.done||[]).map(d=>({t:d.t,by:'Claude',text:d.text}))].sort((a,b)=>b.t-a.t);
+  return `<div class="hd"><b>${esc(e.name)}</b><span class="by">by ${esc(e.by)}</span>${marks}</div>
+  <div class="vid"><img src="${esc(e.poster||'')}" alt=""><button class="play" data-a="play">Abspielen</button></div>
+  <div class="meta">${esc(e.type)} . v${esc(e.v)} . ${esc(e.dur)} s</div>
+  <div class="row">${appr?'<button data-a="unapprove">Zurück in die Werkstatt</button>':'<button class="ok" data-a="approve">Approve</button>'}
+    <a class="dl" href="https://drive.google.com/file/d/${esc(e.file)}/view" target="_blank" rel="noopener">Download</a></div>
+  ${r.request?`<div class="open"><small>${esc(r.request.by)} . ${esc(fmt(r.request.t))}</small>${esc(r.request.text)}<div class="row" style="margin-top:6px"><button data-a="resolve">Erledigt</button></div></div>`:''}
+  ${appr?'':`<textarea data-k="req" placeholder="Was soll sich ändern?"></textarea><div class="row"><button data-a="request" disabled>Änderung wünschen</button></div>`}
+  ${appr?'':`<details data-d="snd"><summary>Sound-Einstellungen</summary><div class="fields">
+    <label class="sw"><input type="checkbox" data-k="fx"${c.fx?' checked':''}> Hall und Delay</label>${src}${pre}
+    <div class="row"><button data-a="render" disabled>Übernehmen</button></div>
+    <span class="meta">Der Clip wird mit diesen Einstellungen neu gerendert und ersetzt sich hier von selbst.</span></div></details>`}
+  <details data-d="cap"><summary>Caption</summary><div class="fields"><textarea data-k="cap" rows="7">${esc(r.caption??e.caption)}</textarea>
+    <div class="row"><button data-a="copy">Kopieren</button><button data-a="caption" disabled>Speichern</button></div></div></details>
+  <details data-d="log"><summary>Protokoll (${log.length})</summary><div class="log">${log.length?log.map(l=>`<div><small>${esc(l.by)} . ${esc(fmt(l.t))}</small><br>${esc(l.text)}</div>`).join(''):'<div><small>Noch keine Einträge.</small></div>'}</div></details>
+  <div class="msg"></div>`;
+}
+
+function snapshot(el){const s={};el.querySelectorAll('select,input').forEach((x,i)=>s[i]=x.type==='checkbox'?x.checked:x.value);return JSON.stringify(s)}
+
+function paint(el,e){
+  const open=[...el.querySelectorAll('details[open]')].map(d=>d.dataset.d);
+  el.innerHTML=cardHTML(e);
+  open.forEach(d=>{const x=el.querySelector(`details[data-d="${d}"]`);if(x)x.open=true});
+  el.dataset.base=snapshot(el);
+}
+
+function list(){
+  const g=$('#grid');
+  const items=cat.filter(e=>(R(e.id).status==='approved')===(view==='appr'));
+  $('#t-werk').textContent='Werkstatt ('+cat.filter(e=>R(e.id).status!=='approved').length+')';
+  $('#t-appr').textContent='Approved ('+cat.filter(e=>R(e.id).status==='approved').length+')';
+  g.innerHTML='';
+  if(!items.length){g.innerHTML='<p class="empty">Hier ist gerade nichts.</p>';return}
+  items.forEach(e=>{const el=document.createElement('article');el.className='card';el.dataset.id=e.id;g.appendChild(el);paint(el,e)});
+}
+
+function tab(v){view=v;$('#t-werk').setAttribute('aria-pressed',v==='werk');$('#t-appr').setAttribute('aria-pressed',v==='appr');list();window.scrollTo(0,0)}
+$('#t-werk').onclick=()=>tab('werk');$('#t-appr').onclick=()=>tab('appr');
+
+function msg(el,t){const m=el.querySelector('.msg');if(m){m.textContent=t;clearTimeout(m._t);m._t=setTimeout(()=>m.textContent='',4000)}}
+
+async function doAct(el,type,payload){
+  const id=el.dataset.id;
+  el.querySelectorAll('button').forEach(b=>b.disabled=true);
+  try{
+    rev[id]=JSON.parse(await call('act',id,type,payload));
+    if(type==='approve'||type==='unapprove'){
+      const e=E(id),row=document.createElement('div');row.className='gone';
+      row.innerHTML=`<span>${esc(e.name)} ${type==='approve'?'ist approved und liegt im Ordner Approved.':'ist zurück in der Werkstatt.'}</span><button>Rückgängig</button>`;
+      row.querySelector('button').onclick=async()=>{row.querySelector('button').disabled=true;rev[id]=JSON.parse(await call('act',id,type==='approve'?'unapprove':'approve'));const n=document.createElement('article');n.className='card';n.dataset.id=id;row.replaceWith(n);paint(n,e)};
+      el.replaceWith(row);
+      $('#t-werk').textContent='Werkstatt ('+cat.filter(x=>R(x.id).status!=='approved').length+')';
+      $('#t-appr').textContent='Approved ('+cat.filter(x=>R(x.id).status==='approved').length+')';
+      return;
+    }
+    paint(el,E(id));msg(el,'Gespeichert');
+  }catch(err){paint(el,E(id));msg(el,'Fehler: '+(err.message||err))}
+}
+
+const grid=$('#grid');
+grid.addEventListener('input',ev=>{
+  const el=ev.target.closest('.card');if(!el)return;
+  const k=ev.target.dataset.k;
+  if(k==='req')el.querySelector('[data-a=request]').disabled=!ev.target.value.trim();
+  if(k==='cap'){const e=E(el.dataset.id);el.querySelector('[data-a=caption]').disabled=ev.target.value===(R(e.id).caption??e.caption)}
+  if(k==='fx'||k==='midi'||k==='loop'||k==='pre'){const b=el.querySelector('[data-a=render]');if(b)b.disabled=snapshot(el)===el.dataset.base}
+});
+grid.addEventListener('change',ev=>{if(ev.target.matches('select,input'))ev.target.dispatchEvent(new Event('input',{bubbles:true}))});
+grid.addEventListener('click',async ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  const el=b.closest('.card');if(!el)return;
+  const id=el.dataset.id,e=E(id),a=b.dataset.a;
+  if(a==='play'){
+    b.textContent='Lädt ...';b.disabled=true;
+    try{const d=await call('getVideo',e.file);const bin=atob(d),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+      const v=document.createElement('video');v.src=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));v.controls=true;v.playsInline=true;
+      const box=el.querySelector('.vid');box.innerHTML='';box.appendChild(v);
+      document.querySelectorAll('video').forEach(x=>{if(x!==v)x.pause()});v.play().catch(()=>{});
+    }catch(err){b.textContent='Abspielen';b.disabled=false;msg(el,'Video konnte nicht geladen werden')}
+    return;
+  }
+  if(a==='approve'||a==='unapprove'||a==='resolve')return doAct(el,a);
+  if(a==='request')return doAct(el,'request',el.querySelector('[data-k=req]').value.trim());
+  if(a==='caption')return doAct(el,'caption',el.querySelector('[data-k=cap]').value);
+  if(a==='copy'){try{await navigator.clipboard.writeText(el.querySelector('[data-k=cap]').value);msg(el,'Caption kopiert')}catch(err){const t=el.querySelector('[data-k=cap]');t.select();msg(el,'Mit Strg+C kopieren')}return}
+  if(a==='render'){
+    const p={fx:el.querySelector('[data-k=fx]').checked};
+    const m=el.querySelector('[data-k=midi]'),l=el.querySelector('[data-k=loop]');if(m)p.midi=m.value;if(l)p.loop=l.value;
+    const ps=[...el.querySelectorAll('[data-k=pre]')];
+    if(ps.length){p.presets=ps.map(x=>Number(x.value));p.presetNames=ps.map(x=>x.options[x.selectedIndex].text)}
+    return doAct(el,'render',p);
+  }
+});
+
+call('getData').then(s=>{const d=JSON.parse(s);cat=d.catalog.clips;rev=d.review.clips||{};list()}).catch(err=>{$('#grid').innerHTML='<p class="empty">Daten konnten nicht geladen werden: '+esc(err.message||err)+'</p>'});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+// NXS clip review, Google Workspace Web-App (v2.0)
+// Daten: nxs-catalog.json (schreibt die Render-Pipeline), nxs-review.json (schreibt nur diese Seite)
+// Clips: Ordner Werkstatt und Approved im Drive-Ordner "NXS Clips"
+
+const ROOT = '1-Lj_BPZBACb1CPxMXLP-w5O8wrmOQzP9';
+const WERK = '1JafLFJh-OjYKKSMVVTwAds_8ZJRRt037';
+const APPR = '10Ey_HKYQxC3mLfsO6nEfXFr_iFF906dS';
+const REVIEW = '1nfckXZKuraF-SB68liU0F7NK9yr1AK7A';
+
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Index')
+    .setTitle('NXS clip review')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+// Einmal von Hand ausführen: Ordner für alle mit Audiotool-Konto lesbar machen
+function setup() {
+  DriveApp.getFolderById(ROOT).setSharing(DriveApp.Access.DOMAIN, DriveApp.Permission.VIEW);
+  Logger.log('Freigabe für die Domain gesetzt. Jetzt "Bereitstellen" ausführen.');
+}
+
+function catalog_() {
+  const it = DriveApp.getFolderById(ROOT).getFilesByName('nxs-catalog.json');
+  let best = null;
+  while (it.hasNext()) {
+    const f = it.next();
+    if (f.isTrashed()) continue;
+    if (!best || f.getLastUpdated() > best.getLastUpdated()) best = f;
+  }
+  return JSON.parse(best.getBlob().getDataAsString());
+}
+
+function review_() {
+  return JSON.parse(DriveApp.getFileById(REVIEW).getBlob().getDataAsString());
+}
+
+function saveReview_(r) {
+  DriveApp.getFileById(REVIEW).setContent(JSON.stringify(r));
+}
+
+function who_() {
+  const e = Session.getActiveUser().getEmail();
+  if (!e) return 'unbekannt';
+  const n = e.split('@')[0].split('.')[0];
+  return n.charAt(0).toUpperCase() + n.slice(1);
+}
+
+function getData() {
+  return JSON.stringify({ catalog: catalog_(), review: review_(), me: who_() });
+}
+
+function getVideo(fileId) {
+  return Utilities.base64Encode(DriveApp.getFileById(fileId).getBlob().getBytes());
+}
+
+function moveFile_(fileId, folderId) {
+  try { DriveApp.getFileById(fileId).moveTo(DriveApp.getFolderById(folderId)); } catch (err) { Logger.log(err); }
+}
+
+function captions_(cat, r) {
+  const lines = [];
+  cat.clips.forEach(e => {
+    const c = r.clips[e.id];
+    if (c && c.status === 'approved') lines.push(e.name + ' (v' + e.v + ')\n' + (c.caption || e.caption));
+  });
+  const folder = DriveApp.getFolderById(APPR);
+  const it = folder.getFilesByName('Captions.txt');
+  const text = lines.join('\n\n') + '\n';
+  if (it.hasNext()) it.next().setContent(text);
+  else folder.createFile('Captions.txt', text, MimeType.PLAIN_TEXT);
+}
+
+function describe_(p) {
+  const parts = [p.fx ? 'Hall und Delay an' : 'Hall und Delay aus'];
+  if (p.midi) parts.push('MIDI ' + p.midi);
+  if (p.loop) parts.push('Loop ' + p.loop);
+  if (p.presetNames) parts.push('Presets ' + p.presetNames.join(' / '));
+  return parts.join(', ');
+}
+
+function act(id, type, payload) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const r = review_();
+    const c = r.clips[id] || (r.clips[id] = { status: 'werkstatt', request: null, render: null, caption: null, log: [] });
+    const cat = catalog_();
+    const e = cat.clips.find(x => x.id === id);
+    const t = Date.now(), by = who_();
+    if (type === 'approve') {
+      c.status = 'approved'; c.log.push({ t, by, text: 'Approved, v' + e.v });
+      moveFile_(e.file, APPR); captions_(cat, r);
+    } else if (type === 'unapprove') {
+      c.status = 'werkstatt'; c.log.push({ t, by, text: 'Zurück in die Werkstatt' });
+      moveFile_(e.file, WERK); captions_(cat, r);
+    } else if (type === 'request') {
+      c.request = { t, by, text: payload }; c.log.push({ t, by, text: 'Änderungswunsch: ' + payload });
+    } else if (type === 'resolve') {
+      c.log.push({ t, by, text: 'Änderungswunsch erledigt' }); c.request = null;
+    } else if (type === 'caption') {
+      c.caption = payload; c.log.push({ t, by, text: 'Caption geändert' });
+      if (c.status === 'approved') captions_(cat, r);
+    } else if (type === 'render') {
+      c.render = Object.assign({ t }, payload); c.log.push({ t, by, text: 'Einstellungen: ' + describe_(payload) });
+    }
+    saveReview_(r);
+    return JSON.stringify(c);
+  } finally {
+    lock.releaseLock();
+  }
+}
