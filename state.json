@@ -8,7 +8,7 @@
   "version": "9a1cdde1-8f8f-4b34-9268-9835487e59b7"
  },
  "acoustic-drum-studio": {
-  "v": 3,
+  "v": 4,
   "version": "75bd4506-e5ce-4e9d-aad9-038e67052a4a"
  },
  "al-dente": {
@@ -56,11 +56,11 @@
   "version": "a724dd9e-514d-42bb-9343-da1ee699fe42"
  },
  "larynx": {
-  "v": 4,
+  "v": 7,
   "version": "7c6a6e5f-54c9-4e63-bdcf-70a2541fb7c0"
  },
  "lmdrum": {
-  "v": 3,
+  "v": 5,
   "version": "61828ed4-2f3e-4dca-a72b-6fa69684a1b6"
  },
  "model-d": {
@@ -80,7 +80,7 @@
   "version": "7a68fb07-e72c-4762-ac4f-a735c7539f27"
  },
  "opal": {
-  "v": 3,
+  "v": 4,
   "version": "91e8d8b2-47d6-418b-95a8-4674a507d48f"
  },
  "quack": {
@@ -100,7 +100,7 @@
   "version": "03d75512-ab7c-4b96-b5e9-a38acc6bc28b"
  },
  "tape": {
-  "v": 5,
+  "v": 6,
   "version": "de3d4811-860f-47ba-9da1-86af2b8bb610"
  },
  "tape-echo": {

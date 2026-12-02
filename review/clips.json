@@ -491,16 +491,42 @@
   "name": "LM-Drum",
   "type": "Vintage drum machine",
   "by": "olosch",
-  "v": 3,
-  "file": "clips/lmdrum_v3.mp4",
+  "v": 5,
+  "file": "clips/lmdrum_v5.mp4",
   "poster": "posters/lmdrum.jpg",
   "dur": 15.3,
   "caption": "LM-Drum by olosch is now on Audiotool. A vintage drum machine, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #drummachine",
   "loop": null,
   "sweep": false,
   "fx": true,
-  "presets_all": [],
-  "presets_picked": [],
+  "presets_all": [
+   [
+    1,
+    "Tight & Dry"
+   ],
+   [
+    2,
+    "Big Eighties"
+   ],
+   [
+    3,
+    "Lo-Fi Crunch"
+   ],
+   [
+    4,
+    "Electro Pop"
+   ],
+   [
+    5,
+    "Studio Default"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   2,
+   3,
+   4
+  ],
   "midi": "drums"
  },
  {
@@ -1030,8 +1056,8 @@
   "name": "Opal",
   "type": "Six-operator FM synth",
   "by": "olosch",
-  "v": 3,
-  "file": "clips/opal_v3.mp4",
+  "v": 4,
+  "file": "clips/opal_v4.mp4",
   "poster": "posters/opal.jpg",
   "dur": 15.3,
   "caption": "Opal by olosch is now on Audiotool. A six-operator FM synth, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
@@ -1425,7 +1451,9 @@
    ]
   ],
   "presets_picked": [
+   31,
    33,
+   63,
    65
   ],
   "midi": "within"
@@ -1972,25 +2000,71 @@
   "name": "Larynx",
   "type": "Vocal tract synth",
   "by": "rcnd",
-  "v": 4,
-  "file": "clips/larynx_v4.mp4",
+  "v": 7,
+  "file": "clips/larynx_v7.mp4",
   "poster": "posters/larynx.jpg",
   "dur": 15.3,
   "caption": "Larynx by rcnd is now on Audiotool. A vocal tract synth, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
   "loop": null,
-  "sweep": true,
+  "sweep": false,
   "fx": true,
-  "presets_all": [],
-  "presets_picked": [],
-  "midi": "organ"
+  "presets_all": [
+   [
+    1,
+    "Pink Trombone"
+   ],
+   [
+    2,
+    "Cathedral Choir"
+   ],
+   [
+    3,
+    "Hallelujah Lead"
+   ],
+   [
+    4,
+    "Robot Talk"
+   ],
+   [
+    5,
+    "Whisper"
+   ],
+   [
+    6,
+    "Throat Giant"
+   ],
+   [
+    7,
+    "Tiny Creature"
+   ],
+   [
+    8,
+    "Nasal Drone"
+   ],
+   [
+    9,
+    "Talkbox"
+   ],
+   [
+    10,
+    "Beatbox Syllables"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   3,
+   4,
+   5
+  ],
+  "midi": "keys"
  },
  {
   "id": "tape",
   "name": "Tape",
   "type": "Tape machine",
   "by": "olosch",
-  "v": 5,
-  "file": "clips/tape_v5.mp4",
+  "v": 6,
+  "file": "clips/tape_v6.mp4",
   "poster": "posters/tape.jpg",
   "dur": 15.2,
   "caption": "Tape by olosch is now on Audiotool. A tape machine, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
@@ -3481,16 +3555,162 @@
   "name": "Acoustic Drum Studio",
   "type": "Drum kit",
   "by": "pedro_lucas_mota_de_sena",
-  "v": 3,
-  "file": "clips/acoustic-drum-studio_v3.mp4",
+  "v": 4,
+  "file": "clips/acoustic-drum-studio_v4.mp4",
   "poster": "posters/acoustic-drum-studio.jpg",
   "dur": 15.3,
   "caption": "Acoustic Drum Studio by pedro_lucas_mota_de_sena is now on Audiotool. A drum kit, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #drummachine",
   "loop": null,
-  "sweep": true,
+  "sweep": false,
   "fx": true,
-  "presets_all": [],
-  "presets_picked": [],
+  "presets_all": [
+   [
+    1,
+    "Natural Studio Kit"
+   ],
+   [
+    2,
+    "Warm Maple Custom"
+   ],
+   [
+    3,
+    "Vintage 1968 Birch"
+   ],
+   [
+    4,
+    "Dry Coffeehouse Kit"
+   ],
+   [
+    5,
+    "Big Session Mahogany"
+   ],
+   [
+    6,
+    "Jazz Brush & Rods"
+   ],
+   [
+    7,
+    "Nashville Tight Session"
+   ],
+   [
+    8,
+    "Open Chamber Kit"
+   ],
+   [
+    9,
+    "Pure Walnut Punch"
+   ],
+   [
+    10,
+    "Modern Radio Pop"
+   ],
+   [
+    11,
+    "80s Gated Reverb Pop"
+   ],
+   [
+    12,
+    "Acoustic Pop Ballad"
+   ],
+   [
+    13,
+    "Indie Pop Shimmer"
+   ],
+   [
+    14,
+    "Dance Pop Punch"
+   ],
+   [
+    15,
+    "R&B Smooth Groove"
+   ],
+   [
+    16,
+    "Nu-Disco Crisp"
+   ],
+   [
+    17,
+    "Bedroom Pop Vintage"
+   ],
+   [
+    18,
+    "Acoustic Folk Pop"
+   ],
+   [
+    19,
+    "Latin Percussion Ensemble"
+   ],
+   [
+    20,
+    "Afrobeat Wood & Skin"
+   ],
+   [
+    21,
+    "Conga & Bongo Groove"
+   ],
+   [
+    22,
+    "Cajon Acoustic Duo"
+   ],
+   [
+    23,
+    "Tribal Earth Drums"
+   ],
+   [
+    24,
+    "Timbales & Bell Fiesta"
+   ],
+   [
+    25,
+    "Reggae One Drop Roots"
+   ],
+   [
+    26,
+    "Flamenco Palmas & Box"
+   ],
+   [
+    27,
+    "World Fusion Hybrid"
+   ],
+   [
+    28,
+    "Tecno Brega Marcante"
+   ],
+   [
+    29,
+    "Sertanejo Universitário"
+   ],
+   [
+    30,
+    "Sertanejo Raiz Modão"
+   ],
+   [
+    31,
+    "Forró Pé de Serra & Zabumba"
+   ],
+   [
+    32,
+    "Pisadinha / Piseiro Paredão"
+   ],
+   [
+    33,
+    "Axé Bahia Elétrico"
+   ],
+   [
+    34,
+    "Samba & Pagode de Mesa"
+   ],
+   [
+    35,
+    "Brega Funk Estalado"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   9,
+   18,
+   27
+  ],
   "midi": "drums"
  },
  {

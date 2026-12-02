@@ -19,9 +19,11 @@ if len(b) > 2:
     ref = np.median(lv)
     gains = [min(9, max(-6, ref - l)) for l in lv]
     g = np.ones(len(a))
-    xf = int(0.04 * sr)
+    # Pegelsprung genau in der Audio-Blende von rec4 (30 ms, endet 4 ms vor dem Taktwechsel), damit der neue Downbeat schon den neuen Pegel hat
+    xf = int(0.03 * sr)
+    sh = lambda t: max(0, int((t - 0.004 - 0.015) * sr)) if t > 0 else 0
     for i in range(len(b) - 1):
-        i0, i1 = int(b[i] * sr), int(b[i + 1] * sr) if i < len(b) - 2 else len(a)
+        i0, i1 = sh(b[i]), sh(b[i + 1]) if i < len(b) - 2 else len(a)
         g[i0:i1] = 10 ** (gains[i] / 20)
     g = np.convolve(g, np.ones(xf) / xf, 'same')
     a *= g[:, None]

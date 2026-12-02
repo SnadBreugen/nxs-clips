@@ -207,5 +207,75 @@
   "name": "Acoustic Drum Studio",
   "type": "Drum kit",
   "by": "pedro_lucas_mota_de_sena"
+ },
+ "bassmaschine": {
+  "name": "BassMaschine",
+  "type": "Acid bass synth",
+  "by": "jayfk"
+ },
+ "de-esser": {
+  "name": "De-Esser",
+  "type": "De-esser",
+  "by": "olosch"
+ },
+ "demulsion-modular-effect-rack": {
+  "name": "DEMULSION RACK",
+  "type": "Granular rack",
+  "by": "sandburgen"
+ },
+ "fuzzler-bass-guitars": {
+  "name": "FUZZLER",
+  "type": "Bass guitar",
+  "by": "sandburgen"
+ },
+ "g-bus-compressor": {
+  "name": "G-Bus Compressor",
+  "type": "Bus compressor",
+  "by": "olosch"
+ },
+ "juniz-8": {
+  "name": "JUNIZ-8",
+  "type": "Synth",
+  "by": "pedro_lucas_mota_de_sena"
+ },
+ "kickass-drum-kit": {
+  "name": "KICKASS",
+  "type": "Drum kit",
+  "by": "sandburgen"
+ },
+ "nxs-synth": {
+  "name": "NXS Synth",
+  "type": "Synth",
+  "by": "pedro_lucas_mota_de_sena"
+ },
+ "parlour": {
+  "name": "Parlour",
+  "type": "Rhythm box",
+  "by": "olosch"
+ },
+ "program-equalizer": {
+  "name": "Program Equalizer",
+  "type": "Tube equalizer",
+  "by": "olosch"
+ },
+ "rorschach-v0-1-8": {
+  "name": "RORSCHACH",
+  "type": "Electric guitar",
+  "by": "sandburgen"
+ },
+ "screamfist-snamp": {
+  "name": "SCREAMFIST",
+  "type": "Amp",
+  "by": "sandburgen"
+ },
+ "taster-piano-device": {
+  "name": "TASTER",
+  "type": "Piano",
+  "by": "sandburgen"
+ },
+ "vari-mu": {
+  "name": "Vari-Mu",
+  "type": "Tube compressor",
+  "by": "olosch"
  }
 }

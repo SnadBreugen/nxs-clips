@@ -124,6 +124,10 @@ def main():
     I = json.load(open(os.path.join(ROOT, 'info.json')))
     new = []
     for d in todo:
+        if D.get(d, {}).get('check'):
+            state[d] = {**state.get(d, {}), 'failed': P[d]['version']}
+            new.append({'id': d, 'ok': False, 'reason': 'Preset-Oberflaeche erkannt, aber keine Presets gefunden. Bitte im Chat pruefen.'})
+            continue
         if d not in D or d not in I:
             state[d] = {**state.get(d, {}), 'failed': P[d]['version']}
             new.append({'id': d, 'ok': False, 'reason': how.get(d, 'keine Konfiguration')})

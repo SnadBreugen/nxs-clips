@@ -10,7 +10,7 @@ Quelle:
                   2) "weiter"-Pfeil im Device, geprueft durch Klick
                   3) Regler, der beim Ziehen einen Parameter aendert (Sweep)
 """
-import asyncio, json, os, re, sys, html
+import menu, asyncio, json, os, re, sys, html
 from playwright.async_api import async_playwright
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -51,7 +51,7 @@ ARROWS_JS = """()=>{const out=[];for(const e of document.querySelectorAll('*')){
  if(e.children.length>1)continue;const t=(e.innerText||e.textContent||'').trim();
  const a=((e.getAttribute('aria-label')||'')+' '+(e.title||'')+' '+(e.className&&e.className.baseVal!==undefined?e.className.baseVal:e.className||'')).toLowerCase();
  if(/skin|theme|colou?r|style|zoom|page|tab\b/.test(a))continue;
- if(['▶','►','›','>','❯','→','⏵','▸','⟩','〉','»','⯈'].includes(t)||/(^|[^a-z])(next|forward|preset-?next|nxt)([^a-z]|$)/.test(a)){
+ if(['▶','►','›','>','❯','→','⏵','▸','⟩','〉','»','⯈','▼'].includes(t)||/(^|[^a-z])(next|forward|preset-?next|nxt)([^a-z]|$)/.test(a)){
   const r=e.getBoundingClientRect();if(r.width>0&&r.width<140&&r.height>0&&r.height<140)out.push([t||a.trim().slice(0,30),r.x+r.width/2,r.y+r.height/2])}}
  return out}"""
 
@@ -143,17 +143,27 @@ async def configure(b, dev, info):
         if info['octave'] and int(info['octave']) <= 36 and cfg['midi'] not in ('drums', 'kick'):
             cfg['midi'] = 'drums'
     how = 'none'
+    fr0 = [f for f in pg.frames if f != pg.main_frame][0]
     if info['presets']:
         cfg['select'] = True; how = 'select'
+    elif await fr0.evaluate(menu.SELECT_FIND_JS) >= 0:
+        cfg['iselect'] = await fr0.evaluate(menu.SELECT_FIND_JS); how = 'iselect'
     else:
         nxt, label = await find_next(pg)
         if nxt:
             cfg['next'] = nxt; how = f'next ({label})'
+        elif len(await fr0.evaluate(menu.MENU_JS, None)) >= 4:
+            # Button-Liste unter "Preset": oft richtig, manchmal Pads oder Schalter. Erst nach Pruefung im Chat rendern.
+            cfg['ilist'] = True; cfg['check'] = 'preset-list'; how = 'ilist (bitte pruefen)'
         else:
             await pg.close(); pg = await open_page(b, dev)
             k = await find_knob(pg)
             if k:
                 cfg['knob'] = k; cfg['lo'] = 0.15; cfg['hi'] = 0.9; how = 'knob'
+            fr1 = [f for f in pg.frames if f != pg.main_frame][0]
+            if await fr1.evaluate(menu.WORDS_JS):
+                # Sicherheitsnetz: Das Device zeigt eine Preset-Oberflaeche, aber keine wurde gefunden. Nicht stillschweigend rendern.
+                cfg['check'] = 'preset-ui'; how += ' (Preset-Oberflaeche erkannt, keine Presets gefunden)'
     await pg.close()
     return cfg, how
 

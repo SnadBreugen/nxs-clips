@@ -97,6 +97,9 @@ async ([seq, end, loop, loff]) => {
   let lsrc = null;
   if (loop) {
     const buf = await ctx.decodeAudioData(await (await fetch('../media/loops/' + loop + (loop.startsWith('vp') ? '.wav' : '.m4a'))).arrayBuffer());
+    // Nahtstelle des Loops entklicken: letzte 6 ms aus-, erste 1,5 ms einblenden
+    for (let c = 0; c < buf.numberOfChannels; c++) { const d = buf.getChannelData(c), n = d.length, fo = Math.round(0.006 * buf.sampleRate), fi = Math.round(0.0015 * buf.sampleRate);
+      for (let k = 0; k < fo; k++) d[n - 1 - k] *= k / fo; for (let k = 0; k < fi; k++) d[k] *= k / fi; }
     window.__loopBuf = buf;
     lsrc = ctx.createBufferSource(); lsrc.buffer = buf; lsrc.loop = true;
     if (!window.__lg) { window.__lg = ctx.createGain(); window.__lg.gain.value = 0.55; window.__lg.connect(P.device.node); }
@@ -104,8 +107,11 @@ async ([seq, end, loop, loff]) => {
   }
   const chunks = [];
   if (!window.__rn) {
-  const code = `class R extends AudioWorkletProcessor{constructor(){super();this.on=false;this.port.onmessage=e=>this.on=e.data;}
-    process(i){const x=i[0];if(this.on&&x&&x.length){this.port.postMessage([x[0].slice(),(x[1]||x[0]).slice()]);}return true;}}
+  // Aufnahme startet sampelgenau an einem vorgegebenen Frame (gleicher Startpunkt wie der Loop)
+  const code = `class R extends AudioWorkletProcessor{constructor(){super();this.on=false;this.at=-1;this.port.onmessage=e=>{if(typeof e.data==='number'){this.at=e.data;this.on=false}else{this.on=e.data;this.at=-1}};}
+    process(i){const x=i[0];if(!x||!x.length)return true;const L=x[0],Rr=x[1]||x[0];
+      if(this.at>=0){const off=this.at-currentFrame;if(off<L.length){const o=Math.max(0,off);this.port.postMessage([L.slice(o),Rr.slice(o)]);this.on=true;this.at=-1;}return true;}
+      if(this.on)this.port.postMessage([L.slice(),Rr.slice()]);return true;}}
     registerProcessor('rec-proc',R);`;
   await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([code], {type: 'application/javascript'})));
   window.__rn = new AudioWorkletNode(ctx, 'rec-proc', {numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2]});
@@ -116,9 +122,11 @@ async ([seq, end, loop, loff]) => {
   rn.port.onmessage = (e) => chunks.push(e.data);
   window.__rec = { chunks };
   await new Promise(r => setTimeout(r, 300));
-  rn.port.postMessage(true);
-  if (lsrc) lsrc.start(0, (loff || 0) % lsrc.buffer.duration);
-  const start = performance.now(); window.__t0 = start;
+  const T0 = ctx.currentTime + 0.2;
+  rn.port.postMessage(Math.round(T0 * ctx.sampleRate));
+  if (lsrc) lsrc.start(T0, (loff || 0) % lsrc.buffer.duration);
+  await new Promise(res => { const w = () => { if (ctx.currentTime >= T0) res(); else setTimeout(w, 1); }; w(); });
+  const start = performance.now() - (ctx.currentTime - T0) * 1000; window.__t0 = start;
   const ev = [];
   for (const [t, n, d, v] of seq) { ev.push([t, 'on', n, v]); ev.push([t + Math.max(0.02, d - 0.004), 'off', n, 0]); }
   ev.sort((a, b) => a[0] - b[0] || (a[1] === 'off' ? -1 : 1));
@@ -162,6 +170,21 @@ async def open_page(b):
         await pg.mouse.click(x, y); await pg.wait_for_timeout(400)
     await pg.mouse.move(1, 1)
     return pg
+
+
+def align_lag(x, sr, onsets, maxms=40):
+    """Versatz (in Samples) zwischen erwarteten Notenanfaengen und dem Aufgenommenen schaetzen."""
+    if len(onsets) < 2: return 0
+    m = np.abs(x).mean(1)
+    hop = int(sr * 0.0005)
+    env = np.sqrt(np.convolve(m ** 2, np.ones(hop * 4) / (hop * 4), 'same'))[::hop]
+    flux = np.maximum(0, np.diff(env, prepend=env[0]))
+    best, bl = -1, 0
+    for l in range(-int(maxms / 0.5), int(maxms / 0.5) + 1):
+        idx = [int(round(o / 0.0005)) + l for o in onsets]
+        sc = sum(flux[max(0, k - 2):k + 3].max() for k in idx if 0 <= k < len(flux) - 3)
+        if sc > best: best, bl = sc, l
+    return bl * hop
 
 
 def sweep_val(k, x):
@@ -240,6 +263,9 @@ def new_name(old, new):
 
 async def step(pg, i):
     """Naechster Sound: Element im iframe unter dem Punkt per DOM-Events ausloesen (robust gegen Screenshots)."""
+    if (C.get('iselect') is not None or C.get('ilist')) and TARGETS:   # Preset-Menue im Device
+        await menu_apply(pg, MENU[TARGETS[min(i, len(TARGETS) - 1)]]); await pg.wait_for_timeout(60)
+        return
     if C.get('select'):   # Preset-Menue des Players
         await pg.evaluate("""(i)=>{const s=document.querySelector('.player-presets select');const n=s.options.length-1;
           s.value=String(i%n);s.dispatchEvent(new Event('change',{bubbles:true}))}""", i)
@@ -293,7 +319,7 @@ async def check_next(pg):
     t = await fr.evaluate("""([x,y])=>{const e=document.elementFromPoint(x,y);if(!e)return '';
       return ((e.innerText||'')+' '+(e.getAttribute('aria-label')||'')+' '+(e.title||'')+' '+(e.disabled?'disabled':'')).trim()}""",
                           [(x - fb['x']) / s, (y - fb['y']) / s])
-    if re.search(r'^[▶►›>❯→⏵▸⟩〉»⯈]|next|forward', t, re.I) and 'disabled' not in t:
+    if re.search(r'^[▶►›>❯→⏵▸⟩〉»⯈▼]|next|forward', t, re.I) and 'disabled' not in t:
         return
     if 'disabled' not in t:                  # Symbol ohne Text: per Klick pruefen, ob sich der Klang aendert
         snap = "()=>JSON.stringify([...window.__aPluginsPlayer.device.normalized])+JSON.stringify(window.__aPluginsPlayer.device.customState??null)"
@@ -312,9 +338,57 @@ async def check_next(pg):
         C.pop('next')
 
 
+MENU = {}
+from menu import MENU_JS, MENU_TABS_JS, MENU_CLICK_JS, MENU_SELECT_JS
+
+
+def iframe(pg):
+    return [f for f in pg.frames if f != pg.main_frame][0]
+
+
+async def menu_entries(pg):
+    fr = iframe(pg)
+    if C.get('iselect') is not None:
+        return await fr.evaluate(MENU_JS, C['iselect'])
+    first = await fr.evaluate(MENU_JS, None)
+    nt = await fr.evaluate(MENU_TABS_JS)
+    if not nt:
+        return first
+    out = []
+    for t in range(nt):
+        await fr.evaluate(MENU_CLICK_JS, ['tabs', t]); await pg.wait_for_timeout(150)
+        for e in await fr.evaluate(MENU_JS, None):
+            out.append({**e, 'tab': t})
+    return out
+
+
+async def menu_apply(pg, e):
+    fr = iframe(pg)
+    if 'sel' in e:
+        await fr.evaluate(MENU_SELECT_JS, [e['sel'], e['j']])
+    else:
+        await fr.evaluate(MENU_JS, None)
+        if e['tab'] >= 0:
+            await fr.evaluate(MENU_CLICK_JS, ['tabs', e['tab']]); await pg.wait_for_timeout(120)
+            await fr.evaluate(MENU_JS, None)
+        await fr.evaluate(MENU_CLICK_JS, ['items', e['j']])
+
+
 async def scan_presets(b, limit=96):
     """Klickt sich einmal durch die Presets, merkt sich die Namen und waehlt Pluck- und Bass-Sounds."""
     pg = await open_page(b)
+    if C.get('iselect') is not None or C.get('ilist'):
+        ents = await menu_entries(pg)
+        names = []
+        for k, e in enumerate(ents[:limit], 1):
+            await menu_apply(pg, e); await pg.wait_for_timeout(250)
+            SNAPS[k] = await pg.evaluate(SNAP_JS); MENU[k] = e
+            names.append((k, e['name']))
+        await pg.close()
+        print('menue-presets', len(names), flush=True)
+        if len(names) < 2:
+            return []
+        return pick_presets(names)
     await check_next(pg)
     if 'next' not in C:
         await pg.close(); return []
@@ -330,6 +404,22 @@ async def scan_presets(b, limit=96):
         if k > 1 and SNAPS.get(1) == SNAPS[k]: break           # einmal rum
         names.append((k, nm))
     await pg.close(); CUR.clear(); TARGETS.clear()
+    return pick_presets(names)
+
+
+def pick_presets(names):
+    pick = _pick(names)
+    need = BARS // EVERY
+    if not C.get('presets') and len(pick) < need:   # Presets ohne lesbaren Namen: gleichmaessig verteilt auffuellen, damit immer alle Wechsel stattfinden
+        rest = [k for k, _ in names if k not in pick and all(SNAPS.get(k) != SNAPS.get(q) for q in pick)]
+        if rest:
+            st = max(1, len(rest) // (need - len(pick) + 1))
+            pick = sorted(pick + rest[st - 1::st][:need - len(pick)])
+        print('aufgefuellt', pick, flush=True)
+    return sorted(pick) if len(pick) >= 2 else []
+
+
+def _pick(names):
     ALLNAMES[:] = names
     if C.get('presets'):                                   # feste Auswahl aus der Review-Seite
         pick = [k for k in C['presets'] if k in SNAPS]
@@ -338,6 +428,9 @@ async def scan_presets(b, limit=96):
     need = BARS // EVERY
     if LOOP or C.get('midi') in ('drums', 'kick'):
         pick, seen = [], set()
+        if len(names) >= 2 * need:   # ueber die ganze Liste verteilt, damit sich die Sounds deutlich unterscheiden
+            step_ = len(names) / need
+            names = [names[int(i * step_)] for i in range(need)] + names
         for k, nm in names:
             if nm and nm not in seen: pick.append(k); seen.add(nm)
             if len(pick) == need: break
@@ -356,7 +449,7 @@ async def scan_presets(b, limit=96):
     if len(pick) < need:
         pick = sorted(pick + ok[:need - len(pick)])
     print('presets', len(names), 'gewaehlt', [n for k, n in names if k in pick], flush=True)
-    return sorted(pick) if len(pick) >= 2 else []
+    return sorted(pick)
 
 
 async def main():
@@ -365,7 +458,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=('/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None), headless=True,
                                     args=['--autoplay-policy=no-user-gesture-required','--enable-unsafe-swiftshader','--use-angle=swiftshader','--ignore-gpu-blocklist'])
-        if 'next' in C and (C.get('midi') not in ('drums', 'kick') or C.get('presets')) and not C.get('keep_order'):
+        if ('next' in C or C.get('iselect') is not None or C.get('ilist')) and not C.get('keep_order'):
             TARGETS.extend(await scan_presets(b))
         # 1) Ton
         pg = await open_page(b)
@@ -395,12 +488,12 @@ async def main():
             await step(pg, 0); await pg.wait_for_timeout(500)
             l1 = await lines(pg); names.append(new_name(l0, l1)); l0 = l1
         await pg.evaluate(f"()=>{{window.__sweep={json.dumps(sweep) if sweep else 'null'}}}")
-        has_presets = 'next' in C or 'pads' in C or C.get('select')
+        has_presets = 'next' in C or 'pads' in C or C.get('select') or bool(TARGETS and MENU)
         END = DUR + (0.3 if LOOP else TAIL)
         if has_presets:
             # Jeder Preset-Abschnitt wird einzeln aufgenommen (Preset vorher in Ruhe setzen) und mit kurzer Blende verbunden.
             # So entstehen beim Wechsel keine Aussetzer.
-            PRE, XF = 0.6, 0.03
+            PRE, XF, G = 0.6, 0.03, 0.004   # Vorlauf, Blende, Blende endet 4 ms vor dem Taktwechsel
             bounds = [0.0] + CHANGES + [END]
             parts = []
             for i in range(len(bounds) - 1):
@@ -431,16 +524,35 @@ async def main():
                     const L=new Float32Array(n),R=new Float32Array(n);let o=0;for(const x of c){L.set(x[0],o);R.set(x[1],o);o+=x[0].length;}
                     const toB=a=>{const u=new Uint8Array(a.buffer);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
                     return {L:toB(L),R:toB(R)}}""")
-                x = np.stack([np.frombuffer(base64.b64decode(au['L']), np.float32), np.frombuffer(base64.b64decode(au['R']), np.float32)], 1)
-                a0 = int(round((s0 - t0 - (XF if i > 0 else 0)) * sr_))
-                parts.append(x[a0:a0 + int(round((s1 - s0 + (XF if i > 0 else 0) + XF) * sr_))].astype(np.float64))
+                x = np.stack([np.frombuffer(base64.b64decode(au['L']), np.float32), np.frombuffer(base64.b64decode(au['R']), np.float32)], 1).astype(np.float64)
+                lag = align_lag(x, sr_, [st for st, _, _, _ in seg if st > 0.03]) if seg else 0
+                print('abschnitt', i, 'versatz ms', round(1000 * lag / sr_, 1), flush=True)
+                parts.append((t0, x, lag))
+            # Unsichere Schaetzung (weiche Einsaetze, grosse Streuung): alle Abschnitte gleich verschieben statt einzeln
+            lags = [l for _, _, l in parts]
+            if lags and max(lags) - min(lags) > 0.025 * sr_:
+                med = int(np.median(lags)); lags = [med] * len(lags)
+                print('versatz unsicher, einheitlich', round(1000 * med / sr_, 1), 'ms', flush=True)
+            shifted = []
+            for (t0, x, _), lag in zip(parts, lags):
+                if lag > 0: x = x[lag:]
+                elif lag < 0: x = np.concatenate([np.zeros((-lag, 2)), x])
+                shifted.append((t0, x))
+            parts = shifted
             meta['changes'] = list(CHANGES)
-            nx = int(round(XF * sr_)); fade = np.sin(np.linspace(0, np.pi / 2, nx)) ** 2
-            out = parts[0]
-            for p in parts[1:]:
-                k = min(nx, len(out), len(p))
-                mix = out[-k:] * (1 - fade[:k, None]) + p[:k] * fade[:k, None]
-                out = np.concatenate([out[:-k], mix, p[k:]])
+            N = int(round(END * sr_)); nx = int(round(XF * sr_))
+            fin = np.sin(np.linspace(0, np.pi / 2, nx)) ** 2
+            out = np.zeros((N, 2))
+            for i, (t0, x) in enumerate(parts):
+                lo = 0 if i == 0 else int(round((bounds[i] - G) * sr_)) - nx
+                hi = N if i == len(parts) - 1 else int(round((bounds[i + 1] - G) * sr_))
+                a = lo - int(round(t0 * sr_))
+                y = x[a:a + hi - lo]
+                if len(y) < hi - lo: y = np.concatenate([y, np.zeros((hi - lo - len(y), 2))])
+                w = np.ones(hi - lo)
+                if i > 0: w[:nx] = fin
+                if i < len(parts) - 1: w[-nx:] = w[-nx:] * fin[::-1]
+                out[lo:hi] += y * w[:, None]
             out = out[:int(END * sr_)].astype(np.float32)
             audio = {'sr': sr_}
             L, R = out[:, 0], out[:, 1]
@@ -462,7 +574,7 @@ async def main():
         if sweep:
             for k in sweep['list']:
                 await pg.evaluate(f"()=>window.__aPluginsPlayer.device.setNormalized({k['id']},{sweep_val(k, 0)})")
-        if 'next' in C or 'pads' in C or C.get('select'):
+        if 'next' in C or 'pads' in C or C.get('select') or (TARGETS and MENU):
             await step(pg, 0); await pg.wait_for_timeout(500)
         if LOOP:
             await pg.evaluate('''async (loop)=>{const P=window.__aPluginsPlayer;const ctx=P.ctx;
