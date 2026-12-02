@@ -92,6 +92,15 @@ def main():
     P = plugins()
     todo = [d for d in P if state.get(d, {}).get('version') != P[d]['version']]
     todo.sort(key=lambda d: (d in state, d))          # neue zuerst, dann geaenderte
+    # Instrumente und Effekte ausgewogen: immer aus der Gruppe nehmen, die bisher weniger Clips hat
+    isfx = lambda d: P[d]['kind'] == 'vst_effect'
+    have = [sum(1 for d in state if d in P and state[d].get('version') and isfx(d) == f) for f in (False, True)]
+    groups = [[d for d in todo if not isfx(d)], [d for d in todo if isfx(d)]]
+    mixed = []
+    while groups[0] or groups[1]:
+        g = 0 if not groups[1] else 1 if not groups[0] else (0 if have[0] <= have[1] else 1)
+        mixed.append(groups[g].pop(0)); have[g] += 1
+    todo = mixed
     skipped = [d for d in todo if state.get(d, {}).get('failed') == P[d]['version']]
     todo = [d for d in todo if d not in skipped]
     force = [d for d in os.environ.get('FORCE', '').split(',') if d and d in P]

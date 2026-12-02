@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <base target="_top">
 <meta charset="utf-8">
@@ -60,25 +60,27 @@ summary{cursor:pointer;min-height:38px;display:flex;align-items:center;font-size
 <body>
 <header>
   <h1>NXS DEVICES <span>clip review</span></h1>
-  <button class="tab" id="t-werk" aria-pressed="true">Werkstatt</button>
+  <button class="tab" id="t-werk" aria-pressed="true">In progress</button>
+  <button class="tab" id="t-park" aria-pressed="false">Needs work</button>
   <button class="tab" id="t-appr" aria-pressed="false">Approved</button>
 </header>
-<main><div class="grid" id="grid"><p class="load">Lade Clips ...</p></div></main>
-<div class="ver">v2.2</div>
+<main><div class="grid" id="grid"><p class="load">Loading clips ...</p></div></main>
+<div class="ver">v2.3</div>
 <script>
 {
 const MIDI=[['keys','Keys (Synthetic Tremolo)'],['lead','Lead (Eighty Vibes)'],['arp','Arp (Cased)'],['calling','Synth (Calling)'],['salvation','Pluck (Salvation)'],['within','Synth (Within)'],['bass','Bass (Renegade)'],['organ','Organ (Lofi Vinyl)'],['drums','Drum pattern'],['kick','Kick pattern']];
 const LOOPS=[['vp_1','Valley Pilgrim Stem 1'],['vp_2','Valley Pilgrim Stem 2'],['vp_3','Valley Pilgrim Stem 3'],['vp_4','Valley Pilgrim Stem 4'],['vp_5','Valley Pilgrim Stem 5'],['vp_6','Valley Pilgrim Vocal']];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=t=>{const d=new Date(t);return d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})};
+const fmt=t=>{const d=new Date(t);return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
 const $=s=>document.querySelector(s);
 let cat=[],rev={},view='werk',gone=[],owner=false,seenBase=0;
 
 const R=id=>rev[id]||(rev[id]={status:'werkstatt',request:null,render:null,caption:null,log:[]});
+const V=e=>{const s=R(e.id).status;return s==='approved'?'appr':s==='parked'?'park':'werk'};
 const E=id=>cat.find(x=>x.id===id);
 const rendering=id=>{const r=R(id).render;return !!(r&&r.t>(E(id).rendered_t||0))};
 const unseen=e=>(e.rendered_t||0)>(R(e.id).seen_t||seenBase);
-const newLabel=e=>{const d=e.done||[],l=d[d.length-1];return l&&/^Neu,/.test(l.text)?'Neu':'Aktualisiert, v'+e.v};
+const newLabel=e=>{const d=e.done||[],l=d[d.length-1];return l&&/^(New|Neu),/.test(l.text)?'New':'Updated, v'+e.v};
 const cur=e=>{const r=R(e.id).render;const p=(r&&rendering(e.id))?r:{};return{fx:p.fx??(e.fx!==false),midi:p.midi??e.midi,loop:p.loop??e.loop,presets:p.presets??e.presets_picked??[]}};
 
 function call(fn,...a){return new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a))}
@@ -86,26 +88,26 @@ function call(fn,...a){return new Promise((ok,no)=>google.script.run.withSuccess
 function opts(list,sel){return list.map(([v,l])=>`<option value="${esc(v)}"${String(v)===String(sel)?' selected':''}>${esc(l)}</option>`).join('')}
 
 function cardHTML(e){
-  const r=R(e.id),c=cur(e),appr=r.status==='approved';
-  const marks=(unseen(e)?`<span class="mark new">${esc(newLabel(e))}</span>`:'')+(r.request?'<span class="mark req">Änderungswunsch</span>':'')+(rendering(e.id)?'<span class="mark rnd">wird neu gerendert</span>':'');
+  const r=R(e.id),c=cur(e),appr=r.status==='approved',park=r.status==='parked';
+  const marks=(unseen(e)?`<span class="mark new">${esc(newLabel(e))}</span>`:'')+(r.request?'<span class="mark req">Change request</span>':'')+(rendering(e.id)?'<span class="mark rnd">Re-render queued</span>':'');
   const all=e.presets_all||[];
-  const src=e.loop?`<label>Loop<span class="pick"><select data-k="loop">${opts(LOOPS,c.loop)}</select><button type="button" data-a="hear">Vorhören</button></span></label>`:`<label>MIDI<span class="pick"><select data-k="midi">${opts(MIDI,c.midi)}</select><button type="button" data-a="hear">Vorhören</button></span></label>`;
-  const pre=all.length?[0,1,2,3].map(i=>`<label>Preset ${i+1}<select data-k="pre">${opts(all.map(([k,n])=>[k,n||('#'+k)]),c.presets[i])}</select></label>`).join(''):`<span class="meta">${e.sweep?'Dieses Device läuft mit einem Regler-Sweep.':'Keine Presetliste vorhanden.'}</span>`;
+  const src=e.loop?`<label>Loop<span class="pick"><select data-k="loop">${opts(LOOPS,c.loop)}</select><button type="button" data-a="hear">Preview</button></span></label>`:`<label>MIDI<span class="pick"><select data-k="midi">${opts(MIDI,c.midi)}</select><button type="button" data-a="hear">Preview</button></span></label>`;
+  const pre=all.length?[0,1,2,3].map(i=>`<label>Preset ${i+1}<select data-k="pre">${opts(all.map(([k,n])=>[k,n||('#'+k)]),c.presets[i])}</select></label>`).join(''):`<span class="meta">${e.sweep?'No presets on this device, the clip moves its controls instead.':'No preset list available.'}</span>`;
   const log=[...(r.log||[]),...(e.done||[]).map(d=>({t:d.t,by:'Claude',text:d.text}))].sort((a,b)=>b.t-a.t);
   return `<div class="hd"><b>${esc(e.name)}</b><span class="by">by ${esc(e.by)}</span>${marks}</div>
-  <div class="vid"><img src="${esc(e.poster||'')}" alt=""><button class="play" data-a="play">Abspielen</button></div>
+  <div class="vid"><img src="${esc(e.poster||'')}" alt=""><button class="play" data-a="play">Play</button></div>
   <div class="meta">${esc(e.type)} . v${esc(e.v)} . ${esc(e.dur)} s</div>
-  <div class="row">${appr?'<button data-a="unapprove">Zurück in die Werkstatt</button>':'<button class="ok" data-a="approve">Approve</button>'}
+  <div class="row">${appr?'<button data-a="unapprove">Back to in progress</button>':park?'<button data-a="unpark">Back to in progress</button>':'<button class="ok" data-a="approve">Approve</button><button data-a="park">Needs work</button>'}
     <a class="dl" href="https://drive.google.com/file/d/${esc(e.file)}/view" target="_blank" rel="noopener">Download</a></div>
-  ${r.request?`<div class="open"><small>${esc(r.request.by)} . ${esc(fmt(r.request.t))}</small>${esc(r.request.text)}<div class="row" style="margin-top:6px"><button data-a="resolve">Erledigt</button></div></div>`:''}
-  ${appr?'':`<textarea data-k="req" placeholder="Was soll sich ändern?"></textarea><div class="row"><button data-a="request" disabled>Änderung wünschen</button></div>`}
-  ${appr?'':`<details data-d="snd"><summary>Sound-Einstellungen</summary><div class="fields">
-    <label class="sw"><input type="checkbox" data-k="fx"${c.fx?' checked':''}> Hall und Delay</label>${src}${pre}
-    <div class="row"><button data-a="render" disabled>Übernehmen</button></div>
-    <span class="meta">Der Clip wird mit diesen Einstellungen neu gerendert und ersetzt sich hier von selbst.</span></div></details>`}
+  ${r.request?`<div class="open"><small>${esc(r.request.by)} . ${esc(fmt(r.request.t))}</small>${esc(r.request.text)}<div class="row" style="margin-top:6px"><button data-a="resolve">Done</button></div></div>`:''}
+  ${appr?'':`<textarea data-k="req" placeholder="What should change?"></textarea><div class="row"><button data-a="request" disabled>Request change</button></div>`}
+  ${appr?'':`<details data-d="snd"><summary>Sound settings</summary><div class="fields">
+    <label class="sw"><input type="checkbox" data-k="fx"${c.fx?' checked':''}> Reverb and delay</label>${src}${pre}
+    <div class="row"><button data-a="render" disabled>Apply</button></div>
+    <span class="meta">The clip is re-rendered with these settings in the next run and replaces itself here.</span></div></details>`}
   <details data-d="cap"><summary>Caption</summary><div class="fields"><textarea data-k="cap" rows="7">${esc(r.caption??e.caption)}</textarea>
-    <div class="row"><button data-a="copy">Kopieren</button><button data-a="caption" disabled>Speichern</button></div></div></details>
-  <details data-d="log"><summary>Protokoll (${log.length})</summary><div class="log">${log.length?log.map(l=>`<div><small>${esc(l.by)} . ${esc(fmt(l.t))}</small><br>${esc(l.text)}</div>`).join(''):'<div><small>Noch keine Einträge.</small></div>'}</div></details>
+    <div class="row"><button data-a="copy">Copy</button><button data-a="caption" disabled>Save</button></div></div></details>
+  <details data-d="log"><summary>Log (${log.length})</summary><div class="log">${log.length?log.map(l=>`<div><small>${esc(l.by)} . ${esc(fmt(l.t))}</small><br>${esc(l.text)}</div>`).join(''):'<div><small>No entries yet.</small></div>'}</div></details>
   <div class="msg"></div>`;
 }
 
@@ -121,56 +123,60 @@ function paint(el,e){
 
 function list(){
   const g=$('#grid');
-  const items=cat.filter(e=>(R(e.id).status==='approved')===(view==='appr'));
+  const items=cat.filter(e=>V(e)===view);
   items.sort((a,b)=>unseen(b)-unseen(a));
   counts();
   g.innerHTML='';
-  if(!items.length){g.innerHTML='<p class="empty">Hier ist gerade nichts.</p>';return}
+  if(!items.length){g.innerHTML='<p class="empty">Nothing here right now.</p>';return}
   items.forEach(e=>{const el=document.createElement('article');el.className='card';el.dataset.id=e.id;g.appendChild(el);paint(el,e)});
 }
 
 function counts(){
-  const w=cat.filter(e=>R(e.id).status!=='approved'),n=w.filter(unseen).length;
-  $('#t-werk').textContent='Werkstatt ('+w.length+(n?', '+n+' neu':'')+')';
-  $('#t-appr').textContent='Approved ('+cat.filter(e=>R(e.id).status==='approved').length+')';
+  const w=cat.filter(e=>V(e)==='werk'),n=w.filter(unseen).length;
+  $('#t-werk').textContent='In progress ('+w.length+(n?', '+n+' new':'')+')';
+  $('#t-park').textContent='Needs work ('+cat.filter(e=>V(e)==='park').length+')';
+  $('#t-appr').textContent='Approved ('+cat.filter(e=>V(e)==='appr').length+')';
 }
 
-function tab(v){view=v;$('#t-werk').setAttribute('aria-pressed',v==='werk');$('#t-appr').setAttribute('aria-pressed',v==='appr');list();window.scrollTo(0,0)}
-$('#t-werk').onclick=()=>tab('werk');$('#t-appr').onclick=()=>tab('appr');
+function tab(v){view=v;['werk','park','appr'].forEach(x=>$('#t-'+x).setAttribute('aria-pressed',v===x));list();window.scrollTo(0,0)}
+$('#t-werk').onclick=()=>tab('werk');$('#t-park').onclick=()=>tab('park');$('#t-appr').onclick=()=>tab('appr');
 
 const aud=new Audio(),pcache={};let hearBtn=null;
-function stopHear(){aud.pause();if(hearBtn)hearBtn.textContent='Vorhören';hearBtn=null}
+function stopHear(){aud.pause();if(hearBtn)hearBtn.textContent='Preview';hearBtn=null}
 aud.onended=stopHear;
 async function hear(b){
   if(hearBtn===b){stopHear();return}
   stopHear();
   const sel=b.parentNode.querySelector('select'),name=(sel.dataset.k==='loop'?'loop_':'midi_')+sel.value+'.m4a';
   document.querySelectorAll('video').forEach(x=>x.pause());
-  b.textContent='Lädt ...';hearBtn=b;
+  b.textContent='Loading ...';hearBtn=b;
   try{
     if(!pcache[name]){const d=await call('getPreview',name);const bin=atob(d),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);pcache[name]=URL.createObjectURL(new Blob([u],{type:'audio/mp4'}))}
     if(hearBtn!==b)return;
-    aud.src=pcache[name];aud.loop=name.startsWith('loop_');await aud.play();b.textContent='Stopp';
-  }catch(err){if(hearBtn===b){hearBtn=null;b.textContent='Vorhören'}msg(b.closest('.card'),'Vorhören nicht möglich')}
+    aud.src=pcache[name];aud.loop=name.startsWith('loop_');await aud.play();b.textContent='Stop';
+  }catch(err){if(hearBtn===b){hearBtn=null;b.textContent='Preview'}msg(b.closest('.card'),'Preview not available')}
 }
 
 function msg(el,t){const m=el.querySelector('.msg');if(m){m.textContent=t;clearTimeout(m._t);m._t=setTimeout(()=>m.textContent='',4000)}}
+
+const UNDO={approve:'unapprove',unapprove:'approve',park:'unpark',unpark:'park'};
+const GONE={approve:'is approved and now in the Approved folder.',unapprove:'is back in progress.',park:'moved to Needs work.',unpark:'is back in progress.'};
 
 async function doAct(el,type,payload){
   const id=el.dataset.id;
   el.querySelectorAll('button').forEach(b=>b.disabled=true);
   try{
     rev[id]=JSON.parse(await call('act',id,type,payload));
-    if(type==='approve'||type==='unapprove'){
+    if(UNDO[type]){
       const e=E(id),row=document.createElement('div');row.className='gone';
-      row.innerHTML=`<span>${esc(e.name)} ${type==='approve'?'ist approved und liegt im Ordner Approved.':'ist zurück in der Werkstatt.'}</span><button>Rückgängig</button>`;
-      row.querySelector('button').onclick=async()=>{row.querySelector('button').disabled=true;rev[id]=JSON.parse(await call('act',id,type==='approve'?'unapprove':'approve'));const n=document.createElement('article');n.className='card';n.dataset.id=id;row.replaceWith(n);paint(n,e)};
+      row.innerHTML=`<span>${esc(e.name)} ${GONE[type]}</span><button>Undo</button>`;
+      row.querySelector('button').onclick=async()=>{row.querySelector('button').disabled=true;rev[id]=JSON.parse(await call('act',id,UNDO[type]));const n=document.createElement('article');n.className='card';n.dataset.id=id;row.replaceWith(n);paint(n,e)};
       el.replaceWith(row);
       counts();
       return;
     }
-    paint(el,E(id));msg(el,'Gespeichert');
-  }catch(err){paint(el,E(id));msg(el,'Fehler: '+(err.message||err))}
+    paint(el,E(id));msg(el,'Saved');
+  }catch(err){paint(el,E(id));msg(el,'Error: '+(err.message||err))}
 }
 
 const grid=$('#grid');
@@ -189,19 +195,20 @@ grid.addEventListener('click',async ev=>{
   const id=el.dataset.id,e=E(id),a=b.dataset.a;
   if(a==='hear')return hear(b);
   if(a==='play'){stopHear();
-    b.textContent='Lädt ...';b.disabled=true;
+    b.textContent='Loading ...';b.disabled=true;
     try{const d=await call('getVideo',e.file);const bin=atob(d),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
       const v=document.createElement('video');v.src=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));v.controls=true;v.playsInline=true;
       const box=el.querySelector('.vid');box.innerHTML='';box.appendChild(v);
       document.querySelectorAll('video').forEach(x=>{if(x!==v)x.pause()});v.play().catch(()=>{});
       if(owner&&unseen(e)){call('act',id,'seen').then(s=>{rev[id]=JSON.parse(s);const m=el.querySelector('.mark.new');if(m)m.remove();counts()}).catch(()=>{})}
-    }catch(err){b.textContent='Abspielen';b.disabled=false;msg(el,'Video konnte nicht geladen werden')}
+    }catch(err){b.textContent='Play';b.disabled=false;msg(el,'Could not load the video')}
     return;
   }
-  if(a==='approve'||a==='unapprove'||a==='resolve')return doAct(el,a);
+  if(a==='approve'||a==='unapprove'||a==='unpark'||a==='resolve')return doAct(el,a);
+  if(a==='park'){const t=el.querySelector('[data-k=req]');return doAct(el,'park',t?t.value.trim():'')}
   if(a==='request')return doAct(el,'request',el.querySelector('[data-k=req]').value.trim());
   if(a==='caption')return doAct(el,'caption',el.querySelector('[data-k=cap]').value);
-  if(a==='copy'){try{await navigator.clipboard.writeText(el.querySelector('[data-k=cap]').value);msg(el,'Caption kopiert')}catch(err){const t=el.querySelector('[data-k=cap]');t.select();msg(el,'Mit Strg+C kopieren')}return}
+  if(a==='copy'){try{await navigator.clipboard.writeText(el.querySelector('[data-k=cap]').value);msg(el,'Caption copied')}catch(err){const t=el.querySelector('[data-k=cap]');t.select();msg(el,'Press Ctrl+C to copy')}return}
   if(a==='render'){
     const p={fx:el.querySelector('[data-k=fx]').checked};
     const m=el.querySelector('[data-k=midi]'),l=el.querySelector('[data-k=loop]');if(m)p.midi=m.value;if(l)p.loop=l.value;
@@ -211,7 +218,7 @@ grid.addEventListener('click',async ev=>{
   }
 });
 
-call('getData').then(s=>{const d=JSON.parse(s);cat=d.catalog.clips;rev=d.review.clips||{};owner=!!d.owner;seenBase=d.seenBase||0;list()}).catch(err=>{$('#grid').innerHTML='<p class="empty">Daten konnten nicht geladen werden: '+esc(err.message||err)+'</p>'});
+call('getData').then(s=>{const d=JSON.parse(s);cat=d.catalog.clips;rev=d.review.clips||{};owner=!!d.owner;seenBase=d.seenBase||0;list()}).catch(err=>{$('#grid').innerHTML='<p class="empty">Could not load data: '+esc(err.message||err)+'</p>'});
 }
 </script>
 </body>

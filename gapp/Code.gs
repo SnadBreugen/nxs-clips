@@ -1,4 +1,4 @@
-// NXS clip review, Google Workspace Web-App (v2.2)
+// NXS clip review, Google Workspace Web-App (v2.3)
 // Daten: nxs-catalog.json (schreibt die Render-Pipeline), nxs-review.json (schreibt nur diese Seite)
 // Clips: Ordner Approved im Drive-Ordner "NXS Clips", Werkstatt im eigenen Ordner "NXS Werkstatt (intern)"
 // Neu-Marken: ein Clip gilt als neu, bis der Besitzer der Seite ihn abgespielt hat (seen_t)
@@ -43,7 +43,7 @@ function saveReview_(r) {
 
 function who_() {
   const e = Session.getActiveUser().getEmail();
-  if (!e) return 'unbekannt';
+  if (!e) return 'unknown';
   const n = e.split('@')[0].split('.')[0];
   return n.charAt(0).toUpperCase() + n.slice(1);
 }
@@ -85,10 +85,10 @@ function captions_(cat, r) {
 }
 
 function describe_(p) {
-  const parts = [p.fx ? 'Hall und Delay an' : 'Hall und Delay aus'];
+  const parts = [p.fx ? 'reverb and delay on' : 'reverb and delay off'];
   if (p.midi) parts.push('MIDI ' + p.midi);
   if (p.loop) parts.push('Loop ' + p.loop);
-  if (p.presetNames) parts.push('Presets ' + p.presetNames.join(' / '));
+  if (p.presetNames) parts.push('presets ' + p.presetNames.join(' / '));
   return parts.join(', ');
 }
 
@@ -105,19 +105,25 @@ function act(id, type, payload) {
       c.status = 'approved'; c.log.push({ t, by, text: 'Approved, v' + e.v });
       moveFile_(e.file, APPR); captions_(cat, r);
     } else if (type === 'unapprove') {
-      c.status = 'werkstatt'; c.log.push({ t, by, text: 'Zurück in die Werkstatt' });
+      c.status = 'werkstatt'; c.log.push({ t, by, text: 'Back to in progress' });
       moveFile_(e.file, WERK); captions_(cat, r);
     } else if (type === 'request') {
-      c.request = { t, by, text: payload }; c.log.push({ t, by, text: 'Änderungswunsch: ' + payload });
+      c.request = { t, by, text: payload }; c.log.push({ t, by, text: 'Change request: ' + payload });
     } else if (type === 'resolve') {
-      c.log.push({ t, by, text: 'Änderungswunsch erledigt' }); c.request = null;
+      c.log.push({ t, by, text: 'Change request done' }); c.request = null;
     } else if (type === 'caption') {
-      c.caption = payload; c.log.push({ t, by, text: 'Caption geändert' });
+      c.caption = payload; c.log.push({ t, by, text: 'Caption changed' });
       if (c.status === 'approved') captions_(cat, r);
+    } else if (type === 'park') {
+      c.status = 'parked';
+      if (payload) c.request = { t, by, text: payload };
+      c.log.push({ t, by, text: 'Moved to Needs work' + (payload ? ': ' + payload : '') });
+    } else if (type === 'unpark') {
+      c.status = 'werkstatt'; c.log.push({ t, by, text: 'Back to in progress' });
     } else if (type === 'seen') {
       if (owner_()) c.seen_t = t;
     } else if (type === 'render') {
-      c.render = Object.assign({ t }, payload); c.log.push({ t, by, text: 'Einstellungen: ' + describe_(payload) });
+      c.render = Object.assign({ t }, payload); c.log.push({ t, by, text: 'Settings: ' + describe_(payload) });
     }
     saveReview_(r);
     return JSON.stringify(c);

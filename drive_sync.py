@@ -49,13 +49,13 @@ def pending_renders(review, catalog):
 def describe(p):
     s = []
     if 'fx' in p:
-        s.append('Hall und Delay ' + ('an' if p['fx'] else 'aus'))
+        s.append('reverb and delay ' + ('on' if p['fx'] else 'off'))
     if p.get('midi'):
         s.append('MIDI ' + str(p['midi']))
     if p.get('loop'):
         s.append('Loop ' + str(p['loop']))
     if p.get('presetNames') or p.get('presets'):
-        s.append('Presets ' + ' / '.join(str(x) for x in (p.get('presetNames') or p['presets'])))
+        s.append('presets ' + ' / '.join(str(x) for x in (p.get('presetNames') or p['presets'])))
     return ', '.join(s)
 
 
@@ -141,7 +141,7 @@ def finalize(review, catalog, notes_path=None):
             x['poster'] = poster(d, new[d]['v'])
             x['rendered_t'] = now
             text = notes.get(d) or (f'Done, v{new[d]["v"]}: ' + describe(req[d]) if d in req
-                                    else f'Neu gerendert, v{new[d]["v"]}.' if old else f'Neu, v{new[d]["v"]}.')
+                                    else f'Re-rendered, v{new[d]["v"]}.' if old else f'New, v{new[d]["v"]}.')
             x['done'].append({'t': now, 'text': text})
         elif d in notes:
             x['done'].append({'t': now, 'text': notes[d]})
