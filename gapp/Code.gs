@@ -1,4 +1,4 @@
-// NXS clip review, Google Workspace Web-App (v2.5)
+// NXS clip review, Google Workspace Web-App (v2.6)
 // Daten: nxs-catalog.json (schreibt die Render-Pipeline), nxs-review.json (schreibt nur diese Seite)
 // Clips: Ordner Approved im Drive-Ordner "NXS Clips", Werkstatt im eigenen Ordner "NXS Werkstatt (intern)"
 // Neu-Marken: ein Clip gilt als neu, bis der Besitzer der Seite ihn abgespielt hat (seen_t)
@@ -90,7 +90,7 @@ function getLive(id) {
 }
 
 function getPreview(name) {
-  if (!/^(loop|midi)_[a-z0-9_]+\.m4a$/.test(name)) throw new Error('Unbekannte Vorhoer-Datei');
+  if (!/^(loop|midi)_[a-z0-9_]+\.(m4a|flac)$/.test(name)) throw new Error('Unbekannte Vorhoer-Datei');
   const it = DriveApp.getFolderById(PREV).getFilesByName(name);
   if (!it.hasNext()) throw new Error('Vorhoer-Datei fehlt: ' + name);
   return Utilities.base64Encode(it.next().getBlob().getBytes());

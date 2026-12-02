@@ -44,7 +44,7 @@ select{width:100%;background:var(--bg2);border:1px solid var(--line);min-height:
   <div class="ctl" id="ctl" hidden></div>
   <div id="host"></div>
 </main>
-<div class="ver">v2.5</div>
+<div class="ver">v2.6</div>
 <script>
 {
 const ID = <?!= JSON.stringify(id) ?>;
@@ -109,10 +109,13 @@ async function start(){
   const beat=60/N.bpm,secBeats=N.every*4;
   if(L.loop){
     const stem=$('#src').value;
-    if(!stemCache[stem]){$('#sec').textContent='Loading stem ...';stemCache[stem]=await P.ctx.decodeAudioData(b64(await call('getPreview','loop_'+stem+'.m4a')).buffer)}
+    if(!stemCache[stem]){$('#sec').textContent='Loading stem ...';const buf=await P.ctx.decodeAudioData(b64(await call('getPreview','loop_'+stem+'.flac')).buffer);
+      // Loop-Naht wie im Render entklicken: letzte 6 ms aus-, erste 1,5 ms einblenden
+      for(let c=0;c<buf.numberOfChannels;c++){const d=buf.getChannelData(c),n=d.length,fo=Math.round(0.006*buf.sampleRate),fi=Math.round(0.0015*buf.sampleRate);for(let k=0;k<fo;k++)d[n-1-k]*=k/fo;for(let k=0;k<fi;k++)d[k]*=k/fi}
+      stemCache[stem]=buf}
     if(!playing)return;
     if(!window.__lg){window.__lg=P.ctx.createGain();window.__lg.gain.value=0.55;window.__lg.connect(P.device.node)}
-    src=P.ctx.createBufferSource();src.buffer=stemCache[stem];src.loop=true;src.connect(window.__lg);src.start();
+    src=P.ctx.createBufferSource();src.buffer=stemCache[stem];src.loop=true;src.loopStart=0;src.loopEnd=Math.min(stemCache[stem].duration,N.loopLen);src.connect(window.__lg);src.start();
   }
   const secLen=L.loop?N.loopLen/2:secBeats*beat;
   const kind=L.loop?null:N.kinds[$('#src').value];

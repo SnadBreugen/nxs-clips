@@ -66,7 +66,7 @@ summary{cursor:pointer;min-height:38px;display:flex;align-items:center;font-size
   <button class="tab" id="t-appr" aria-pressed="false">Approved</button>
 </header>
 <main><div class="grid" id="grid"><p class="load">Loading clips ...</p></div></main>
-<div class="ver">v2.5</div>
+<div class="ver">v2.6</div>
 <script>
 {
 const MIDI=[['keys','Keys (Synthetic Tremolo)'],['lead','Lead (Eighty Vibes)'],['arp','Arp (Cased)'],['calling','Synth (Calling)'],['salvation','Pluck (Salvation)'],['within','Synth (Within)'],['bass','Bass (Renegade)'],['organ','Organ (Lofi Vinyl)'],['drums','Drum pattern'],['kick','Kick pattern']];
@@ -143,19 +143,23 @@ function counts(){
 function tab(v){view=v;['werk','park','appr'].forEach(x=>$('#t-'+x).setAttribute('aria-pressed',v===x));list();window.scrollTo(0,0)}
 $('#t-werk').onclick=()=>tab('werk');$('#t-park').onclick=()=>tab('park');$('#t-appr').onclick=()=>tab('appr');
 
-const aud=new Audio(),pcache={};let hearBtn=null;
-function stopHear(){aud.pause();if(hearBtn)hearBtn.textContent='Preview';hearBtn=null}
-aud.onended=stopHear;
+let actx=null,asrc=null;const pcache={};let hearBtn=null;
+function stopHear(){if(asrc){try{asrc.stop()}catch(e){}asrc.disconnect();asrc=null}if(hearBtn)hearBtn.textContent='Preview';hearBtn=null}
 async function hear(b){
   if(hearBtn===b){stopHear();return}
   stopHear();
-  const sel=b.parentNode.querySelector('select'),name=(sel.dataset.k==='loop'?'loop_':'midi_')+sel.value+'.m4a';
+  const sel=b.parentNode.querySelector('select'),loop=sel.dataset.k==='loop',name=loop?'loop_'+sel.value+'.flac':'midi_'+sel.value+'.m4a';
   document.querySelectorAll('video').forEach(x=>x.pause());
   b.textContent='Loading ...';hearBtn=b;
   try{
-    if(!pcache[name]){const d=await call('getPreview',name);const bin=atob(d),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);pcache[name]=URL.createObjectURL(new Blob([u],{type:'audio/mp4'}))}
+    actx=actx||new AudioContext();if(actx.state!=='running')await actx.resume();
+    if(!pcache[name]){const d=await call('getPreview',name);const bin=atob(d),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+      const buf=await actx.decodeAudioData(u.buffer);
+      if(loop){for(let c=0;c<buf.numberOfChannels;c++){const x=buf.getChannelData(c),n=x.length,fo=Math.round(0.006*buf.sampleRate),fi=Math.round(0.0015*buf.sampleRate);for(let k=0;k<fo;k++)x[n-1-k]*=k/fo;for(let k=0;k<fi;k++)x[k]*=k/fi}}
+      pcache[name]=buf}
     if(hearBtn!==b)return;
-    aud.src=pcache[name];aud.loop=name.startsWith('loop_');await aud.play();b.textContent='Stop';
+    asrc=actx.createBufferSource();asrc.buffer=pcache[name];asrc.loop=loop;asrc.connect(actx.destination);
+    asrc.onended=()=>{if(hearBtn===b&&!loop)stopHear()};asrc.start();b.textContent='Stop';
   }catch(err){if(hearBtn===b){hearBtn=null;b.textContent='Preview'}msg(b.closest('.card'),'Preview not available')}
 }
 
