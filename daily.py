@@ -66,7 +66,7 @@ def caption(info, kind):
     t2 = t if t[:2].isupper() else t[:1].lower() + t[1:]
     tag = 'audioeffects' if kind == 'vst_effect' else 'drummachine' if re.search(r'drum|beat|kick|rhythm', t.lower()) else 'synthesizer'
     return (f"{info['name']} by {info['by']} is now on Audiotool. {art} {t2}, built as an NXS device.\n\n"
-            f"Find all NXS devices at audiotool.github.io/a-plugins\n\n#audiotool #nxs #musicproduction #{tag}")
+            f"Find all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #{tag}")
 
 
 def render(dev, v):

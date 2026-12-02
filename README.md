@@ -8,7 +8,7 @@ Privat: enthält die Lizenzschrift ES Build und lizenzierte MIDI-Files.
 
 1. `rec4.py <device> <takeordner>`: öffnet die Device-Seite aus a-plugins in headless Chrome, spielt MIDI (oder einen Loop bei Effekten) ins Device, wechselt alle 2 Takte das Preset, nimmt den Ton echtzeitig über ein AudioWorklet auf und rendert danach die Bilder Frame für Frame.
 2. `level.py`: gleicht die Lautstärke pro Preset-Abschnitt an, dann statischer Gain auf -13,6 LUFS plus Limiter. Kein dynamisches loudnorm.
-3. `cut4.py <device> <takeordner> <ausgabe>`: schneidet den Clip. Erst das ganze Device, dann Zoom auf die Stelle, an der sich etwas tut, darunter Name und "by <Bauer>". Am Ende die Karte "NXS DEVICES / New on Audiotool / audiotool.github.io/a-plugins".
+3. `cut4.py <device> <takeordner> <ausgabe>`: schneidet den Clip. Erst das ganze Device, dann Zoom auf die Stelle, an der sich etwas tut, darunter Name und "by <Bauer>". Am Ende die Karte "NXS DEVICES / New on Audiotool / audiotool.com/a-plugins".
 
 ## Benutzung
 

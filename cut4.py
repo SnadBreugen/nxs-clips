@@ -75,7 +75,7 @@ def card(w, h):
     y = int(h * 0.36)
     d.text((x, y), 'NXS DEVICES', font=ImageFont.truetype(EB, int(150 * s)), fill=(240, 240, 240))
     d.text((x + 4, y + int(185 * s)), 'New on Audiotool', font=ImageFont.truetype(ER, int(64 * s)), fill=(240, 240, 240))
-    d.text((x + 4, y + int(300 * s)), 'audiotool.github.io/a-plugins', font=ImageFont.truetype(SM, int(44 * s)), fill=CY)
+    d.text((x + 4, y + int(300 * s)), 'audiotool.com/a-plugins', font=ImageFont.truetype(SM, int(44 * s)), fill=CY)
     return im
 CARD_V, CARD_Q = card(1080, 1920), card(1920, 1080)
 CARD_T = 2.6

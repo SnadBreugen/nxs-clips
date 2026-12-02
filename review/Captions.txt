@@ -1,34 +1,41 @@
-Aurora (v2)
+Aurora (v3)
 Aurora by olosch is now on Audiotool. A string ensemble synth, built as an NXS device.
 
-Find all NXS devices at audiotool.github.io/a-plugins
+Find all NXS devices at audiotool.com/a-plugins
 
 #audiotool #nxs #musicproduction #synthesizer
 
-Nitida WT (v6)
-Nitida WT by andreas is now on Audiotool. A wavetable synth, built as an NXS device.
+Cascade (v4)
+Cascade by olosch is now on Audiotool. A polyphonic analog-style synth, built as an NXS device.
 
-Find all NXS devices at audiotool.github.io/a-plugins
-
-#audiotool #nxs #musicproduction #synthesizer
-
-Quack (v2)
-Quack by dquerg is now on Audiotool. A hybrid synth, built as an NXS device.
-
-Find all NXS devices at audiotool.github.io/a-plugins
+Find all NXS devices at audiotool.com/a-plugins
 
 #audiotool #nxs #musicproduction #synthesizer
 
-Reese (v4)
-Reese by sandburgen is now on Audiotool. A mono bass synth, built as an NXS device.
-
-Find all NXS devices at audiotool.github.io/a-plugins
-
-#audiotool #nxs #musicproduction #synthesizer
-
-Caticom (v2)
+Caticom (v3)
 Caticom by joa is now on Audiotool. A chiptune synth, built as an NXS device.
 
-Find all NXS devices at audiotool.github.io/a-plugins
+Find all NXS devices at audiotool.com/a-plugins
+
+#audiotool #nxs #musicproduction #synthesizer
+
+Nitida WT (v7)
+Nitida WT by andreas is now on Audiotool. A wavetable synth, built as an NXS device.
+
+Find all NXS devices at audiotool.com/a-plugins
+
+#audiotool #nxs #musicproduction #synthesizer
+
+Quack (v3)
+Quack by dquerg is now on Audiotool. A hybrid synth, built as an NXS device.
+
+Find all NXS devices at audiotool.com/a-plugins
+
+#audiotool #nxs #musicproduction #synthesizer
+
+Reese (v5)
+Reese by sandburgen is now on Audiotool. A mono bass synth, built as an NXS device.
+
+Find all NXS devices at audiotool.com/a-plugins
 
 #audiotool #nxs #musicproduction #synthesizer
