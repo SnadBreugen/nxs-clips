@@ -54,8 +54,8 @@ def describe(p):
         s.append('MIDI ' + str(p['midi']))
     if p.get('loop'):
         s.append('Loop ' + str(p['loop']))
-    if p.get('presets'):
-        s.append('Presets ' + ', '.join(str(x) for x in p['presets']))
+    if p.get('presetNames') or p.get('presets'):
+        s.append('Presets ' + ' / '.join(str(x) for x in (p.get('presetNames') or p['presets'])))
     return ', '.join(s)
 
 

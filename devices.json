@@ -82,7 +82,7 @@
   ]
  },
  "model-d": {
-  "midi": "bass",
+  "midi": "within",
   "next": [
    1168,
    99
@@ -92,6 +92,14 @@
    79,
    1030,
    488
+  ],
+  "space": true,
+  "fixed_midi": true,
+  "presets": [
+   1,
+   2,
+   3,
+   12
   ]
  },
  "nitidawt": {

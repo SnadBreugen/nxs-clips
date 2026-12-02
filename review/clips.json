@@ -499,34 +499,8 @@
   "loop": null,
   "sweep": false,
   "fx": true,
-  "presets_all": [
-   [
-    1,
-    "Tight & Dry"
-   ],
-   [
-    2,
-    "Big Eighties"
-   ],
-   [
-    3,
-    "Lo-Fi Crunch"
-   ],
-   [
-    4,
-    "Electro Pop"
-   ],
-   [
-    5,
-    "Studio Default"
-   ]
-  ],
-  "presets_picked": [
-   1,
-   2,
-   3,
-   4
-  ],
+  "presets_all": [],
+  "presets_picked": [],
   "midi": "drums"
  },
  {
@@ -534,8 +508,8 @@
   "name": "Model D",
   "type": "Monophonic analog synth",
   "by": "olosch",
-  "v": 3,
-  "file": "clips/model-d_v3.mp4",
+  "v": 4,
+  "file": "clips/model-d_v4.mp4",
   "poster": "posters/model-d.jpg",
   "dur": 15.3,
   "caption": "Model D by olosch is now on Audiotool. A monophonic analog synth, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
@@ -642,7 +616,7 @@
    3,
    12
   ],
-  "midi": "bass"
+  "midi": "within"
  },
  {
   "id": "nitidawt",
@@ -1046,8 +1020,8 @@
   "presets_picked": [
    8,
    41,
-   44,
-   47
+   48,
+   49
   ],
   "midi": "salvation"
  },
@@ -1472,16 +1446,394 @@
   "presets_all": [
    [
     1,
-    "Shape morphs between them."
+    "ANALOG SHAPE"
    ],
    [
     2,
     "SPECTRAL SHAPING"
+   ],
+   [
+    3,
+    "ANALOG SHAPE"
+   ],
+   [
+    4,
+    "REED KEYS"
+   ],
+   [
+    5,
+    "STACK STAB"
+   ],
+   [
+    6,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    7,
+    "HONKY-TONK"
+   ],
+   [
+    8,
+    "Modulator ×1"
+   ],
+   [
+    9,
+    "ANALOG SHAPE"
+   ],
+   [
+    10,
+    "CITY POP POLY"
+   ],
+   [
+    11,
+    "Modulator ×1"
+   ],
+   [
+    12,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    13,
+    "PRESSURE BASS"
+   ],
+   [
+    14,
+    "DEEP SUB"
+   ],
+   [
+    15,
+    "ROLLING REESE"
+   ],
+   [
+    16,
+    "ACID SQUELCH"
+   ],
+   [
+    17,
+    "GROWL FM"
+   ],
+   [
+    18,
+    "RUST BASS"
+   ],
+   [
+    19,
+    "CONVEYOR BASS"
+   ],
+   [
+    20,
+    "At C3 · drag F1 and F2"
+   ],
+   [
+    21,
+    "Modulator ×1"
+   ],
+   [
+    22,
+    "ANALOG SHAPE"
+   ],
+   [
+    23,
+    "BLOWN 808"
+   ],
+   [
+    24,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    25,
+    "ANALOG SHAPE"
+   ],
+   [
+    26,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    27,
+    "TALKING WOBBLE"
+   ],
+   [
+    28,
+    "RUMBLE MID BASS"
+   ],
+   [
+    29,
+    "FM JUMP BASS"
+   ],
+   [
+    30,
+    "ANALOG SHAPE"
+   ],
+   [
+    31,
+    "ANCHOR BASS"
+   ],
+   [
+    32,
+    "ANALOG SHAPE"
+   ],
+   [
+    33,
+    "FRACTURE LEAD"
+   ],
+   [
+    34,
+    "HYPER SAW"
+   ],
+   [
+    35,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    36,
+    "TUBE WHISTLE"
+   ],
+   [
+    37,
+    "TALKBOX LEAD"
+   ],
+   [
+    38,
+    "At C3 · drag F1 and F2"
+   ],
+   [
+    39,
+    "ANALOG SHAPE"
+   ],
+   [
+    40,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    41,
+    "ANALOG SHAPE"
+   ],
+   [
+    42,
+    "At C3 · drag F1 and F2"
+   ],
+   [
+    43,
+    "CARTOON LEAD"
+   ],
+   [
+    44,
+    "HOOVER"
+   ],
+   [
+    45,
+    "PSYCH BRASS"
+   ],
+   [
+    46,
+    "WAVY LEAD"
+   ],
+   [
+    47,
+    "SIREN LEAD"
+   ],
+   [
+    48,
+    "GRIT LEAD"
+   ],
+   [
+    49,
+    "CHANT LEAD"
+   ],
+   [
+    50,
+    "MOUTH BEND"
+   ],
+   [
+    51,
+    "DUB THROW"
+   ],
+   [
+    52,
+    "BAND BRASS"
+   ],
+   [
+    53,
+    "Modulator ×1"
+   ],
+   [
+    54,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    55,
+    "ANALOG SHAPE"
+   ],
+   [
+    56,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    57,
+    "At C3 · drag F1 and F2"
+   ],
+   [
+    58,
+    "ANALOG SHAPE"
+   ],
+   [
+    59,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    60,
+    "PAINTED DUSK"
+   ],
+   [
+    61,
+    "ANALOG SHAPE"
+   ],
+   [
+    62,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    63,
+    "ANALOG SHAPE"
+   ],
+   [
+    64,
+    "DRILL STRINGS"
+   ],
+   [
+    65,
+    "SHOEGAZE WASH"
+   ],
+   [
+    66,
+    "SWELL HALL"
+   ],
+   [
+    67,
+    "FAN PAD"
+   ],
+   [
+    68,
+    "VEIL PAD"
+   ],
+   [
+    69,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    70,
+    "ANALOG SHAPE"
+   ],
+   [
+    71,
+    "NYLON PLUCK"
+   ],
+   [
+    72,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    73,
+    "ANALOG SHAPE"
+   ],
+   [
+    74,
+    "WOOD MALLET"
+   ],
+   [
+    75,
+    "SUPERSAW PLUCK"
+   ],
+   [
+    76,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    77,
+    "TEMPLE BELL"
+   ],
+   [
+    78,
+    "ANALOG SHAPE"
+   ],
+   [
+    79,
+    "FM DETUNE"
+   ],
+   [
+    80,
+    "ANALOG SHAPE"
+   ],
+   [
+    81,
+    "RAVE STAB"
+   ],
+   [
+    82,
+    "FEATHER PLUCK"
+   ],
+   [
+    83,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    84,
+    "BRIDGE ZITHER"
+   ],
+   [
+    85,
+    "FIXED CLANG"
+   ],
+   [
+    86,
+    "FIFTH BELL"
+   ],
+   [
+    87,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    88,
+    "SHEET GONG"
+   ],
+   [
+    89,
+    "ORBIT TEXTURE"
+   ],
+   [
+    90,
+    "WIND TUNNEL"
+   ],
+   [
+    91,
+    "ANALOG SHAPE"
+   ],
+   [
+    92,
+    "TIDAL RESONANCE"
+   ],
+   [
+    93,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    94,
+    "HARMONIC CYCLE"
+   ],
+   [
+    95,
+    "PING-PONG GATE"
+   ],
+   [
+    96,
+    "MIRROR CANON"
    ]
   ],
   "presets_picked": [
-   1,
-   2
+   5,
+   13,
+   14,
+   18
   ],
   "midi": "keys"
  },
@@ -1913,23 +2265,23 @@
   "presets_all": [
    [
     1,
-    "PEDAL 31 % · 679 Hz"
+    null
    ],
    [
     2,
-    "PEDAL 90 % · 1.85 kHz"
+    "Quarter Pump"
    ],
    [
     3,
-    "PEDAL 78 % · 1.51 kHz"
+    "Offbeat Quack"
    ],
    [
     4,
-    "PEDAL 91 % · 1.88 kHz"
+    "Swung Eighths"
    ],
    [
     5,
-    "PEDAL 95 % · 2.02 kHz"
+    "Dotted Push"
    ],
    [
     6,
@@ -1945,11 +2297,11 @@
    ],
    [
     9,
-    "PEDAL 37 % · 723 Hz"
+    "Ballad Breath"
    ],
    [
     10,
-    "PEDAL 100 % · 2.20 kHz"
+    "Call and Response"
    ],
    [
     11,
@@ -1957,15 +2309,15 @@
    ],
    [
     12,
-    "PEDAL 0 % · 400 Hz"
+    "Chop"
    ],
    [
     13,
-    "PEDAL 100 % · 2.20 kHz"
+    "Skank"
    ],
    [
     14,
-    "PEDAL 10 % · 475 Hz"
+    "Backbeat Swell"
    ],
    [
     15,
@@ -1977,330 +2329,46 @@
    ],
    [
     17,
-    "PEDAL 13 % · 502 Hz"
+    "Funk Sixteenths"
    ],
    [
     18,
-    "PEDAL 44 % · 386 Hz"
+    "Bass Funk"
    ],
    [
     19,
-    "PEDAL 50 % · 938 Hz"
+    "Manual Pedal"
    ],
    [
     20,
-    "PEDAL 65 % · 1.21 kHz"
+    "Parked Wah"
    ],
    [
     21,
-    "PEDAL 0 % · 400 Hz"
+    "Touch Wah"
    ],
    [
     22,
-    "PEDAL 0 % · 170 Hz"
+    "Bass Envelope"
    ],
    [
     23,
-    "PEDAL 31 % · 677 Hz"
+    "Slow Sweep"
    ],
    [
     24,
-    "PEDAL 3 % · 421 Hz"
+    "Quarter Sweep"
    ],
    [
     25,
-    "PEDAL 34 % · 715 Hz"
-   ],
-   [
-    26,
-    "PEDAL 15 % · 517 Hz"
-   ],
-   [
-    27,
-    "PEDAL 78 % · 1.51 kHz"
-   ],
-   [
-    28,
-    "PEDAL 57 % · 1.07 kHz"
-   ],
-   [
-    29,
-    "PEDAL 64 % · 1.20 kHz"
-   ],
-   [
-    30,
-    "PEDAL 60 % · 1.12 kHz"
-   ],
-   [
-    31,
-    "1/8T · 12 STEPS · 1 BAR"
-   ],
-   [
-    32,
-    "1/16 · 16 STEPS · 1 BAR"
-   ],
-   [
-    33,
-    "1/8 · 16 STEPS · 2 BARS"
-   ],
-   [
-    34,
-    "PEDAL 69 % · 1.52 kHz"
-   ],
-   [
-    35,
-    "PEDAL 54 % · 1.00 kHz"
-   ],
-   [
-    36,
-    "1/16 · 16 STEPS · 1 BAR"
-   ],
-   [
-    37,
-    "PEDAL 0 % · 400 Hz"
-   ],
-   [
-    38,
-    "PEDAL 79 % · 1.53 kHz"
-   ],
-   [
-    39,
-    "PEDAL 10 % · 475 Hz"
-   ],
-   [
-    40,
-    "1/8T · 12 STEPS · 1 BAR"
-   ],
-   [
-    41,
-    "1/16 · 16 STEPS · 1 BAR"
-   ],
-   [
-    42,
-    "PEDAL 16 % · 523 Hz"
-   ],
-   [
-    43,
-    "PEDAL 67 % · 597 Hz"
-   ],
-   [
-    44,
-    "PEDAL 50 % · 938 Hz"
-   ],
-   [
-    45,
-    "PEDAL 65 % · 1.21 kHz"
-   ],
-   [
-    46,
-    "PEDAL 0 % · 400 Hz"
-   ],
-   [
-    47,
-    "PEDAL 0 % · 170 Hz"
-   ],
-   [
-    48,
-    "PEDAL 67 % · 1.26 kHz"
-   ],
-   [
-    49,
-    "PEDAL 2 % · 412 Hz"
-   ],
-   [
-    50,
-    "PEDAL 34 % · 720 Hz"
-   ],
-   [
-    51,
-    "PEDAL 23 % · 592 Hz"
-   ],
-   [
-    52,
-    "PEDAL 87 % · 1.76 kHz"
-   ],
-   [
-    53,
-    "PEDAL 72 % · 1.37 kHz"
-   ],
-   [
-    54,
-    "PEDAL 84 % · 1.68 kHz"
-   ],
-   [
-    55,
-    "PEDAL 90 % · 1.86 kHz"
-   ],
-   [
-    56,
-    "1/8T · 12 STEPS · 1 BAR"
-   ],
-   [
-    57,
-    "1/16 · 16 STEPS · 1 BAR"
-   ],
-   [
-    58,
-    "1/8 · 16 STEPS · 2 BARS"
-   ],
-   [
-    59,
-    "PEDAL 37 % · 718 Hz"
-   ],
-   [
-    60,
-    "PEDAL 100 % · 2.19 kHz"
-   ],
-   [
-    61,
-    "1/16 · 16 STEPS · 1 BAR"
-   ],
-   [
-    62,
-    "PEDAL 0 % · 400 Hz"
-   ],
-   [
-    63,
-    "PEDAL 100 % · 2.19 kHz"
-   ],
-   [
-    64,
-    "PEDAL 10 % · 478 Hz"
-   ],
-   [
-    65,
-    "1/8T · 12 STEPS · 1 BAR"
-   ],
-   [
-    66,
-    "1/16 · 16 STEPS · 1 BAR"
-   ],
-   [
-    67,
-    "PEDAL 15 % · 516 Hz"
-   ],
-   [
-    68,
-    "PEDAL 29 % · 292 Hz"
-   ],
-   [
-    69,
-    "PEDAL 50 % · 938 Hz"
-   ],
-   [
-    70,
-    "PEDAL 65 % · 1.21 kHz"
-   ],
-   [
-    71,
-    "PEDAL 0 % · 400 Hz"
-   ],
-   [
-    72,
-    "PEDAL 0 % · 170 Hz"
-   ],
-   [
-    73,
-    "PEDAL 35 % · 721 Hz"
-   ],
-   [
-    74,
-    "PEDAL 5 % · 436 Hz"
-   ],
-   [
-    75,
-    "PEDAL 50 % · 940 Hz"
-   ],
-   [
-    76,
-    "PEDAL 27 % · 638 Hz"
-   ],
-   [
-    77,
-    "PEDAL 95 % · 2.00 kHz"
-   ],
-   [
-    78,
-    "PEDAL 88 % · 1.78 kHz"
-   ],
-   [
-    79,
-    "PEDAL 92 % · 1.93 kHz"
-   ],
-   [
-    80,
-    "PEDAL 93 % · 1.96 kHz"
-   ],
-   [
-    81,
-    "1/8T · 12 STEPS · 1 BAR"
-   ],
-   [
-    82,
-    "1/16 · 16 STEPS · 1 BAR"
-   ],
-   [
-    83,
-    "1/8 · 16 STEPS · 2 BARS"
-   ],
-   [
-    84,
-    "PEDAL 71 % · 1.60 kHz"
-   ],
-   [
-    85,
-    "PEDAL 48 % · 904 Hz"
-   ],
-   [
-    86,
-    "1/16 · 16 STEPS · 1 BAR"
-   ],
-   [
-    87,
-    "PEDAL 0 % · 400 Hz"
-   ],
-   [
-    88,
-    "PEDAL 100 % · 2.20 kHz"
-   ],
-   [
-    89,
-    "PEDAL 11 % · 479 Hz"
-   ],
-   [
-    90,
-    "1/8T · 12 STEPS · 1 BAR"
-   ],
-   [
-    91,
-    "1/16 · 16 STEPS · 1 BAR"
-   ],
-   [
-    92,
-    "PEDAL 11 % · 482 Hz"
-   ],
-   [
-    93,
-    "PEDAL 15 % · 227 Hz"
-   ],
-   [
-    94,
-    "PEDAL 50 % · 938 Hz"
-   ],
-   [
-    95,
-    "PEDAL 65 % · 1.21 kHz"
-   ],
-   [
-    96,
-    "PEDAL 0 % · 400 Hz"
+    "Init"
    ]
   ],
   "presets_picked": [
-   1,
    2,
    3,
-   4
+   4,
+   5
   ],
   "midi": null
  },
@@ -2510,7 +2578,7 @@
    ],
    [
     3,
-    "Mono Bass 120 Hz"
+    "Bass Weight"
    ],
    [
     4,
@@ -2527,6 +2595,362 @@
    [
     7,
     "Stereo Detune"
+   ],
+   [
+    8,
+    "CURVE DRIVE"
+   ],
+   [
+    9,
+    "Tame Harshness"
+   ],
+   [
+    10,
+    "MULTIMODE FILTER"
+   ],
+   [
+    11,
+    "Envelope Filter"
+   ],
+   [
+    12,
+    "STEREO SPREAD"
+   ],
+   [
+    13,
+    "GAIN / WIDTH"
+   ],
+   [
+    14,
+    "PLATE REVERB"
+   ],
+   [
+    15,
+    "Rotary Speaker"
+   ],
+   [
+    16,
+    "Lo-Fi Radio"
+   ],
+   [
+    17,
+    "MULTIMODE FILTER"
+   ],
+   [
+    18,
+    "1/8 Ping-Pong"
+   ],
+   [
+    19,
+    "Stereo Ensemble"
+   ],
+   [
+    20,
+    "OPTICAL LEVELER"
+   ],
+   [
+    21,
+    "CURVE DRIVE"
+   ],
+   [
+    22,
+    "GAIN / WIDTH"
+   ],
+   [
+    23,
+    "Bass Weight"
+   ],
+   [
+    24,
+    "Parallel Crush"
+   ],
+   [
+    25,
+    "STEREO SPREAD"
+   ],
+   [
+    26,
+    "Highpass Clean-up"
+   ],
+   [
+    27,
+    "Stereo Detune"
+   ],
+   [
+    28,
+    "CURVE DRIVE"
+   ],
+   [
+    29,
+    "Tame Harshness"
+   ],
+   [
+    30,
+    "MULTIMODE FILTER"
+   ],
+   [
+    31,
+    "Envelope Filter"
+   ],
+   [
+    32,
+    "STEREO SPREAD"
+   ],
+   [
+    33,
+    "GAIN / WIDTH"
+   ],
+   [
+    34,
+    "PLATE REVERB"
+   ],
+   [
+    35,
+    "Rotary Speaker"
+   ],
+   [
+    36,
+    "Lo-Fi Radio"
+   ],
+   [
+    37,
+    "MULTIMODE FILTER"
+   ],
+   [
+    38,
+    "1/8 Ping-Pong"
+   ],
+   [
+    39,
+    "Stereo Ensemble"
+   ],
+   [
+    40,
+    "OPTICAL LEVELER"
+   ],
+   [
+    41,
+    "CURVE DRIVE"
+   ],
+   [
+    42,
+    "GAIN / WIDTH"
+   ],
+   [
+    43,
+    "Bass Weight"
+   ],
+   [
+    44,
+    "Parallel Crush"
+   ],
+   [
+    45,
+    "STEREO SPREAD"
+   ],
+   [
+    46,
+    "Highpass Clean-up"
+   ],
+   [
+    47,
+    "Stereo Detune"
+   ],
+   [
+    48,
+    "CURVE DRIVE"
+   ],
+   [
+    49,
+    "Tame Harshness"
+   ],
+   [
+    50,
+    "MULTIMODE FILTER"
+   ],
+   [
+    51,
+    "Envelope Filter"
+   ],
+   [
+    52,
+    "STEREO SPREAD"
+   ],
+   [
+    53,
+    "GAIN / WIDTH"
+   ],
+   [
+    54,
+    "PLATE REVERB"
+   ],
+   [
+    55,
+    "Rotary Speaker"
+   ],
+   [
+    56,
+    "Lo-Fi Radio"
+   ],
+   [
+    57,
+    "MULTIMODE FILTER"
+   ],
+   [
+    58,
+    "1/8 Ping-Pong"
+   ],
+   [
+    59,
+    "Stereo Ensemble"
+   ],
+   [
+    60,
+    "OPTICAL LEVELER"
+   ],
+   [
+    61,
+    "CURVE DRIVE"
+   ],
+   [
+    62,
+    "GAIN / WIDTH"
+   ],
+   [
+    63,
+    "Bass Weight"
+   ],
+   [
+    64,
+    "Parallel Crush"
+   ],
+   [
+    65,
+    "STEREO SPREAD"
+   ],
+   [
+    66,
+    "Highpass Clean-up"
+   ],
+   [
+    67,
+    "Stereo Detune"
+   ],
+   [
+    68,
+    "CURVE DRIVE"
+   ],
+   [
+    69,
+    "Tame Harshness"
+   ],
+   [
+    70,
+    "MULTIMODE FILTER"
+   ],
+   [
+    71,
+    "Envelope Filter"
+   ],
+   [
+    72,
+    "STEREO SPREAD"
+   ],
+   [
+    73,
+    "GAIN / WIDTH"
+   ],
+   [
+    74,
+    "PLATE REVERB"
+   ],
+   [
+    75,
+    "Rotary Speaker"
+   ],
+   [
+    76,
+    "Lo-Fi Radio"
+   ],
+   [
+    77,
+    "MULTIMODE FILTER"
+   ],
+   [
+    78,
+    "1/8 Ping-Pong"
+   ],
+   [
+    79,
+    "Stereo Ensemble"
+   ],
+   [
+    80,
+    "OPTICAL LEVELER"
+   ],
+   [
+    81,
+    "CURVE DRIVE"
+   ],
+   [
+    82,
+    "GAIN / WIDTH"
+   ],
+   [
+    83,
+    "Bass Weight"
+   ],
+   [
+    84,
+    "Parallel Crush"
+   ],
+   [
+    85,
+    "STEREO SPREAD"
+   ],
+   [
+    86,
+    "Highpass Clean-up"
+   ],
+   [
+    87,
+    "Stereo Detune"
+   ],
+   [
+    88,
+    "CURVE DRIVE"
+   ],
+   [
+    89,
+    "Tame Harshness"
+   ],
+   [
+    90,
+    "MULTIMODE FILTER"
+   ],
+   [
+    91,
+    "Envelope Filter"
+   ],
+   [
+    92,
+    "STEREO SPREAD"
+   ],
+   [
+    93,
+    "GAIN / WIDTH"
+   ],
+   [
+    94,
+    "PLATE REVERB"
+   ],
+   [
+    95,
+    "Rotary Speaker"
+   ],
+   [
+    96,
+    "Lo-Fi Radio"
    ]
   ],
   "presets_picked": [
@@ -3084,6 +3508,6 @@
   "fx": true,
   "presets_all": [],
   "presets_picked": [],
-  "midi": "salvation"
+  "midi": "keys"
  }
 ]
