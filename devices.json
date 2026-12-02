@@ -10,6 +10,14 @@
    79,
    1030,
    692
+  ],
+  "space": true,
+  "fixed_midi": true,
+  "presets": [
+   67,
+   10,
+   23,
+   51
   ]
  },
  "aurora": {
@@ -154,7 +162,7 @@
   "hi": 0.95
  },
  "sid": {
-  "midi": "keys",
+  "midi": "arp",
   "knob": [
    967,
    427
@@ -166,7 +174,9 @@
    703
   ],
   "lo": 0.5,
-  "hi": 0.95
+  "hi": 0.95,
+  "space": true,
+  "fixed_midi": true
  },
  "nyan": {
   "midi": "organ",
@@ -205,6 +215,13 @@
    140,
    1030,
    605
+  ],
+  "space": true,
+  "presets": [
+   1,
+   2,
+   3,
+   4
   ]
  },
  "vocoder": {
@@ -362,7 +379,7 @@
   ]
  },
  "vollbruch": {
-  "midi": "keys",
+  "midi": "bass",
   "next": [
    618,
    106
@@ -378,6 +395,14 @@
    79,
    803,
    704
+  ],
+  "space": true,
+  "fixed_midi": true,
+  "presets": [
+   1,
+   4,
+   5,
+   11
   ]
  },
  "colossus": {
@@ -521,5 +546,49 @@
    749,
    93
   ]
+ },
+ "3d-dimension": {
+  "auto": true,
+  "stage": [
+   205,
+   140,
+   1030,
+   375
+  ],
+  "loop": "vp_2",
+  "next": [
+   558,
+   443
+  ]
+ },
+ "76-compressor": {
+  "auto": true,
+  "stage": [
+   205,
+   140,
+   1030,
+   375
+  ],
+  "loop": "vp_2",
+  "next": [
+   1068,
+   415
+  ]
+ },
+ "acoustic-drum-studio": {
+  "auto": true,
+  "stage": [
+   294,
+   79,
+   853,
+   640
+  ],
+  "midi": "drums",
+  "knob": [
+   773,
+   248
+  ],
+  "lo": 0.15,
+  "hi": 0.9
  }
 }

@@ -192,5 +192,20 @@
   "name": "Nitida Keys",
   "type": "Stage piano",
   "by": "andreas"
+ },
+ "3d-dimension": {
+  "name": "3D Dimension",
+  "type": "Stereo chorus",
+  "by": "olosch"
+ },
+ "76-compressor": {
+  "name": "76 Compressor",
+  "type": "Fet compressor",
+  "by": "olosch"
+ },
+ "acoustic-drum-studio": {
+  "name": "Acoustic Drum Studio",
+  "type": "Drum kit",
+  "by": "pedro_lucas_mota_de_sena"
  }
 }
