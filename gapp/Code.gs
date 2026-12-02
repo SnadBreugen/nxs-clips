@@ -1,4 +1,4 @@
-// NXS clip review, Google Workspace Web-App (v2.4)
+// NXS clip review, Google Workspace Web-App (v2.5)
 // Daten: nxs-catalog.json (schreibt die Render-Pipeline), nxs-review.json (schreibt nur diese Seite)
 // Clips: Ordner Approved im Drive-Ordner "NXS Clips", Werkstatt im eigenen Ordner "NXS Werkstatt (intern)"
 // Neu-Marken: ein Clip gilt als neu, bis der Besitzer der Seite ihn abgespielt hat (seen_t)
@@ -69,8 +69,10 @@ function getVideo(fileId) {
 
 function liveFile_(name) {
   const it = DriveApp.getFolderById(LIVE).getFilesByName(name);
-  if (!it.hasNext()) throw new Error('Missing live file: ' + name);
-  return it.next();
+  let best = null;
+  while (it.hasNext()) { const f = it.next(); if (!f.isTrashed() && (!best || f.getLastUpdated() > best.getLastUpdated())) best = f; }
+  if (!best) throw new Error('Missing live file: ' + name);
+  return best;
 }
 
 function getAsset(path) {

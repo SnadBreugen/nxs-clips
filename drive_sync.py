@@ -20,6 +20,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, 'out')
 WERK = '1JafLFJh-OjYKKSMVVTwAds_8ZJRRt037'
 APPR = '10Ey_HKYQxC3mLfsO6nEfXFr_iFF906dS'
+LIVE = '1yeWpkYmyQBLMzNc-hNCKMhcJox5ZjZSl'
 LIMIT = 2_900_000
 
 
@@ -106,6 +107,12 @@ def build(review, catalog):
         approved = R.get(d, {}).get('status') == 'approved'
         up.append({'id': d, 'path': dst, 'title': f'{e["name"].replace(" ", "_")}_v{r["v"]}.mp4',
                    'parent': APPR if approved else WERK, 'old_file': C.get(d, {}).get('file')})
+    # Live-Vorschau: Preset-Zustaende und Device-Dateien der neu gerenderten Devices mitliefern
+    done_ids = [u['id'] for u in up]
+    if done_ids:
+        subprocess.run(['python3', 'live_export.py'] + done_ids, cwd=ROOT, check=True, capture_output=True)
+    live = [{'path': os.path.join(OUT, 'live', f'live__{d}.json'), 'title': f'live__{d}.json', 'parent': LIVE} for d in done_ids]
+    json.dump(live, open(os.path.join(OUT, 'upload_live.json'), 'w'), indent=1)
     json.dump(up, open(os.path.join(OUT, 'upload.json'), 'w'), indent=1, ensure_ascii=False)
     print(json.dumps(up, indent=1, ensure_ascii=False))
 

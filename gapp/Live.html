@@ -44,7 +44,7 @@ select{width:100%;background:var(--bg2);border:1px solid var(--line);min-height:
   <div class="ctl" id="ctl" hidden></div>
   <div id="host"></div>
 </main>
-<div class="ver">v2.4</div>
+<div class="ver">v2.5</div>
 <script>
 {
 const ID = <?!= JSON.stringify(id) ?>;
@@ -66,6 +66,7 @@ window.fetch=async(u,o)=>{
   if(!s.startsWith(FAKE))return ofetch(u,o);
   const p=s.slice(FAKE.length).split('?')[0];
   const ext=p.split('.').pop();
+  if(L&&L.files&&L.files[p])return new Response(b64(L.files[p]),{status:200,headers:{'content-type':MIME[ext]||'application/octet-stream'}});
   return new Response(b64(await call('getAsset',p)),{status:200,headers:{'content-type':MIME[ext]||'application/octet-stream'}});
 };
 if(window.AudioWorklet){const oadd=AudioWorklet.prototype.addModule;AudioWorklet.prototype.addModule=async function(u,o){

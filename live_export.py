@@ -2,12 +2,11 @@
 
 Dateien fuer die Live-Vorschau der Seite nach out/live/ schreiben (danach in den Drive-Ordner "Live" laden):
   play__player.js, play__player.css, play__fmx-processor.js          Player aus a-plugins (einmal)
-  play__devices__<id>.json, play__devices__<id>-*.dsp.bin / .ui.bin  Device-Dateien
   live__notes.json                                                   MIDI-Noten und Tempo (wie rec4)
-  live__<id>.json                                                    Player-Attribute, Presetnamen und Preset-Zustaende
+  live__<id>.json                                                    Player-Attribute, Presetnamen, Preset-Zustaende und Device-Dateien
 Preset-Zustaende kommen aus T/<id>/snaps.json (schreibt rec4 beim Rendern).
 """
-import glob, html, json, os, re, shutil, sys
+import base64, glob, html, json, os, re, shutil, sys
 import mido
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -73,14 +72,14 @@ def main(devs):
     D = json.load(open(os.path.join(ROOT, 'devices.json')))
     for dev in devs:
         man = json.load(open(os.path.join(SITE, 'play', 'devices', dev + '.json')))
-        shutil.copy(os.path.join(SITE, 'play', 'devices', dev + '.json'), os.path.join(OUT, f'play__devices__{dev}.json'))
-        for k in ('dsp', 'ui'):
-            shutil.copy(os.path.join(SITE, 'play', 'devices', man[k]), os.path.join(OUT, 'play__devices__' + man[k]))
+        files = {}
+        for f in (dev + '.json', man['dsp'], man['ui']):   # Device-Dateien stecken mit in live__<id>.json (eine Datei pro Device)
+            files['play/devices/' + f] = base64.b64encode(open(os.path.join(SITE, 'play', 'devices', f), 'rb').read()).decode()
         sp = os.path.join(ROOT, 'T', dev, 'snaps.json')
         snaps = json.load(open(sp)) if os.path.exists(sp) else {'names': [], 'snaps': {}}
         C = D.get(dev, {})
         json.dump({'id': dev, 'attrs': player_attrs(dev), 'names': snaps['names'], 'snaps': snaps['snaps'],
-                   'loop': bool(C.get('loop')), 'drums': C.get('midi') in ('drums', 'kick')},
+                   'loop': bool(C.get('loop')), 'drums': C.get('midi') in ('drums', 'kick'), 'files': files},
                   open(os.path.join(OUT, f'live__{dev}.json'), 'w'))
         print(dev, len(snaps['names']), 'Presets')
     print(sorted(os.listdir(OUT)))

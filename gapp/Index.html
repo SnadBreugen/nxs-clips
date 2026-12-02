@@ -66,7 +66,7 @@ summary{cursor:pointer;min-height:38px;display:flex;align-items:center;font-size
   <button class="tab" id="t-appr" aria-pressed="false">Approved</button>
 </header>
 <main><div class="grid" id="grid"><p class="load">Loading clips ...</p></div></main>
-<div class="ver">v2.4</div>
+<div class="ver">v2.5</div>
 <script>
 {
 const MIDI=[['keys','Keys (Synthetic Tremolo)'],['lead','Lead (Eighty Vibes)'],['arp','Arp (Cased)'],['calling','Synth (Calling)'],['salvation','Pluck (Salvation)'],['within','Synth (Within)'],['bass','Bass (Renegade)'],['organ','Organ (Lofi Vinyl)'],['drums','Drum pattern'],['kick','Kick pattern']];
@@ -100,7 +100,7 @@ function cardHTML(e){
   <div class="meta">${esc(e.type)} . v${esc(e.v)} . ${esc(e.dur)} s</div>
   <div class="row">${appr?'<button data-a="unapprove">Back to in progress</button>':park?'<button data-a="unpark">Back to in progress</button>':'<button class="ok" data-a="approve">Approve</button><button data-a="park">Needs work</button>'}
     <a class="dl" href="https://drive.google.com/file/d/${esc(e.file)}/view" target="_blank" rel="noopener">Download</a></div>
-  ${e.live&&appUrl&&!appr?`<a class="dl live" href="${esc(appUrl)}?live=${encodeURIComponent(e.id)}" target="_blank" rel="noopener">Live preview: try presets and MIDI</a>`:''}
+  ${e.live&&appUrl?`<a class="dl live" href="${esc(appUrl)}?live=${encodeURIComponent(e.id)}" target="_blank" rel="noopener">Live preview: try presets and MIDI</a>`:''}
   ${r.request?`<div class="open"><small>${esc(r.request.by)} . ${esc(fmt(r.request.t))}</small>${esc(r.request.text)}<div class="row" style="margin-top:6px"><button data-a="resolve">Done</button></div></div>`:''}
   ${appr?'':`<textarea data-k="req" placeholder="What should change?"></textarea><div class="row"><button data-a="request" disabled>Request change</button></div>`}
   ${appr?'':`<details data-d="snd"><summary>Sound settings</summary><div class="fields">
