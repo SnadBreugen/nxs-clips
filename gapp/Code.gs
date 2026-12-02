@@ -1,11 +1,13 @@
-// NXS clip review, Google Workspace Web-App (v2.0)
+// NXS clip review, Google Workspace Web-App (v2.1)
 // Daten: nxs-catalog.json (schreibt die Render-Pipeline), nxs-review.json (schreibt nur diese Seite)
-// Clips: Ordner Werkstatt und Approved im Drive-Ordner "NXS Clips"
+// Clips: Ordner Approved im Drive-Ordner "NXS Clips", Werkstatt im eigenen Ordner "NXS Werkstatt (intern)"
+// Neu-Marken: ein Clip gilt als neu, bis der Besitzer der Seite ihn abgespielt hat (seen_t)
 
 const ROOT = '1-Lj_BPZBACb1CPxMXLP-w5O8wrmOQzP9';
 const WERK = '1JafLFJh-OjYKKSMVVTwAds_8ZJRRt037';
 const APPR = '10Ey_HKYQxC3mLfsO6nEfXFr_iFF906dS';
 const REVIEW = '1nfckXZKuraF-SB68liU0F7NK9yr1AK7A';
+const SEEN_BASE = 1796200000000; // alles, was vor v2.1 gerendert wurde, gilt als gesehen
 
 function doGet() {
   return HtmlService.createHtmlOutputFromFile('Index')
@@ -45,8 +47,12 @@ function who_() {
   return n.charAt(0).toUpperCase() + n.slice(1);
 }
 
+function owner_() {
+  return Session.getActiveUser().getEmail() === Session.getEffectiveUser().getEmail();
+}
+
 function getData() {
-  return JSON.stringify({ catalog: catalog_(), review: review_(), me: who_() });
+  return JSON.stringify({ catalog: catalog_(), review: review_(), me: who_(), owner: owner_(), seenBase: SEEN_BASE });
 }
 
 function getVideo(fileId) {
@@ -100,6 +106,8 @@ function act(id, type, payload) {
     } else if (type === 'caption') {
       c.caption = payload; c.log.push({ t, by, text: 'Caption geändert' });
       if (c.status === 'approved') captions_(cat, r);
+    } else if (type === 'seen') {
+      if (owner_()) c.seen_t = t;
     } else if (type === 'render') {
       c.render = Object.assign({ t }, payload); c.log.push({ t, by, text: 'Einstellungen: ' + describe_(payload) });
     }

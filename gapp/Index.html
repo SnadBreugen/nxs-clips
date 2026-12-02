@@ -27,6 +27,7 @@ main{padding:20px max(3vw,14px) 70px}
 .by{color:var(--dim);font-size:13px}
 .mark{font-size:12px;padding:1px 6px;border:1px solid currentColor}
 .mark.req{color:var(--am)}.mark.rnd{color:var(--cy)}
+.mark.new{background:var(--cy);border-color:var(--cy);color:#061318;font-weight:700}
 .vid{position:relative;aspect-ratio:9/16;background:#000;width:100%;overflow:hidden}
 .vid img,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .vid .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-height:48px;padding:0 20px;background:rgba(18,17,22,.85);border-color:var(--cy);color:var(--cy)}
@@ -62,7 +63,7 @@ summary{cursor:pointer;min-height:38px;display:flex;align-items:center;font-size
   <button class="tab" id="t-appr" aria-pressed="false">Approved</button>
 </header>
 <main><div class="grid" id="grid"><p class="load">Lade Clips ...</p></div></main>
-<div class="ver">v2.0</div>
+<div class="ver">v2.1</div>
 <script>
 {
 const MIDI=[['keys','Keys (Synthetic Tremolo)'],['lead','Lead (Eighty Vibes)'],['arp','Arp (Cased)'],['calling','Synth (Calling)'],['salvation','Pluck (Salvation)'],['within','Synth (Within)'],['bass','Bass (Renegade)'],['organ','Organ (Lofi Vinyl)'],['drums','Drum pattern'],['kick','Kick pattern']];
@@ -70,11 +71,13 @@ const LOOPS=[['vp_1','Valley Pilgrim Stem 1'],['vp_2','Valley Pilgrim Stem 2'],[
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=t=>{const d=new Date(t);return d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})};
 const $=s=>document.querySelector(s);
-let cat=[],rev={},view='werk',gone=[];
+let cat=[],rev={},view='werk',gone=[],owner=false,seenBase=0;
 
 const R=id=>rev[id]||(rev[id]={status:'werkstatt',request:null,render:null,caption:null,log:[]});
 const E=id=>cat.find(x=>x.id===id);
 const rendering=id=>{const r=R(id).render;return !!(r&&r.t>(E(id).rendered_t||0))};
+const unseen=e=>(e.rendered_t||0)>(R(e.id).seen_t||seenBase);
+const newLabel=e=>{const d=e.done||[],l=d[d.length-1];return l&&/^Neu,/.test(l.text)?'Neu':'Aktualisiert, v'+e.v};
 const cur=e=>{const r=R(e.id).render;const p=(r&&rendering(e.id))?r:{};return{fx:p.fx??(e.fx!==false),midi:p.midi??e.midi,loop:p.loop??e.loop,presets:p.presets??e.presets_picked??[]}};
 
 function call(fn,...a){return new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a))}
@@ -83,7 +86,7 @@ function opts(list,sel){return list.map(([v,l])=>`<option value="${esc(v)}"${Str
 
 function cardHTML(e){
   const r=R(e.id),c=cur(e),appr=r.status==='approved';
-  const marks=(r.request?'<span class="mark req">Änderungswunsch</span>':'')+(rendering(e.id)?'<span class="mark rnd">wird neu gerendert</span>':'');
+  const marks=(unseen(e)?`<span class="mark new">${esc(newLabel(e))}</span>`:'')+(r.request?'<span class="mark req">Änderungswunsch</span>':'')+(rendering(e.id)?'<span class="mark rnd">wird neu gerendert</span>':'');
   const all=e.presets_all||[];
   const src=e.loop?`<label>Loop<select data-k="loop">${opts(LOOPS,c.loop)}</select></label>`:`<label>MIDI<select data-k="midi">${opts(MIDI,c.midi)}</select></label>`;
   const pre=all.length?[0,1,2,3].map(i=>`<label>Preset ${i+1}<select data-k="pre">${opts(all.map(([k,n])=>[k,n||('#'+k)]),c.presets[i])}</select></label>`).join(''):`<span class="meta">${e.sweep?'Dieses Device läuft mit einem Regler-Sweep.':'Keine Presetliste vorhanden.'}</span>`;
@@ -117,11 +120,17 @@ function paint(el,e){
 function list(){
   const g=$('#grid');
   const items=cat.filter(e=>(R(e.id).status==='approved')===(view==='appr'));
-  $('#t-werk').textContent='Werkstatt ('+cat.filter(e=>R(e.id).status!=='approved').length+')';
-  $('#t-appr').textContent='Approved ('+cat.filter(e=>R(e.id).status==='approved').length+')';
+  items.sort((a,b)=>unseen(b)-unseen(a));
+  counts();
   g.innerHTML='';
   if(!items.length){g.innerHTML='<p class="empty">Hier ist gerade nichts.</p>';return}
   items.forEach(e=>{const el=document.createElement('article');el.className='card';el.dataset.id=e.id;g.appendChild(el);paint(el,e)});
+}
+
+function counts(){
+  const w=cat.filter(e=>R(e.id).status!=='approved'),n=w.filter(unseen).length;
+  $('#t-werk').textContent='Werkstatt ('+w.length+(n?', '+n+' neu':'')+')';
+  $('#t-appr').textContent='Approved ('+cat.filter(e=>R(e.id).status==='approved').length+')';
 }
 
 function tab(v){view=v;$('#t-werk').setAttribute('aria-pressed',v==='werk');$('#t-appr').setAttribute('aria-pressed',v==='appr');list();window.scrollTo(0,0)}
@@ -139,8 +148,7 @@ async function doAct(el,type,payload){
       row.innerHTML=`<span>${esc(e.name)} ${type==='approve'?'ist approved und liegt im Ordner Approved.':'ist zurück in der Werkstatt.'}</span><button>Rückgängig</button>`;
       row.querySelector('button').onclick=async()=>{row.querySelector('button').disabled=true;rev[id]=JSON.parse(await call('act',id,type==='approve'?'unapprove':'approve'));const n=document.createElement('article');n.className='card';n.dataset.id=id;row.replaceWith(n);paint(n,e)};
       el.replaceWith(row);
-      $('#t-werk').textContent='Werkstatt ('+cat.filter(x=>R(x.id).status!=='approved').length+')';
-      $('#t-appr').textContent='Approved ('+cat.filter(x=>R(x.id).status==='approved').length+')';
+      counts();
       return;
     }
     paint(el,E(id));msg(el,'Gespeichert');
@@ -166,6 +174,7 @@ grid.addEventListener('click',async ev=>{
       const v=document.createElement('video');v.src=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));v.controls=true;v.playsInline=true;
       const box=el.querySelector('.vid');box.innerHTML='';box.appendChild(v);
       document.querySelectorAll('video').forEach(x=>{if(x!==v)x.pause()});v.play().catch(()=>{});
+      if(owner&&unseen(e)){call('act',id,'seen').then(s=>{rev[id]=JSON.parse(s);const m=el.querySelector('.mark.new');if(m)m.remove();counts()}).catch(()=>{})}
     }catch(err){b.textContent='Abspielen';b.disabled=false;msg(el,'Video konnte nicht geladen werden')}
     return;
   }
@@ -182,7 +191,7 @@ grid.addEventListener('click',async ev=>{
   }
 });
 
-call('getData').then(s=>{const d=JSON.parse(s);cat=d.catalog.clips;rev=d.review.clips||{};list()}).catch(err=>{$('#grid').innerHTML='<p class="empty">Daten konnten nicht geladen werden: '+esc(err.message||err)+'</p>'});
+call('getData').then(s=>{const d=JSON.parse(s);cat=d.catalog.clips;rev=d.review.clips||{};owner=!!d.owner;seenBase=d.seenBase||0;list()}).catch(err=>{$('#grid').innerHTML='<p class="empty">Daten konnten nicht geladen werden: '+esc(err.message||err)+'</p>'});
 }
 </script>
 </body>
