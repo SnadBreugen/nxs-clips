@@ -48,3 +48,7 @@ Quelltext: `gapp/Code.gs` und `gapp/Index.html` (Apps-Script-Projekt von Snad). 
 - `nxs-catalog.json`: schreibt die Pipeline (neue Datei pro Lauf, alte in den Papierkorb), enthält Clips mit Drive-Datei-ID, `rendered_t` und `done`-Notizen.
 - `nxs-review.json`: schreibt nur die Seite (Status, Änderungswünsche, Render-Wünsche `render` mit Zeitstempel `t`, Captions, Protokoll). Ein Render-Wunsch ist offen, solange `render.t` größer als `rendered_t` im Katalog ist.
 - Ordner `Werkstatt` und `Approved` mit den Videos. Approve verschiebt die Datei, Captions.txt in Approved schreibt die Seite.
+
+### Täglicher Abgleich mit der Google-Seite
+
+`drive_sync.py` verbindet die Pipeline mit der Seite. Der Katalog im Repo (`gapp/nxs-catalog.json`) ist die maßgebliche Kopie, nur die Pipeline schreibt ihn. Ablauf: `prep` (Render-Wünsche aus nxs-review.json übernehmen, FORCE-Liste), `daily.py`, `build` (Drive-Kopien unter 2,9 MB, Upload-Liste), Upload per Drive-Connector, `finalize` (neuer Katalog, alte Datei-IDs zum Wegwerfen). Details im Kopf von drive_sync.py.
