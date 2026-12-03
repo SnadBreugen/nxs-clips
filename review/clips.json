@@ -1728,7 +1728,7 @@
   "poster": "posters/vocoder.jpg",
   "dur": 15.2,
   "caption": "Vocoder by olosch is now on Audiotool. A channel vocoder, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_6",
+  "loop": "voice",
   "sweep": false,
   "fx": true,
   "presets_all": [
@@ -3128,7 +3128,7 @@
   "poster": "posters/british-lead.jpg",
   "dur": 15.2,
   "caption": "British Lead by olosch is now on Audiotool. A guitar amp, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_1",
+  "loop": "vp_2",
   "sweep": false,
   "fx": true,
   "presets_all": [
@@ -3252,7 +3252,7 @@
   "poster": "posters/de-esser.jpg",
   "dur": 15.2,
   "caption": "De-Esser by olosch is now on Audiotool. A de-esser, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_1",
+  "loop": "vp_2",
   "sweep": false,
   "fx": true,
   "presets_all": [
@@ -3339,7 +3339,7 @@
   "poster": "posters/deceiver.jpg",
   "dur": 15.2,
   "caption": "Transient Deceiver by jovee is now on Audiotool. An effect, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_1",
+  "loop": "vp_2",
   "sweep": true,
   "fx": true,
   "presets_all": [],

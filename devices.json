@@ -383,7 +383,7 @@
   ]
  },
  "bside": {
-  "loop": "vp_2",
+  "loop": "vp_4",
   "knob": [
    1170,
    558
@@ -403,7 +403,9 @@
     1,
     0.2
    ]
-  ]
+  ],
+  "space": true,
+  "fixed_loop": true
  },
  "cents": {
   "loop": "vp_2",
