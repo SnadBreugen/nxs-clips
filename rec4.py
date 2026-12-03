@@ -1,6 +1,8 @@
 import asyncio, json, base64, sys, os, re, math, numpy as np, mido
 import time
 T_START = time.time()
+# Lokal: Chrome for Testing. In der GitHub Action: volles Playwright-Chromium (nicht die headless shell, die haengt bei Screenshots).
+BROWSER = {'executable_path': '/usr/bin/google-chrome'} if os.path.exists('/usr/bin/google-chrome') else {'channel': 'chromium'}
 ROOT = os.path.dirname(os.path.abspath(__file__))
 APLUGINS = os.path.abspath(os.environ.get('APLUGINS', os.path.join(ROOT, '..', 'a-plugins')))
 APP = os.environ.get('APLUGINS_PORT', '8095')
@@ -458,7 +460,7 @@ async def main():
     os.makedirs(OUT, exist_ok=True)
     meta = {'changes': [], 'sweep': None}
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path=('/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None), headless=True,
+        b = await p.chromium.launch(**BROWSER, headless=True,
                                     args=['--autoplay-policy=no-user-gesture-required','--enable-unsafe-swiftshader','--use-angle=swiftshader','--ignore-gpu-blocklist'])
         if ('next' in C or C.get('iselect') is not None or C.get('ilist')) and not C.get('keep_order'):
             TARGETS.extend(await scan_presets(b))
@@ -622,7 +624,7 @@ async def main():
 
 async def scan_only():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path=('/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None), headless=True,
+        b = await p.chromium.launch(**BROWSER, headless=True,
                                     args=['--autoplay-policy=no-user-gesture-required','--enable-unsafe-swiftshader','--use-angle=swiftshader','--ignore-gpu-blocklist'])
         pick = await scan_presets(b) if 'next' in C else []
         await b.close()
