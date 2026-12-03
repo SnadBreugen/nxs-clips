@@ -71,7 +71,7 @@ summary{cursor:pointer;min-height:38px;display:flex;align-items:center;font-size
   <button class="tab" id="t-appr" aria-pressed="false">Approved</button>
 </header>
 <main><div class="grid" id="grid"><p class="load">Loading clips ...</p></div></main>
-<div class="ver">v2.8</div>
+<div class="ver">v2.9</div>
 <script>
 {
 const MIDI=[['keys','Keys (Synthetic Tremolo)'],['lead','Lead (Eighty Vibes)'],['arp','Arp (Cased)'],['calling','Synth (Calling)'],['salvation','Pluck (Salvation)'],['within','Synth (Within)'],['bass','Bass (Renegade)'],['organ','Organ (Lofi Vinyl)'],['drums','Drum pattern'],['kick','Kick pattern']];
@@ -136,7 +136,7 @@ function cardHTML(e){
   const all=e.presets_all||[];
   const kind=e.loop?'sample':'midi';
   const up=`<div class="upl"><label class="upbtn">Upload own ${e.loop?'sample':'MIDI file'}<input type="file" data-u="${kind}" accept="${e.loop?'.wav,.mp3,.aif,.aiff,audio/*':'.mid,.midi'}"></label><span class="meta">${esc(UPHINT[kind])} ${esc(UPHINT.rights)}</span></div>`;
-  const src=(e.loop?`<label>Loop<span class="pick"><select data-k="loop">${opts(loopList(),c.loop)}</select><button type="button" data-a="hear">Preview</button></span></label>`:`<label>MIDI<span class="pick"><select data-k="midi">${opts(midiList(),c.midi)}</select><button type="button" data-a="hear">Preview</button></span></label>`)+up;
+  const src=(e.loop?`<label>Loop<span class="pick"><select data-k="loop">${opts(loopList(),c.loop)}</select><button type="button" data-a="hear">Preview</button></span></label>`:`<label>MIDI<span class="pick"><select data-k="midi">${opts(midiList(),c.midi)}</select><button type="button" data-a="hear">Preview</button></span></label>`)+(park?up:`<div class="upl"><span class="meta">Own MIDI files and samples: move the clip to Needs work.</span></div>`);
   const pre=all.length?[0,1,2,3].map(i=>`<label>Preset ${i+1}<select data-k="pre">${opts(all.map(([k,n])=>[k,n||('#'+k)]),c.presets[i])}</select></label>`).join(''):`<span class="meta">${e.sweep?'No presets on this device, the clip moves its controls instead.':'No preset list available.'}</span>`;
   const log=[...(r.log||[]),...(e.done||[]).map(d=>({t:d.t,by:'Claude',text:d.text}))].sort((a,b)=>b.t-a.t);
   return `<div class="hd"><b>${esc(e.name)}</b><span class="by">by ${esc(e.by)}</span>${marks}</div>
