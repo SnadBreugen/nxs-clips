@@ -75,7 +75,7 @@ def prep(review, catalog):
 
 
 def drive_copy(src, dst):
-    if os.path.getsize(src) <= LIMIT:
+    if os.environ.get('FULL') or os.path.getsize(src) <= LIMIT:   # FULL: Upload ueber das Script, keine Groessengrenze
         subprocess.run(['cp', src, dst], check=True)
         return
     dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src],

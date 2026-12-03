@@ -97,9 +97,6 @@ async ([seq, end, loop, loff]) => {
   let lsrc = null;
   if (loop) {
     const buf = await ctx.decodeAudioData(await (await fetch('../media/loops/' + loop + (loop.startsWith('vp') ? '.wav' : '.m4a'))).arrayBuffer());
-    // Nahtstelle des Loops entklicken: letzte 6 ms aus-, erste 1,5 ms einblenden
-    for (let c = 0; c < buf.numberOfChannels; c++) { const d = buf.getChannelData(c), n = d.length, fo = Math.round(0.006 * buf.sampleRate), fi = Math.round(0.0015 * buf.sampleRate);
-      for (let k = 0; k < fo; k++) d[n - 1 - k] *= k / fo; for (let k = 0; k < fi; k++) d[k] *= k / fi; }
     window.__loopBuf = buf;
     lsrc = ctx.createBufferSource(); lsrc.buffer = buf; lsrc.loop = true;
     if (!window.__lg) { window.__lg = ctx.createGain(); window.__lg.gain.value = 0.55; window.__lg.connect(P.device.node); }

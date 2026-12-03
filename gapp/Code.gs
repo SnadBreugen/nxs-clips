@@ -1,4 +1,6 @@
-// NXS clip review, Google Workspace Web-App (v2.6)
+// NXS clip review, Google Workspace Web-App (v2.7)
+// Sofort-Render: "Apply" startet die GitHub Action render.yml im Repo nxs-clips. Die Action meldet sich ueber doPost zurueck
+// (zweite Bereitstellung "Anyone", geschuetzt mit HOOK_SECRET). GitHub-Schluessel: Script-Eigenschaft GH_TOKEN.
 // Daten: nxs-catalog.json (schreibt die Render-Pipeline), nxs-review.json (schreibt nur diese Seite)
 // Clips: Ordner Approved im Drive-Ordner "NXS Clips", Werkstatt im eigenen Ordner "NXS Werkstatt (intern)"
 // Neu-Marken: ein Clip gilt als neu, bis der Besitzer der Seite ihn abgespielt hat (seen_t)
@@ -9,9 +11,13 @@ const APPR = '10Ey_HKYQxC3mLfsO6nEfXFr_iFF906dS';
 const REVIEW = '1nfckXZKuraF-SB68liU0F7NK9yr1AK7A';
 const PREV = '1c66mw6B4ivK2-4-S4_Cxal88cMAsxkAM'; // Vorhoer-Dateien fuer Stems und MIDI (im Ordner NXS Werkstatt (intern))
 const LIVE = '1yeWpkYmyQBLMzNc-hNCKMhcJox5ZjZSl'; // Dateien fuer die Live-Vorschau (Player, Devices, Noten, Presets)
+const HOOK_SECRET = '2BpEFu-K3CcNboZ6OMRVbBX2LrZtgnQB';
+const GH_REPO = 'SnadBreugen/nxs-clips';
 const SEEN_BASE = 1796200000000; // alles, was vor v2.1 gerendert wurde, gilt als gesehen
 
 function doGet(e) {
+  // Die offene Bereitstellung (fuer GitHub) zeigt keine Seite, nur Audiotool-Konten sehen die Seite
+  if (!Session.getActiveUser().getEmail()) return HtmlService.createHtmlOutput('Not available.');
   if (e && e.parameter && e.parameter.live) {
     const t = HtmlService.createTemplateFromFile('Live');
     t.id = String(e.parameter.live).replace(/[^a-z0-9-]/g, '');
@@ -60,7 +66,7 @@ function owner_() {
 }
 
 function getData() {
-  return JSON.stringify({ catalog: catalog_(), review: review_(), me: who_(), owner: owner_(), seenBase: SEEN_BASE, url: ScriptApp.getService().getUrl() });
+  return JSON.stringify({ catalog: catalog_(), review: review_(), me: who_(), owner: owner_(), seenBase: SEEN_BASE, url: ScriptApp.getService().getUrl(), progress: progress_() });
 }
 
 function getVideo(fileId) {
@@ -153,10 +159,84 @@ function act(id, type, payload) {
       if (owner_()) c.seen_t = t;
     } else if (type === 'render') {
       c.render = Object.assign({ t }, payload); c.log.push({ t, by, text: 'Settings: ' + describe_(payload) });
+      setProgress_(id, { state: 'queued', text: 'Waiting for the render machine', t });
     }
     saveReview_(r);
+    if (type === 'render') dispatch_();
     return JSON.stringify(c);
   } finally {
     lock.releaseLock();
+  }
+}
+
+// ---- Sofort-Render ueber GitHub ----
+
+function progress_() {
+  try { return JSON.parse(PropertiesService.getScriptProperties().getProperty('progress') || '{}'); } catch (err) { return {}; }
+}
+
+function setProgress_(id, p) {
+  const all = progress_();
+  if (p) all[id] = p; else delete all[id];
+  PropertiesService.getScriptProperties().setProperty('progress', JSON.stringify(all));
+}
+
+function getProgress() {
+  return JSON.stringify({ progress: progress_(), catalogUpdated: catalog_().updated });
+}
+
+function dispatch_() {
+  const token = PropertiesService.getScriptProperties().getProperty('GH_TOKEN');
+  if (!token) return;
+  try {
+    UrlFetchApp.fetch('https://api.github.com/repos/' + GH_REPO + '/actions/workflows/render.yml/dispatches', {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' },
+      payload: JSON.stringify({ ref: 'main' })
+    });
+  } catch (err) { Logger.log(err); }
+}
+
+// Antworten fuer die GitHub Action
+function doPost(e) {
+  const out = x => ContentService.createTextOutput(JSON.stringify(x)).setMimeType(ContentService.MimeType.JSON);
+  let q;
+  try { q = JSON.parse(e.postData.contents); } catch (err) { return out({ ok: false, error: 'bad json' }); }
+  if (!q || q.secret !== HOOK_SECRET) return out({ ok: false, error: 'forbidden' });
+  try {
+    if (q.action === 'review') return out({ ok: true, review: review_() });
+    if (q.action === 'progress') {
+      (q.ids || []).forEach(id => setProgress_(id, q.state ? { state: q.state, text: q.text || '', t: Date.now() } : null));
+      return out({ ok: true });
+    }
+    if (q.action === 'video') {
+      const r = review_(), st = (r.clips[q.id] || {}).status;
+      const folder = DriveApp.getFolderById(st === 'approved' ? APPR : WERK);
+      const f = folder.createFile(Utilities.newBlob(Utilities.base64Decode(q.b64), 'video/mp4', q.title));
+      return out({ ok: true, file: f.getId() });
+    }
+    if (q.action === 'live') {
+      const folder = DriveApp.getFolderById(LIVE);
+      const it = folder.getFilesByName(q.name);
+      while (it.hasNext()) it.next().setTrashed(true);
+      folder.createFile(Utilities.newBlob(Utilities.base64Decode(q.b64), 'application/json', q.name));
+      return out({ ok: true });
+    }
+    if (q.action === 'catalog') {
+      const lock = LockService.getScriptLock(); lock.waitLock(20000);
+      try {
+        const root = DriveApp.getFolderById(ROOT);
+        const old = root.getFilesByName('nxs-catalog.json');
+        const keep = root.createFile(Utilities.newBlob(q.json, 'application/json', 'nxs-catalog.json'));
+        while (old.hasNext()) { const f = old.next(); if (f.getId() !== keep.getId()) f.setTrashed(true); }
+        (q.trash || []).forEach(id => { try { DriveApp.getFileById(id).setTrashed(true); } catch (err) { Logger.log(err); } });
+        const cat = JSON.parse(q.json), r = review_();
+        if (cat.clips.some(x => (r.clips[x.id] || {}).status === 'approved')) captions_(cat, r);
+      } finally { lock.releaseLock(); }
+      return out({ ok: true });
+    }
+    return out({ ok: false, error: 'unknown action' });
+  } catch (err) {
+    return out({ ok: false, error: String(err) });
   }
 }

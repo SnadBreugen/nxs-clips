@@ -44,7 +44,7 @@ select{width:100%;background:var(--bg2);border:1px solid var(--line);min-height:
   <div class="ctl" id="ctl" hidden></div>
   <div id="host"></div>
 </main>
-<div class="ver">v2.6</div>
+<div class="ver">v2.7</div>
 <script>
 {
 const ID = <?!= JSON.stringify(id) ?>;
@@ -110,8 +110,6 @@ async function start(){
   if(L.loop){
     const stem=$('#src').value;
     if(!stemCache[stem]){$('#sec').textContent='Loading stem ...';const buf=await P.ctx.decodeAudioData(b64(await call('getPreview','loop_'+stem+'.flac')).buffer);
-      // Loop-Naht wie im Render entklicken: letzte 6 ms aus-, erste 1,5 ms einblenden
-      for(let c=0;c<buf.numberOfChannels;c++){const d=buf.getChannelData(c),n=d.length,fo=Math.round(0.006*buf.sampleRate),fi=Math.round(0.0015*buf.sampleRate);for(let k=0;k<fo;k++)d[n-1-k]*=k/fo;for(let k=0;k<fi;k++)d[k]*=k/fi}
       stemCache[stem]=buf}
     if(!playing)return;
     if(!window.__lg){window.__lg=P.ctx.createGain();window.__lg.gain.value=0.55;window.__lg.connect(P.device.node)}
@@ -145,7 +143,7 @@ async function apply(){
   const ps=[...document.querySelectorAll('.pre')];
   if(ps.length){p.presets=ps.map(x=>Number(x.value));p.presetNames=ps.map(x=>x.options[x.selectedIndex].text)}
   $('#apply').disabled=true;
-  try{await call('act',ID,'render',p);$('#amsg').textContent='Saved. The clip is re-rendered with these settings and replaces itself on the clips page.'}
+  try{await call('act',ID,'render',p);$('#amsg').textContent='Saved. Rendering starts right away and takes about 5 to 10 minutes. The new version replaces the clip on the clips page.'}
   catch(err){$('#amsg').textContent='Error: '+(err.message||err)}
   $('#apply').disabled=false;
 }

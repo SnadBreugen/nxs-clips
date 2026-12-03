@@ -30,6 +30,10 @@ main{padding:20px max(3vw,14px) 70px}
 .mark.new{background:var(--cy);border-color:var(--cy);color:#061318;font-weight:700}
 .vid{position:relative;aspect-ratio:9/16;background:#000;width:100%;overflow:hidden}
 .vid img,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.rbox{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;background:rgba(10,10,14,.9);border-top:2px solid var(--cy);font-size:13px;line-height:1.4}
+.rbox b{color:var(--cy);font-weight:700}.rbox.fail{border-color:var(--am)}.rbox.fail b{color:var(--am)}
+.rbox .bar{height:3px;background:var(--line);margin-top:7px;overflow:hidden}.rbox .bar i{display:block;height:100%;width:35%;background:var(--cy);animation:slide 1.6s linear infinite}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(290%)}}
 .vid .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-height:48px;padding:0 20px;background:rgba(18,17,22,.85);border-color:var(--cy);color:var(--cy)}
 .meta{font-size:12px;color:var(--dim)}
 .row{display:flex;flex-wrap:wrap;gap:8px}
@@ -66,7 +70,7 @@ summary{cursor:pointer;min-height:38px;display:flex;align-items:center;font-size
   <button class="tab" id="t-appr" aria-pressed="false">Approved</button>
 </header>
 <main><div class="grid" id="grid"><p class="load">Loading clips ...</p></div></main>
-<div class="ver">v2.6</div>
+<div class="ver">v2.7</div>
 <script>
 {
 const MIDI=[['keys','Keys (Synthetic Tremolo)'],['lead','Lead (Eighty Vibes)'],['arp','Arp (Cased)'],['calling','Synth (Calling)'],['salvation','Pluck (Salvation)'],['within','Synth (Within)'],['bass','Bass (Renegade)'],['organ','Organ (Lofi Vinyl)'],['drums','Drum pattern'],['kick','Kick pattern']];
@@ -80,6 +84,38 @@ const R=id=>rev[id]||(rev[id]={status:'werkstatt',request:null,render:null,capti
 const V=e=>{const s=R(e.id).status;return s==='approved'?'appr':s==='parked'?'park':'werk'};
 const E=id=>cat.find(x=>x.id===id);
 const rendering=id=>{const r=R(id).render;return !!(r&&r.t>(E(id).rendered_t||0))};
+let PROG={},catU=0,pollT=null;
+function rboxHTML(id){
+  if(!rendering(id))return '';
+  const p=PROG[id]||{},t0=(R(id).render||{}).t||Date.now(),min=Math.max(0,Math.floor((Date.now()-t0)/60000));
+  if(p.state==='failed')return `<div class="rbox fail"><b>Render failed.</b> ${esc(p.text||'')}<br>Click Apply again or tell Claude in the chat.</div>`;
+  const step=p.state==='rendering'?'Rendering':p.state==='uploading'?'Uploading':'Waiting for the render machine';
+  return `<div class="rbox"><b>${step} ...</b> ${min} min so far. The new version replaces this clip by itself.<div class="bar"><i></i></div></div>`;
+}
+function refreshBoxes(){
+  document.querySelectorAll('article.card').forEach(el=>{
+    const id=el.dataset.id,box=el.querySelector('.vid');if(!box)return;
+    const old=box.querySelector('.rbox'),html=rboxHTML(id);
+    if(!html){if(old)old.remove();return}
+    const tmp=document.createElement('div');tmp.innerHTML=html;const nb=tmp.firstElementChild;
+    if(old){if(old.outerHTML!==nb.outerHTML)old.replaceWith(nb)}else box.appendChild(nb);
+  });
+}
+async function poll(){
+  clearTimeout(pollT);
+  if(!cat.some(e=>rendering(e.id)))return;
+  try{
+    const g=JSON.parse(await call('getProgress'));PROG=g.progress||{};
+    if(g.catalogUpdated&&g.catalogUpdated!==catU){
+      const d=JSON.parse(await call('getData'));const before={};cat.forEach(e=>before[e.id]=e.v);
+      cat=d.catalog.clips;rev=d.review.clips||{};PROG=d.progress||{};catU=d.catalog.updated;
+      document.querySelectorAll('article.card').forEach(el=>{const e=E(el.dataset.id);if(e&&before[e.id]!==e.v)paint(el,e)});
+      counts();
+    }
+    refreshBoxes();
+  }catch(err){}
+  pollT=setTimeout(poll,15000);
+}
 const unseen=e=>(e.rendered_t||0)>(R(e.id).seen_t||seenBase);
 const newLabel=e=>{const d=e.done||[],l=d[d.length-1];return l&&/^(New|Neu),/.test(l.text)?'New':'Updated, v'+e.v};
 const cur=e=>{const r=R(e.id).render;const p=(r&&rendering(e.id))?r:{};return{fx:p.fx??(e.fx!==false),midi:p.midi??e.midi,loop:p.loop??e.loop,presets:p.presets??e.presets_picked??[]}};
@@ -90,13 +126,13 @@ function opts(list,sel){return list.map(([v,l])=>`<option value="${esc(v)}"${Str
 
 function cardHTML(e){
   const r=R(e.id),c=cur(e),appr=r.status==='approved',park=r.status==='parked';
-  const marks=(unseen(e)?`<span class="mark new">${esc(newLabel(e))}</span>`:'')+(r.request?'<span class="mark req">Change request</span>':'')+(rendering(e.id)?'<span class="mark rnd">Re-render queued</span>':'');
+  const marks=(unseen(e)?`<span class="mark new">${esc(newLabel(e))}</span>`:'')+(r.request?'<span class="mark req">Change request</span>':'')+(rendering(e.id)?'<span class="mark rnd">Rendering</span>':'');
   const all=e.presets_all||[];
   const src=e.loop?`<label>Loop<span class="pick"><select data-k="loop">${opts(LOOPS,c.loop)}</select><button type="button" data-a="hear">Preview</button></span></label>`:`<label>MIDI<span class="pick"><select data-k="midi">${opts(MIDI,c.midi)}</select><button type="button" data-a="hear">Preview</button></span></label>`;
   const pre=all.length?[0,1,2,3].map(i=>`<label>Preset ${i+1}<select data-k="pre">${opts(all.map(([k,n])=>[k,n||('#'+k)]),c.presets[i])}</select></label>`).join(''):`<span class="meta">${e.sweep?'No presets on this device, the clip moves its controls instead.':'No preset list available.'}</span>`;
   const log=[...(r.log||[]),...(e.done||[]).map(d=>({t:d.t,by:'Claude',text:d.text}))].sort((a,b)=>b.t-a.t);
   return `<div class="hd"><b>${esc(e.name)}</b><span class="by">by ${esc(e.by)}</span>${marks}</div>
-  <div class="vid"><img src="${esc(e.poster||'')}" alt=""><button class="play" data-a="play">Play</button></div>
+  <div class="vid"><img src="${esc(e.poster||'')}" alt=""><button class="play" data-a="play">Play</button>${rboxHTML(e.id)}</div>
   <div class="meta">${esc(e.type)} . v${esc(e.v)} . ${esc(e.dur)} s</div>
   <div class="row">${appr?'<button data-a="unapprove">Back to in progress</button>':park?'<button data-a="unpark">Back to in progress</button>':'<button class="ok" data-a="approve">Approve</button><button data-a="park">Needs work</button>'}
     <a class="dl" href="https://drive.google.com/file/d/${esc(e.file)}/view" target="_blank" rel="noopener">Download</a></div>
@@ -106,7 +142,7 @@ function cardHTML(e){
   ${appr?'':`<details data-d="snd"><summary>Sound settings</summary><div class="fields">
     <label class="sw"><input type="checkbox" data-k="fx"${c.fx?' checked':''}> Reverb and delay</label>${src}${pre}
     <div class="row"><button data-a="render" disabled>Apply</button></div>
-    <span class="meta">The clip is re-rendered with these settings in the next run and replaces itself here.</span></div></details>`}
+    <span class="meta">Rendering starts right away and takes about 5 to 10 minutes. The clip stays here until the new version replaces it.</span></div></details>`}
   <details data-d="cap"><summary>Caption</summary><div class="fields"><textarea data-k="cap" rows="7">${esc(r.caption??e.caption)}</textarea>
     <div class="row"><button data-a="copy">Copy</button><button data-a="caption" disabled>Save</button></div></div></details>
   <details data-d="log"><summary>Log (${log.length})</summary><div class="log">${log.length?log.map(l=>`<div><small>${esc(l.by)} . ${esc(fmt(l.t))}</small><br>${esc(l.text)}</div>`).join(''):'<div><small>No entries yet.</small></div>'}</div></details>
@@ -155,7 +191,6 @@ async function hear(b){
     actx=actx||new AudioContext();if(actx.state!=='running')await actx.resume();
     if(!pcache[name]){const d=await call('getPreview',name);const bin=atob(d),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
       const buf=await actx.decodeAudioData(u.buffer);
-      if(loop){for(let c=0;c<buf.numberOfChannels;c++){const x=buf.getChannelData(c),n=x.length,fo=Math.round(0.006*buf.sampleRate),fi=Math.round(0.0015*buf.sampleRate);for(let k=0;k<fo;k++)x[n-1-k]*=k/fo;for(let k=0;k<fi;k++)x[k]*=k/fi}}
       pcache[name]=buf}
     if(hearBtn!==b)return;
     asrc=actx.createBufferSource();asrc.buffer=pcache[name];asrc.loop=loop;asrc.connect(actx.destination);
@@ -181,6 +216,7 @@ async function doAct(el,type,payload){
       counts();
       return;
     }
+    if(type==='render'){PROG[id]={state:'queued'};clearTimeout(pollT);pollT=setTimeout(poll,5000)}
     paint(el,E(id));msg(el,'Saved');
   }catch(err){paint(el,E(id));msg(el,'Error: '+(err.message||err))}
 }
@@ -224,7 +260,7 @@ grid.addEventListener('click',async ev=>{
   }
 });
 
-call('getData').then(s=>{const d=JSON.parse(s);cat=d.catalog.clips;rev=d.review.clips||{};owner=!!d.owner;seenBase=d.seenBase||0;appUrl=d.url||'';list()}).catch(err=>{$('#grid').innerHTML='<p class="empty">Could not load data: '+esc(err.message||err)+'</p>'});
+call('getData').then(s=>{const d=JSON.parse(s);cat=d.catalog.clips;rev=d.review.clips||{};owner=!!d.owner;seenBase=d.seenBase||0;appUrl=d.url||'';PROG=d.progress||{};catU=d.catalog.updated||0;list();poll()}).catch(err=>{$('#grid').innerHTML='<p class="empty">Could not load data: '+esc(err.message||err)+'</p>'});
 }
 </script>
 </body>
