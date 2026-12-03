@@ -1,7 +1,7 @@
 """daily.py: neue oder geaenderte NXS-Plugins finden und rendern.
 
 1. a-plugins holen bzw. aktualisieren (../a-plugins oder $APLUGINS)
-2. Version jedes Plugins (Manifest "version") mit state.json vergleichen
+2. Neue Plugins (noch nicht in state.json) rendern; Versions-Updates bekannter Plugins nur melden
 3. Fuer neue Devices autoconf.py, dann rec4.py + cut4.py
 4. Ergebnis: review/clips.json aktualisiert, Videos und Poster in review/clips und review/posters,
    Liste der Neuzugaenge in out/new.json (fuer den Upload auf die Review-Seite)
@@ -90,8 +90,16 @@ def main():
     clips = json.load(open(os.path.join(REVIEW, 'clips.json')))
     byid = {c['id']: c for c in clips}
     P = plugins()
-    todo = [d for d in P if state.get(d, {}).get('version') != P[d]['version']]
-    todo.sort(key=lambda d: (d in state, d))          # neue zuerst, dann geaenderte
+    # Nur neue Plugins werden automatisch gerendert. Updates bekannter Plugins nur melden (out/new.json "updates"),
+    # neu gerendert wird ein Update nur auf Wunsch (Apply auf der Seite, FORCE).
+    todo = [d for d in P if not state.get(d, {}).get('version')]
+    todo.sort()
+    updates = []
+    for d in P:
+        st = state.get(d, {})
+        if st.get('version') and st['version'] != P[d]['version'] and st.get('seen_update') != P[d]['version']:
+            updates.append({'id': d, 'from': st['version'], 'to': P[d]['version']})
+            state[d] = {**st, 'seen_update': P[d]['version']}
     # Instrumente und Effekte ausgewogen: immer aus der Gruppe nehmen, die bisher weniger Clips hat
     isfx = lambda d: P[d]['kind'] == 'vst_effect'
     have = [sum(1 for d in state if d in P and state[d].get('version') and isfx(d) == f) for f in (False, True)]
@@ -165,8 +173,8 @@ def main():
     json.dump(clips, open(os.path.join(REVIEW, 'clips.json'), 'w'), indent=1, ensure_ascii=False)
     json.dump(state, open(STATE, 'w'), indent=1, sort_keys=True)
     subprocess.run(['python3', 'merge_presets.py'], cwd=ROOT)
-    json.dump({'aplugins': head, 'results': new, 'skipped_failed': skipped,
-               'left': max(0, len([d for d in P if state.get(d, {}).get('version') != P[d]['version']]) - len(skipped))},
+    json.dump({'aplugins': head, 'results': new, 'skipped_failed': skipped, 'updates': updates,
+               'left': max(0, len([d for d in P if not state.get(d, {}).get('version')]) - len(skipped))},
               open(os.path.join(ROOT, 'out', 'new.json'), 'w'), indent=1)
     print(json.dumps(new, indent=1))
 
