@@ -35,7 +35,7 @@ if DEV:
     C = json.load(open(os.path.join(ROOT, 'devices.json'))).get(DEV, {})
     typ = json.load(open(os.path.join(ROOT, 'info.json'))).get(DEV, {}).get('type', '').lower()
     if 'loop' in C:
-        bpm, rev, dly = (126 if str(C['loop']).startswith('vp') else 119.15), 0.15, 0.11
+        bpm, rev, dly = (126 if str(C['loop']).startswith(('vp', 'own')) else 119.15), 0.15, 0.11
     if C.get('midi') in ('drums', 'kick') or any(w in typ for w in ('drum', 'beat', 'kick', 'rhythm box', 'percussion')):
         rev = dly = 0
     if 'reverb' in typ: rev = 0

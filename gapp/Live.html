@@ -44,7 +44,7 @@ select{width:100%;background:var(--bg2);border:1px solid var(--line);min-height:
   <div class="ctl" id="ctl" hidden></div>
   <div id="host"></div>
 </main>
-<div class="ver">v2.7</div>
+<div class="ver">v2.8</div>
 <script>
 {
 const ID = <?!= JSON.stringify(id) ?>;
@@ -73,16 +73,18 @@ if(window.AudioWorklet){const oadd=AudioWorklet.prototype.addModule;AudioWorklet
   const s=String(u);if(!s.startsWith(FAKE))return oadd.call(this,u,o);
   const r=await window.fetch(s);return oadd.call(this,URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:'application/javascript'})),o)}}
 
-let L,N,clip,rev,P=null,playing=false,timer=null,src=null,held=new Map(),section=-1,stemCache={};
+let UP=[],L,N,clip,rev,P=null,playing=false,timer=null,src=null,held=new Map(),section=-1,stemCache={};
 
 function opts(list,sel){return list.map(([v,l])=>`<option value="${esc(v)}"${String(v)===String(sel)?' selected':''}>${esc(l)}</option>`).join('')}
 function current(){
   const r=rev&&rev.render&&clip&&rev.render.t>(clip.rendered_t||0)?rev.render:{};
-  return{fx:r.fx??(clip?clip.fx!==false:true),midi:r.midi??(clip&&clip.midi)??(L.drums?'drums':'keys'),loop:r.loop??(clip&&clip.loop)??'vp_2',presets:r.presets??(clip&&clip.presets_picked)??L.names.slice(0,4).map(x=>x[0])};
+  const ow=v=>String(v||'').startsWith('own_')?'own:'+String(v).slice(4):v;
+  return{fx:r.fx??(clip?clip.fx!==false:true),midi:r.midi??ow(clip&&clip.midi)??(L.drums?'drums':'keys'),loop:r.loop??ow(clip&&clip.loop)??'vp_2',presets:r.presets??(clip&&clip.presets_picked)??L.names.slice(0,4).map(x=>x[0])};
 }
 function controls(){
   const c=current(),names=L.names.map(([k,n])=>[k,n||('#'+k)]);
-  const srcSel=L.loop?`<label>Loop<select id="src">${opts(LOOPS,c.loop)}</select></label>`:`<label>MIDI<select id="src">${opts(MIDI,c.midi)}</select></label>`;
+  const ownOf=k=>UP.filter(u=>u.kind===k).map(u=>['own:'+u.fid,'Own: '+u.name]);
+  const srcSel=L.loop?`<label>Loop<select id="src">${opts(LOOPS.concat(ownOf('sample')),c.loop)}</select></label>`:`<label>MIDI<select id="src">${opts(MIDI.concat(ownOf('midi')),c.midi)}</select></label>`;
   const pre=names.length?[0,1,2,3].map(i=>`<label>Preset ${i+1} (bars ${i*2+1} to ${i*2+2})<select class="pre">${opts(names,c.presets[i])}</select></label>`).join(''):'<span class="sec">This device has no presets.</span>';
   $('#ctl').innerHTML=`${srcSel}${pre}<label class="sw"><input type="checkbox" id="fx"${c.fx?' checked':''}> Reverb and delay (added in the render)</label>
     <div class="sec" id="sec">Press Play. The first start loads the sound, this takes a few seconds.</div>
@@ -91,6 +93,28 @@ function controls(){
   $('#play').onclick=()=>playing?stop():start();
   $('#apply').onclick=apply;
   $('#src').onchange=()=>{if(playing){stop();start()}};
+}
+
+// Eigene MIDI-Files: Standard-MIDI (Typ 0/1) lesen, leere Takte vorn entfernen, auf ganze Takte runden
+const ownMidi={};
+function parseMidi(u){
+  let p=0;const rd=n=>{let v=0;for(let i=0;i<n;i++)v=v*256+u[p++];return v};
+  const vlq=()=>{let v=0,b;do{b=u[p++];v=v*128+(b&127)}while(b&128);return v};
+  if(rd(4)!==0x4d546864)throw new Error('not a MIDI file');const hl=rd(4);rd(2);const nt=rd(2),div=rd(2);p=8+hl;
+  const notes=[];
+  for(let t=0;t<nt&&p<u.length;t++){
+    if(rd(4)!==0x4d54726b)break;const len=rd(4),end=p+len;let tick=0,run=0;const open={};
+    while(p<end){tick+=vlq();let st=u[p];if(st&128){p++;run=st}else st=run;
+      const ty=st&0xf0;
+      if(st===0xff){p++;const l=vlq();p+=l}else if(st===0xf0||st===0xf7){const l=vlq();p+=l}
+      else if(ty===0x90||ty===0x80){const n=u[p++],v=u[p++];
+        if(ty===0x90&&v>0)open[n]=[tick,v];else if(open[n]){const[s,vv]=open[n];notes.push([s/div,n,(tick-s)/div,vv]);delete open[n]}}
+      else if(ty===0xc0||ty===0xd0)p+=1;else p+=2}
+    p=end}
+  if(!notes.length)throw new Error('no notes in MIDI file');
+  const off=Math.floor(Math.min(...notes.map(n=>n[0]))/4)*4;
+  const ns=notes.map(n=>[n[0]-off,n[1],n[2],n[3]]);
+  return{notes:ns,beats:Math.max(4,Math.ceil(Math.max(...ns.map(n=>n[0]+n[2]))/4)*4)};
 }
 
 function presetFor(i){const s=[...document.querySelectorAll('.pre')];if(!s.length)return null;const el=s[i%s.length];return{k:el.value,name:el.options[el.selectedIndex].text}}
@@ -109,14 +133,15 @@ async function start(){
   const beat=60/N.bpm,secBeats=N.every*4;
   if(L.loop){
     const stem=$('#src').value;
-    if(!stemCache[stem]){$('#sec').textContent='Loading stem ...';const buf=await P.ctx.decodeAudioData(b64(await call('getPreview','loop_'+stem+'.flac')).buffer);
+    if(!stemCache[stem]){$('#sec').textContent='Loading stem ...';const raw=stem.startsWith('own:')?await call('getOwn',stem.slice(4)):await call('getPreview','loop_'+stem+'.flac');const buf=await P.ctx.decodeAudioData(b64(raw).buffer);
       stemCache[stem]=buf}
     if(!playing)return;
     if(!window.__lg){window.__lg=P.ctx.createGain();window.__lg.gain.value=0.55;window.__lg.connect(P.device.node)}
-    src=P.ctx.createBufferSource();src.buffer=stemCache[stem];src.loop=true;src.loopStart=0;src.loopEnd=Math.min(stemCache[stem].duration,N.loopLen);src.connect(window.__lg);src.start();
+    src=P.ctx.createBufferSource();src.buffer=stemCache[stem];src.loop=true;src.loopStart=0;src.loopEnd=stem.startsWith('own:')?stemCache[stem].duration:Math.min(stemCache[stem].duration,N.loopLen);src.connect(window.__lg);src.start();
   }
-  const secLen=L.loop?N.loopLen/2:secBeats*beat;
-  const kind=L.loop?null:N.kinds[$('#src').value];
+  const secLen=L.loop?($('#src').value.startsWith('own:')?2*240/126:N.loopLen/2):secBeats*beat;
+  let kind=null;
+  if(!L.loop){const v=$('#src').value;if(v.startsWith('own:')){if(!ownMidi[v]){$('#sec').textContent='Loading MIDI ...';ownMidi[v]=parseMidi(b64(await call('getOwn',v.slice(4))))}kind=ownMidi[v]}else kind=N.kinds[v];if(!playing)return}
   const t0=performance.now();
   const tick=()=>{
     if(!playing)return;
@@ -139,7 +164,7 @@ function stop(){playing=false;clearTimeout(timer);if(P)releaseAll();if(src){try{
 
 async function apply(){
   const p={fx:$('#fx').checked};
-  if(L.loop)p.loop=$('#src').value;else p.midi=$('#src').value;
+  const so=$('#src');if(L.loop){p.loop=so.value;p.loopName=so.options[so.selectedIndex].text}else{p.midi=so.value;p.midiName=so.options[so.selectedIndex].text}
   const ps=[...document.querySelectorAll('.pre')];
   if(ps.length){p.presets=ps.map(x=>Number(x.value));p.presetNames=ps.map(x=>x.options[x.selectedIndex].text)}
   $('#apply').disabled=true;
@@ -150,7 +175,7 @@ async function apply(){
 
 async function boot(){
   try{
-    const d=JSON.parse(await call('getLive',ID));L=d.live;N=d.notes;clip=d.clip;rev=d.review;
+    const d=JSON.parse(await call('getLive',ID));L=d.live;N=d.notes;clip=d.clip;rev=d.review;UP=d.uploads||[];
     $('#title').innerHTML=esc(clip?clip.name:ID)+' <span>live preview</span>';
     const css=document.createElement('style');css.textContent=new TextDecoder().decode(b64(await call('getAsset','play/player.css')));document.head.appendChild(css);
     const sec=document.createElement('section');sec.className='player';sec.id='play';

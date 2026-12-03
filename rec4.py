@@ -44,7 +44,7 @@ def load_midi(kind):
                 pat.append((b * 4 + q, 0.4, 36, 115))
             if b % 2: pat.append((b * 4 + 3.5, 0.3, 36, 90))
         return pat, 16
-    path, tr = MIDIS[kind]
+    path, tr = (os.path.join(ROOT, 'midi', kind + '.mid'), 0) if kind.startswith('own_') else MIDIS[kind]   # own_*: von der Seite hochgeladen
     m = mido.MidiFile(path)
     notes, open_ = [], {}
     for track in m.tracks:
@@ -70,8 +70,11 @@ if LOOP == 'vp_2' and not C.get('fixed_loop'):
     print('loop', LOOP)
 if LOOP:
     LOOPLEN = 7.619048 if LOOP.startswith('vp') else 8.057324   # vp_*: Valley Pilgrim, 4 Takte bei 126 BPM
-    DUR = 2 * LOOPLEN
-    BAR = LOOPLEN / 4
+    if LOOP.startswith('own_'):   # eigenes Sample von der Seite: Laenge aus der Datei, Clip 8 Takte bei 126 BPM
+        import wave
+        w = wave.open(os.path.join(ROOT, 'loops', LOOP + '.wav')); LOOPLEN = w.getnframes() / w.getframerate()
+    DUR = 2 * LOOPLEN if not LOOP.startswith('own_') else 8 * 240 / 126
+    BAR = LOOPLEN / 4 if not LOOP.startswith('own_') else 240 / 126
     notes, lb = [], 16
 else:
     import zlib
@@ -96,7 +99,7 @@ async ([seq, end, loop, loff]) => {
   const P = window.__aPluginsPlayer; const ctx = P.ctx; const R = P.router;
   let lsrc = null;
   if (loop) {
-    const buf = await ctx.decodeAudioData(await (await fetch('../media/loops/' + loop + (loop.startsWith('vp') ? '.wav' : '.m4a'))).arrayBuffer());
+    const buf = await ctx.decodeAudioData(await (await fetch('../media/loops/' + loop + (/^(vp|own)/.test(loop) ? '.wav' : '.m4a'))).arrayBuffer());
     window.__loopBuf = buf;
     lsrc = ctx.createBufferSource(); lsrc.buffer = buf; lsrc.loop = true;
     if (!window.__lg) { window.__lg = ctx.createGain(); window.__lg.gain.value = 0.55; window.__lg.connect(P.device.node); }
@@ -577,7 +580,7 @@ async def main():
             await step(pg, 0); await pg.wait_for_timeout(500)
         if LOOP:
             await pg.evaluate('''async (loop)=>{const P=window.__aPluginsPlayer;const ctx=P.ctx;
-              window.__loopBuf=await ctx.decodeAudioData(await (await fetch('../media/loops/'+loop+(loop.startsWith('vp')?'.wav':'.m4a'))).arrayBuffer());
+              window.__loopBuf=await ctx.decodeAudioData(await (await fetch('../media/loops/'+loop+(/^(vp|own)/.test(loop)?'.wav':'.m4a'))).arrayBuffer());
               window.__g=ctx.createGain();window.__g.gain.value=0.55;window.__g.connect(P.device.node);
               window.__play=(t)=>{if(window.__src){window.__src.stop();window.__src.disconnect();}
                 const s=ctx.createBufferSource();s.buffer=window.__loopBuf;s.loop=true;s.connect(window.__g);

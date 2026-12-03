@@ -30,6 +30,28 @@ class Redirect(urllib.request.HTTPRedirectHandler):
 urllib.request.install_opener(urllib.request.build_opener(Redirect))
 
 
+def fetch_own(review):
+    """Eigene MIDI-Files und Samples aus offenen Render-Wuenschen holen (midi/own_<id>.mid, loops/own_<id>.wav)."""
+    for c in review.get('clips', {}).values():
+        rd = c.get('render') or {}
+        for key, folder, ext in (('midi', 'midi', '.mid'), ('loop', 'loops', '.wav')):
+            v = str(rd.get(key) or '')
+            if not v.startswith('own:'):
+                continue
+            dst = os.path.join(ROOT, folder, 'own_' + v[4:] + ext)
+            if os.path.exists(dst):
+                continue
+            raw = base64.b64decode(hook('file', fid=v[4:])['b64'])
+            if ext == '.mid':
+                open(dst, 'wb').write(raw)
+            else:
+                tmp = dst + '.src'
+                open(tmp, 'wb').write(raw)
+                subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-ar', '48000', '-ac', '2', '-c:a', 'pcm_s16le', dst], check=True)
+                os.remove(tmp)
+            print('eigene Datei', dst, flush=True)
+
+
 def run(*cmd, **kw):
     print('+', ' '.join(cmd), flush=True)
     return subprocess.run(cmd, cwd=ROOT, check=True, text=True, capture_output=True, **kw).stdout
@@ -39,6 +61,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     review = hook('review')['review']
     json.dump(review, open('/tmp/review.json', 'w'))
+    fetch_own(review)
     force = run('python3', 'drive_sync.py', 'prep', '/tmp/review.json', 'gapp/nxs-catalog.json').strip()
     if not force:
         print('Nichts zu rendern'); return

@@ -13,8 +13,9 @@ for d, r in R.items():
     if d not in D: continue
     C = D[d]
     if 'fx' in r: C['space'] = bool(r['fx'])
-    if r.get('midi') and 'loop' not in C: C['midi'] = r['midi']; C['fixed_midi'] = True
-    if r.get('loop') and 'loop' in C: C['loop'] = r['loop']; C['fixed_loop'] = True
+    own = lambda v: 'own_' + v[4:] if str(v).startswith('own:') else v   # eigene Datei von der Seite (own:<Drive-ID>)
+    if r.get('midi') and 'loop' not in C: C['midi'] = own(r['midi']); C['fixed_midi'] = True
+    if r.get('loop') and 'loop' in C: C['loop'] = own(r['loop']); C['fixed_loop'] = True
     if r.get('presets'): C['presets'] = [int(k) for k in r['presets']]
 json.dump(D, open(P, 'w'), indent=1, ensure_ascii=False)
 print(','.join(d for d in R if d in D))

@@ -49,6 +49,7 @@ details{border:1px solid var(--line);padding:0 10px}
 details[open]{padding-bottom:10px}
 summary{cursor:pointer;min-height:38px;display:flex;align-items:center;font-size:14px}
 .fields{display:flex;flex-direction:column;gap:8px}
+.upl{display:flex;flex-direction:column;gap:4px;grid-column:1/-1}.upbtn{display:inline-flex;align-items:center;align-self:flex-start;min-height:40px;padding:0 14px;border:1px dashed var(--dim);border-radius:2px;cursor:pointer;font-size:14px;color:var(--ink)!important}.upbtn input{display:none}.upbtn:hover{border-color:var(--cy)}
 .pick{display:flex;gap:6px;align-items:stretch}.pick select{flex:1}.pick button{flex:none}
 .fields label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--dim)}
 .sw{flex-direction:row!important;align-items:center;gap:8px!important;color:var(--ink)!important;font-size:14px!important}
@@ -70,7 +71,7 @@ summary{cursor:pointer;min-height:38px;display:flex;align-items:center;font-size
   <button class="tab" id="t-appr" aria-pressed="false">Approved</button>
 </header>
 <main><div class="grid" id="grid"><p class="load">Loading clips ...</p></div></main>
-<div class="ver">v2.7</div>
+<div class="ver">v2.8</div>
 <script>
 {
 const MIDI=[['keys','Keys (Synthetic Tremolo)'],['lead','Lead (Eighty Vibes)'],['arp','Arp (Cased)'],['calling','Synth (Calling)'],['salvation','Pluck (Salvation)'],['within','Synth (Within)'],['bass','Bass (Renegade)'],['organ','Organ (Lofi Vinyl)'],['drums','Drum pattern'],['kick','Kick pattern']];
@@ -118,7 +119,12 @@ async function poll(){
 }
 const unseen=e=>(e.rendered_t||0)>(R(e.id).seen_t||seenBase);
 const newLabel=e=>{const d=e.done||[],l=d[d.length-1];return l&&/^(New|Neu),/.test(l.text)?'New':'Updated, v'+e.v};
-const cur=e=>{const r=R(e.id).render;const p=(r&&rendering(e.id))?r:{};return{fx:p.fx??(e.fx!==false),midi:p.midi??e.midi,loop:p.loop??e.loop,presets:p.presets??e.presets_picked??[]}};
+const own=v=>String(v||'').startsWith('own_')?'own:'+String(v).slice(4):v;
+const cur=e=>{const r=R(e.id).render;const p=(r&&rendering(e.id))?r:{};return{fx:p.fx??(e.fx!==false),midi:p.midi??own(e.midi),loop:p.loop??own(e.loop),presets:p.presets??e.presets_picked??[]}};
+let UPLOADS=[];
+const midiList=()=>MIDI.concat(UPLOADS.filter(u=>u.kind==='midi').map(u=>['own:'+u.fid,'Own: '+u.name]));
+const loopList=()=>LOOPS.concat(UPLOADS.filter(u=>u.kind==='sample').map(u=>['own:'+u.fid,'Own: '+u.name]));
+const UPHINT={midi:'Own MIDI file (.mid): any tempo, it plays at clip tempo.',sample:'Own sample (WAV, MP3 or AIFF): 126 BPM and a whole number of bars, for example 4 or 8.',rights:'Only upload material we are allowed to use in public videos.'};
 
 function call(fn,...a){return new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a))}
 
@@ -128,7 +134,9 @@ function cardHTML(e){
   const r=R(e.id),c=cur(e),appr=r.status==='approved',park=r.status==='parked';
   const marks=(unseen(e)?`<span class="mark new">${esc(newLabel(e))}</span>`:'')+(r.request?'<span class="mark req">Change request</span>':'')+(rendering(e.id)?'<span class="mark rnd">Rendering</span>':'');
   const all=e.presets_all||[];
-  const src=e.loop?`<label>Loop<span class="pick"><select data-k="loop">${opts(LOOPS,c.loop)}</select><button type="button" data-a="hear">Preview</button></span></label>`:`<label>MIDI<span class="pick"><select data-k="midi">${opts(MIDI,c.midi)}</select><button type="button" data-a="hear">Preview</button></span></label>`;
+  const kind=e.loop?'sample':'midi';
+  const up=`<div class="upl"><label class="upbtn">Upload own ${e.loop?'sample':'MIDI file'}<input type="file" data-u="${kind}" accept="${e.loop?'.wav,.mp3,.aif,.aiff,audio/*':'.mid,.midi'}"></label><span class="meta">${esc(UPHINT[kind])} ${esc(UPHINT.rights)}</span></div>`;
+  const src=(e.loop?`<label>Loop<span class="pick"><select data-k="loop">${opts(loopList(),c.loop)}</select><button type="button" data-a="hear">Preview</button></span></label>`:`<label>MIDI<span class="pick"><select data-k="midi">${opts(midiList(),c.midi)}</select><button type="button" data-a="hear">Preview</button></span></label>`)+up;
   const pre=all.length?[0,1,2,3].map(i=>`<label>Preset ${i+1}<select data-k="pre">${opts(all.map(([k,n])=>[k,n||('#'+k)]),c.presets[i])}</select></label>`).join(''):`<span class="meta">${e.sweep?'No presets on this device, the clip moves its controls instead.':'No preset list available.'}</span>`;
   const log=[...(r.log||[]),...(e.done||[]).map(d=>({t:d.t,by:'Claude',text:d.text}))].sort((a,b)=>b.t-a.t);
   return `<div class="hd"><b>${esc(e.name)}</b><span class="by">by ${esc(e.by)}</span>${marks}</div>
@@ -149,7 +157,7 @@ function cardHTML(e){
   <div class="msg"></div>`;
 }
 
-function snapshot(el){const s={};el.querySelectorAll('select,input').forEach((x,i)=>s[i]=x.type==='checkbox'?x.checked:x.value);return JSON.stringify(s)}
+function snapshot(el){const s={};el.querySelectorAll('select,input:not([type=file])').forEach((x,i)=>s[i]=x.type==='checkbox'?x.checked:x.value);return JSON.stringify(s)}
 
 function paint(el,e){
   if(hearBtn&&el.contains(hearBtn))stopHear();
@@ -184,12 +192,14 @@ function stopHear(){if(asrc){try{asrc.stop()}catch(e){}asrc.disconnect();asrc=nu
 async function hear(b){
   if(hearBtn===b){stopHear();return}
   stopHear();
-  const sel=b.parentNode.querySelector('select'),loop=sel.dataset.k==='loop',name=loop?'loop_'+sel.value+'.flac':'midi_'+sel.value+'.m4a';
+  const sel=b.parentNode.querySelector('select'),loop=sel.dataset.k==='loop',isOwn=sel.value.startsWith('own:');
+  if(isOwn&&!loop){msg(b.closest('.card'),'Own MIDI files can be heard in the Live preview.');return}
+  const name=isOwn?sel.value:loop?'loop_'+sel.value+'.flac':'midi_'+sel.value+'.m4a';
   document.querySelectorAll('video').forEach(x=>x.pause());
   b.textContent='Loading ...';hearBtn=b;
   try{
     actx=actx||new AudioContext();if(actx.state!=='running')await actx.resume();
-    if(!pcache[name]){const d=await call('getPreview',name);const bin=atob(d),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    if(!pcache[name]){const d=isOwn?await call('getOwn',name.slice(4)):await call('getPreview',name);const bin=atob(d),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
       const buf=await actx.decodeAudioData(u.buffer);
       pcache[name]=buf}
     if(hearBtn!==b)return;
@@ -230,7 +240,29 @@ grid.addEventListener('input',ev=>{
   if((k==='midi'||k==='loop')&&hearBtn&&el.contains(hearBtn))stopHear();
   if(k==='fx'||k==='midi'||k==='loop'||k==='pre'){const b=el.querySelector('[data-a=render]');if(b)b.disabled=snapshot(el)===el.dataset.base}
 });
-grid.addEventListener('change',ev=>{if(ev.target.matches('select,input'))ev.target.dispatchEvent(new Event('input',{bubbles:true}))});
+grid.addEventListener('change',ev=>{
+  if(ev.target.matches('input[type=file]'))return uploadOwn(ev.target);
+  if(ev.target.matches('select,input'))ev.target.dispatchEvent(new Event('input',{bubbles:true}))});
+async function uploadOwn(inp){
+  const el=inp.closest('.card'),f=inp.files[0],kind=inp.dataset.u;if(!f)return;
+  if(f.size>20e6){msg(el,'File too large (max 20 MB)');inp.value='';return}
+  const buf=await f.arrayBuffer();let warn='';
+  if(kind==='sample'){
+    try{actx=actx||new AudioContext();const a=await actx.decodeAudioData(buf.slice(0));const bars=a.duration/(240/126);
+      if(Math.abs(bars-Math.round(bars))>0.05||Math.round(bars)<1)warn=` Warning: ${a.duration.toFixed(2)} s is ${bars.toFixed(2)} bars at 126 BPM, the loop will stumble.`}
+    catch(err){msg(el,'This audio file cannot be read');inp.value='';return}
+  }else if(!/^MThd/.test(String.fromCharCode(...new Uint8Array(buf.slice(0,4))))){msg(el,'This is not a MIDI file');inp.value='';return}
+  const u8=new Uint8Array(buf);let bin='';for(let i=0;i<u8.length;i+=0x8000)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));
+  msg(el,'Uploading ...');
+  try{
+    UPLOADS=JSON.parse(await call('uploadOwn',kind,f.name,btoa(bin)));
+    const id=el.dataset.id,nu=UPLOADS[UPLOADS.length-1];
+    document.querySelectorAll('article.card').forEach(c=>{const e=E(c.dataset.id);if(e){const sel=c.querySelector(e.loop?'[data-k=loop]':'[data-k=midi]');if(sel&&((e.loop?'sample':'midi')===kind)){const v=sel.value;sel.innerHTML=opts(e.loop?loopList():midiList(),v)}}});
+    const sel=el.querySelector(kind==='sample'?'[data-k=loop]':'[data-k=midi]');sel.value='own:'+nu.fid;sel.dispatchEvent(new Event('input',{bubbles:true}));
+    msg(el,'Uploaded. Selected it, now click Apply.'+warn);
+  }catch(err){msg(el,'Upload failed: '+(err.message||err))}
+  inp.value='';
+}
 grid.addEventListener('click',async ev=>{
   const b=ev.target.closest('button');if(!b)return;
   const el=b.closest('.card');if(!el)return;
@@ -253,14 +285,14 @@ grid.addEventListener('click',async ev=>{
   if(a==='copy'){try{await navigator.clipboard.writeText(el.querySelector('[data-k=cap]').value);msg(el,'Caption copied')}catch(err){const t=el.querySelector('[data-k=cap]');t.select();msg(el,'Press Ctrl+C to copy')}return}
   if(a==='render'){
     const p={fx:el.querySelector('[data-k=fx]').checked};
-    const m=el.querySelector('[data-k=midi]'),l=el.querySelector('[data-k=loop]');if(m)p.midi=m.value;if(l)p.loop=l.value;
+    const m=el.querySelector('[data-k=midi]'),l=el.querySelector('[data-k=loop]');if(m){p.midi=m.value;p.midiName=m.options[m.selectedIndex].text}if(l){p.loop=l.value;p.loopName=l.options[l.selectedIndex].text}
     const ps=[...el.querySelectorAll('[data-k=pre]')];
     if(ps.length){p.presets=ps.map(x=>Number(x.value));p.presetNames=ps.map(x=>x.options[x.selectedIndex].text)}
     return doAct(el,'render',p);
   }
 });
 
-call('getData').then(s=>{const d=JSON.parse(s);cat=d.catalog.clips;rev=d.review.clips||{};owner=!!d.owner;seenBase=d.seenBase||0;appUrl=d.url||'';PROG=d.progress||{};catU=d.catalog.updated||0;list();poll()}).catch(err=>{$('#grid').innerHTML='<p class="empty">Could not load data: '+esc(err.message||err)+'</p>'});
+call('getData').then(s=>{const d=JSON.parse(s);cat=d.catalog.clips;rev=d.review.clips||{};owner=!!d.owner;seenBase=d.seenBase||0;appUrl=d.url||'';PROG=d.progress||{};catU=d.catalog.updated||0;UPLOADS=d.uploads||[];list();poll()}).catch(err=>{$('#grid').innerHTML='<p class="empty">Could not load data: '+esc(err.message||err)+'</p>'});
 }
 </script>
 </body>

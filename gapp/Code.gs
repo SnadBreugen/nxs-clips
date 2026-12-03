@@ -1,4 +1,4 @@
-// NXS clip review, Google Workspace Web-App (v2.7)
+// NXS clip review, Google Workspace Web-App (v2.8)
 // Sofort-Render: "Apply" startet die GitHub Action render.yml im Repo nxs-clips. Die Action meldet sich ueber doPost zurueck
 // (zweite Bereitstellung "Anyone", geschuetzt mit HOOK_SECRET). GitHub-Schluessel: Script-Eigenschaft GH_TOKEN.
 // Daten: nxs-catalog.json (schreibt die Render-Pipeline), nxs-review.json (schreibt nur diese Seite)
@@ -11,6 +11,7 @@ const APPR = '10Ey_HKYQxC3mLfsO6nEfXFr_iFF906dS';
 const REVIEW = '1nfckXZKuraF-SB68liU0F7NK9yr1AK7A';
 const PREV = '1c66mw6B4ivK2-4-S4_Cxal88cMAsxkAM'; // Vorhoer-Dateien fuer Stems und MIDI (im Ordner NXS Werkstatt (intern))
 const LIVE = '1yeWpkYmyQBLMzNc-hNCKMhcJox5ZjZSl'; // Dateien fuer die Live-Vorschau (Player, Devices, Noten, Presets)
+const UPLOADS = '1d0o2NRU_xOnC89k36_YdwIsHGTscpYMU'; // eigene MIDI-Files und Samples (im Ordner NXS Werkstatt (intern))
 const HOOK_SECRET = '2BpEFu-K3CcNboZ6OMRVbBX2LrZtgnQB';
 const GH_REPO = 'SnadBreugen/nxs-clips';
 const SEEN_BASE = 1796200000000; // alles, was vor v2.1 gerendert wurde, gilt als gesehen
@@ -66,7 +67,7 @@ function owner_() {
 }
 
 function getData() {
-  return JSON.stringify({ catalog: catalog_(), review: review_(), me: who_(), owner: owner_(), seenBase: SEEN_BASE, url: ScriptApp.getService().getUrl(), progress: progress_() });
+  return JSON.stringify({ catalog: catalog_(), review: review_(), me: who_(), owner: owner_(), seenBase: SEEN_BASE, url: ScriptApp.getService().getUrl(), progress: progress_(), uploads: review_().uploads || [] });
 }
 
 function getVideo(fileId) {
@@ -92,7 +93,7 @@ function getLive(id) {
   const cat = catalog_(), r = review_();
   const clip = cat.clips.find(x => x.id === id) || null;
   if (clip) delete clip.poster;
-  return JSON.stringify({ live, notes, clip, review: r.clips[id] || null });
+  return JSON.stringify({ live, notes, clip, review: r.clips[id] || null, uploads: r.uploads || [] });
 }
 
 function getPreview(name) {
@@ -100,6 +101,28 @@ function getPreview(name) {
   const it = DriveApp.getFolderById(PREV).getFilesByName(name);
   if (!it.hasNext()) throw new Error('Vorhoer-Datei fehlt: ' + name);
   return Utilities.base64Encode(it.next().getBlob().getBytes());
+}
+
+// Eigene Dateien: kind 'midi' oder 'sample'; stehen danach bei allen Clips in der Auswahl
+function uploadOwn(kind, name, b64) {
+  if (kind !== 'midi' && kind !== 'sample') throw new Error('Unknown kind');
+  const clean = String(name).replace(/[^A-Za-z0-9 ._()-]/g, '').slice(0, 80) || 'upload';
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const f = DriveApp.getFolderById(UPLOADS).createFile(Utilities.newBlob(Utilities.base64Decode(b64), kind === 'midi' ? 'audio/midi' : 'application/octet-stream', clean));
+    const r = review_();
+    r.uploads = r.uploads || [];
+    r.uploads.push({ fid: f.getId(), kind, name: clean.replace(/\.[^.]+$/, ''), by: who_(), t: Date.now() });
+    saveReview_(r);
+    return JSON.stringify(r.uploads);
+  } finally { lock.releaseLock(); }
+}
+
+function getOwn(fid) {
+  const f = DriveApp.getFileById(fid);
+  const p = f.getParents();
+  if (!p.hasNext() || p.next().getId() !== UPLOADS) throw new Error('Unknown file');
+  return Utilities.base64Encode(f.getBlob().getBytes());
 }
 
 function moveFile_(fileId, folderId) {
@@ -121,8 +144,8 @@ function captions_(cat, r) {
 
 function describe_(p) {
   const parts = [p.fx ? 'reverb and delay on' : 'reverb and delay off'];
-  if (p.midi) parts.push('MIDI ' + p.midi);
-  if (p.loop) parts.push('Loop ' + p.loop);
+  if (p.midi) parts.push('MIDI ' + (p.midiName || p.midi));
+  if (p.loop) parts.push('Loop ' + (p.loopName || p.loop));
   if (p.presetNames) parts.push('presets ' + p.presetNames.join(' / '));
   return parts.join(', ');
 }
@@ -205,6 +228,7 @@ function doPost(e) {
   if (!q || q.secret !== HOOK_SECRET) return out({ ok: false, error: 'forbidden' });
   try {
     if (q.action === 'review') return out({ ok: true, review: review_() });
+    if (q.action === 'file') return out({ ok: true, b64: getOwn(q.fid) });
     if (q.action === 'progress') {
       (q.ids || []).forEach(id => setProgress_(id, q.state ? { state: q.state, text: q.text || '', t: Date.now() } : null));
       return out({ ok: true });
