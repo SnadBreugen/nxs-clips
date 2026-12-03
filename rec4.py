@@ -1,4 +1,6 @@
 import asyncio, json, base64, sys, os, re, math, numpy as np, mido
+import time
+T_START = time.time()
 ROOT = os.path.dirname(os.path.abspath(__file__))
 APLUGINS = os.path.abspath(os.environ.get('APLUGINS', os.path.join(ROOT, '..', 'a-plugins')))
 APP = os.environ.get('APLUGINS_PORT', '8095')
@@ -520,6 +522,7 @@ async def main():
                     sh = 0
                     while top + sh > 55: sh -= 12
                     seg = [[st, n + sh, d, v] for st, n, d, v in seg]
+                print('aufnahme', i, round(time.time() - T_START, 1), 's', flush=True)
                 await pg.evaluate(REC_JS, [seg, (s1 - t0) + XF + (TAIL if i == len(bounds) - 2 and not LOOP else 0) * 0, LOOP, t0])
                 sr_ = await pg.evaluate("()=>window.__aPluginsPlayer.ctx.sampleRate")
                 au = await pg.evaluate("""()=>{const c=window.__rec.chunks;let n=0;for(const x of c)n+=x[0].length;
