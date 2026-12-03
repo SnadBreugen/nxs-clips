@@ -74,7 +74,7 @@ def render(dev, v):
     shutil.rmtree(take, ignore_errors=True)
     log = open(os.path.join(ROOT, 'T', dev + '.log'), 'w')
     for cmd in (['python3', 'rec4.py', dev, take], ['python3', 'cut4.py', dev, take, f'out/nxs_{dev}_v{v}']):
-        r = subprocess.run(['timeout', '600'] + cmd, cwd=ROOT, env=ENV, stdout=log, stderr=subprocess.STDOUT)
+        r = subprocess.run(['timeout', os.environ.get('RENDER_TIMEOUT', '600')] + cmd, cwd=ROOT, env=ENV, stdout=log, stderr=subprocess.STDOUT)
         if r.returncode:
             return False
     return os.path.exists(os.path.join(ROOT, 'out', f'nxs_{dev}_v{v}_hochkant.mp4'))

@@ -24,6 +24,8 @@ jobs:
         env:
           HOOK_URL: ${{ secrets.HOOK_URL }}
           HOOK_SECRET: ${{ secrets.HOOK_SECRET }}
+          PYTHONUNBUFFERED: '1'
+          RENDER_TIMEOUT: '1500'
         run: python3 ci_render.py
       - name: Save
         if: always()
