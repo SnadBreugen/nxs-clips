@@ -74,6 +74,10 @@ def main():
         ok = [x for x in new.get('results', []) if x.get('ok')]
         bad = [x for x in new.get('results', []) if not x.get('ok')]
         if bad:
+            for x in bad:
+                lp = os.path.join(ROOT, 'T', x['id'] + '.log')
+                if os.path.exists(lp):
+                    print('---- log', x['id'], '----\n' + open(lp, errors='replace').read()[-4000:], flush=True)
             hook('progress', ids=[x['id'] for x in bad], state='failed', text='; '.join(x.get('reason', '?')[:80] for x in bad))
         if not ok:
             return

@@ -18,6 +18,7 @@ jobs:
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
           pip install -q playwright mido numpy pillow scipy
+          python3 -m playwright install --with-deps chromium
       - name: Render
         env:
           HOOK_URL: ${{ secrets.HOOK_URL }}
