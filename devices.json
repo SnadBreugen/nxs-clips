@@ -266,7 +266,7 @@
   ]
  },
  "vocoder": {
-  "loop": "vp_1",
+  "loop": "vp_6",
   "next": [
    1161,
    197
@@ -282,7 +282,7 @@
   "presets": [
    1,
    2,
-   3,
+   14,
    4
   ]
  },
@@ -530,7 +530,9 @@
    852,
    640
   ],
-  "midi": "drums"
+  "midi": "drums",
+  "ilist": true,
+  "check": "preset-list"
  },
  "ducking": {
   "auto": true,
@@ -683,5 +685,107 @@
   ],
   "midi": "drums",
   "ilist": true
+ },
+ "brick-wall-limiter": {
+  "auto": true,
+  "stage": [
+   205,
+   140,
+   1030,
+   425
+  ],
+  "loop": "vp_2",
+  "next": [
+   999,
+   497
+  ]
+ },
+ "bassmaschine": {
+  "auto": true,
+  "stage": [
+   294,
+   79,
+   853,
+   640
+  ],
+  "midi": "bass",
+  "ilist": true,
+  "check": "preset-list"
+ },
+ "british-lead": {
+  "auto": true,
+  "stage": [
+   205,
+   140,
+   1030,
+   309
+  ],
+  "loop": "vp_2",
+  "next": [
+   1148,
+   174
+  ]
+ },
+ "boots-cats": {
+  "auto": true,
+  "stage": [
+   294,
+   79,
+   853,
+   640
+  ],
+  "midi": "drums",
+  "knob": [
+   989,
+   150
+  ],
+  "lo": 0.15,
+  "hi": 0.9,
+  "extra": [
+   [
+    2,
+    0.6546536707079771
+   ],
+   [
+    4,
+    0.45
+   ]
+  ]
+ },
+ "de-esser": {
+  "auto": true,
+  "stage": [
+   205,
+   140,
+   1030,
+   375
+  ],
+  "loop": "vp_2",
+  "next": [
+   477,
+   441
+  ]
+ },
+ "deceiver": {
+  "auto": true,
+  "stage": [
+   294,
+   140,
+   853,
+   640
+  ],
+  "loop": "vp_2",
+  "knob": [
+   418,
+   426
+  ],
+  "lo": 0.15,
+  "hi": 0.9,
+  "extra": [
+   [
+    2,
+    0.2
+   ]
+  ]
  }
 }

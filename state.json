@@ -23,9 +23,27 @@
   "v": 3,
   "version": "fe3022e7-e779-4b16-b22c-f1abcacf79ba"
  },
+ "bassmaschine": {
+  "failed": "97430a79-78e5-4cdb-9d2e-e37246ca09eb"
+ },
  "bd8": {
   "v": 3,
   "version": "da121ad3-1a33-4b64-a524-addf3424074e"
+ },
+ "boots-cats": {
+  "v": 1,
+  "version": "e6c4abd0-f2fa-43ec-8fee-b49b92f62e17"
+ },
+ "brachinski": {
+  "failed": "795f531c-f5b3-470b-b95d-b1c7b103adb9"
+ },
+ "brick-wall-limiter": {
+  "v": 1,
+  "version": "97ddd761-26fb-4db7-b2ed-35dc56d14897"
+ },
+ "british-lead": {
+  "v": 1,
+  "version": "6d9eb70f-1a9f-4f2d-8f1e-16bad14a3165"
  },
  "bside": {
   "v": 4,
@@ -42,6 +60,14 @@
  "cents": {
   "v": 4,
   "version": "278ef230-af45-4de2-af83-144a8ae8c6bf"
+ },
+ "de-esser": {
+  "v": 1,
+  "version": "230efdc3-9fb9-4c25-b007-60b3a6018cd7"
+ },
+ "deceiver": {
+  "v": 1,
+  "version": "d27fa27c-7682-4589-89c9-437d6d15488d"
  },
  "dome": {
   "v": 4,
@@ -112,7 +138,7 @@
   "version": "35c97d41-bc51-4524-ae5d-d98de63b8c0f"
  },
  "vocoder": {
-  "v": 3,
+  "v": 5,
   "version": "2329922a-5873-4775-8642-51760659b730"
  },
  "vollbruch": {

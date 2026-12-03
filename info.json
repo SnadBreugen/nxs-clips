@@ -277,5 +277,25 @@
   "name": "Vari-Mu",
   "type": "Tube compressor",
   "by": "olosch"
+ },
+ "brick-wall-limiter": {
+  "name": "Brick Wall Limiter",
+  "type": "Limiter",
+  "by": "olosch"
+ },
+ "british-lead": {
+  "name": "British Lead",
+  "type": "Guitar amp",
+  "by": "olosch"
+ },
+ "boots-cats": {
+  "name": "Boots & Cats Machine",
+  "type": "Drum machine",
+  "by": "joa"
+ },
+ "deceiver": {
+  "name": "Transient Deceiver",
+  "type": "Effect",
+  "by": "jovee"
  }
 }
