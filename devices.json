@@ -321,7 +321,7 @@
   ]
  },
  "tape-echo": {
-  "loop": "vp_2",
+  "loop": "vp_6",
   "next": [
    520,
    477
@@ -331,6 +331,14 @@
    140,
    1028,
    375
+  ],
+  "space": true,
+  "fixed_loop": true,
+  "presets": [
+   1,
+   2,
+   3,
+   4
   ]
  },
  "duckott": {
@@ -787,6 +795,114 @@
    [
     2,
     0.2
+   ]
+  ]
+ },
+ "brass-hybrid": {
+  "auto": true,
+  "stage": [
+   294,
+   79,
+   853,
+   640
+  ],
+  "midi": "keys",
+  "knob": [
+   726,
+   463
+  ],
+  "lo": 0.15,
+  "hi": 0.9,
+  "extra": [
+   [
+    2,
+    0.7604429138520268
+   ],
+   [
+    1,
+    0.25
+   ]
+  ]
+ },
+ "demulsion-modular-effect-rack": {
+  "auto": true,
+  "stage": [
+   205,
+   140,
+   1030,
+   634
+  ],
+  "loop": "vp_2",
+  "next": [
+   759,
+   182
+  ]
+ },
+ "drum-gate": {
+  "auto": true,
+  "stage": [
+   205,
+   140,
+   1030,
+   375
+  ],
+  "loop": "vp_2",
+  "next": [
+   477,
+   441
+  ]
+ },
+ "electric-guitar": {
+  "auto": true,
+  "stage": [
+   205,
+   79,
+   1030,
+   536
+  ],
+  "midi": "keys",
+  "next": [
+   889,
+   109
+  ]
+ },
+ "duckbloom": {
+  "auto": true,
+  "stage": [
+   275,
+   140,
+   890,
+   640
+  ],
+  "loop": "vp_2",
+  "next": [
+   982,
+   174
+  ]
+ },
+ "fk-lead": {
+  "auto": true,
+  "stage": [
+   294,
+   79,
+   851,
+   640
+  ],
+  "midi": "keys",
+  "knob": [
+   656,
+   395
+  ],
+  "lo": 0.15,
+  "hi": 0.9,
+  "extra": [
+   [
+    6,
+    0.35
+   ],
+   [
+    15,
+    0.75
    ]
   ]
  }

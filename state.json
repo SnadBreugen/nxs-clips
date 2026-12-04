@@ -37,6 +37,10 @@
  "brachinski": {
   "failed": "795f531c-f5b3-470b-b95d-b1c7b103adb9"
  },
+ "brass-hybrid": {
+  "v": 1,
+  "version": "3307690f-e5d7-468e-86ae-da9d54a152bd"
+ },
  "brick-wall-limiter": {
   "v": 1,
   "version": "97ddd761-26fb-4db7-b2ed-35dc56d14897"
@@ -61,6 +65,10 @@
   "v": 4,
   "version": "278ef230-af45-4de2-af83-144a8ae8c6bf"
  },
+ "colossus": {
+  "v": 1,
+  "version": "e57a5514-4cce-43b7-ab99-90af85fd5670"
+ },
  "de-esser": {
   "v": 1,
   "version": "230efdc3-9fb9-4c25-b007-60b3a6018cd7"
@@ -69,13 +77,33 @@
   "v": 1,
   "version": "d27fa27c-7682-4589-89c9-437d6d15488d"
  },
+ "demulsion-modular-effect-rack": {
+  "v": 1,
+  "version": "3b314a8c-ad42-4e4e-86dc-27b27f3d1dff"
+ },
  "dome": {
   "v": 4,
   "version": "dea31019-5527-49ab-88b3-83bf7b118a2d"
  },
+ "drum-gate": {
+  "v": 1,
+  "version": "fc18c618-76f3-4fd9-aabc-4d0f2e0847b1"
+ },
+ "duckbloom": {
+  "v": 1,
+  "version": "71a42063-b6ff-4252-b11c-e2903f65e2d3"
+ },
  "duckott": {
   "v": 4,
   "version": "502dddf4-d050-4409-8ff9-26184c7e0a09"
+ },
+ "electric-guitar": {
+  "v": 1,
+  "version": "90df9ce0-9756-480c-95cb-2927bffa20bf"
+ },
+ "fk-lead": {
+  "v": 1,
+  "version": "33361322-c000-4021-b161-2596fe7590b9"
  },
  "hum": {
   "v": 4,
@@ -130,7 +158,7 @@
   "version": "de3d4811-860f-47ba-9da1-86af2b8bb610"
  },
  "tape-echo": {
-  "v": 4,
+  "v": 5,
   "version": "ca885b1e-c052-4ab0-a358-d57a9e7d1ca2"
  },
  "teeth": {

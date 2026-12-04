@@ -297,5 +297,30 @@
   "name": "Transient Deceiver",
   "type": "Effect",
   "by": "jovee"
+ },
+ "brass-hybrid": {
+  "name": "Brass Hybrid",
+  "type": "Instrument",
+  "by": "imnotlilzee"
+ },
+ "drum-gate": {
+  "name": "Drum Gate",
+  "type": "Drum gate",
+  "by": "olosch"
+ },
+ "electric-guitar": {
+  "name": "Electric Guitar",
+  "type": "Electric guitar",
+  "by": "olosch"
+ },
+ "duckbloom": {
+  "name": "DUCKbloom",
+  "type": "Reverb and delay",
+  "by": "dquerg"
+ },
+ "fk-lead": {
+  "name": "FK Lead Synth",
+  "type": "Lead synth",
+  "by": "jayfk"
  }
 }

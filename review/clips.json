@@ -2296,12 +2296,12 @@
   "name": "Tape Echo",
   "type": "Tape echo",
   "by": "olosch",
-  "v": 4,
-  "file": "clips/tape-echo_v4.mp4",
+  "v": 5,
+  "file": "clips/tape-echo_v5.mp4",
   "poster": "posters/tape-echo.jpg",
   "dur": 15.2,
   "caption": "Tape Echo by olosch is now on Audiotool. A tape echo, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "pluck",
+  "loop": "vp_6",
   "sweep": false,
   "fx": true,
   "presets_all": [
@@ -2551,7 +2551,7 @@
   "poster": "posters/bside.jpg",
   "dur": 15.2,
   "caption": "B-SIDE by splact is now on Audiotool. A vinyl simulator, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_4",
+  "loop": "mix",
   "sweep": true,
   "fx": true,
   "presets_all": [],
@@ -3345,5 +3345,510 @@
   "presets_all": [],
   "presets_picked": [],
   "midi": null
+ },
+ {
+  "id": "brass-hybrid",
+  "name": "Brass Hybrid",
+  "type": "Instrument",
+  "by": "imnotlilzee",
+  "v": 1,
+  "file": "clips/brass-hybrid_v1.mp4",
+  "poster": "posters/brass-hybrid.jpg",
+  "dur": 15.3,
+  "caption": "Brass Hybrid by imnotlilzee is now on Audiotool. An instrument, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": true,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": "lead"
+ },
+ {
+  "id": "demulsion-modular-effect-rack",
+  "name": "DEMULSION RACK",
+  "type": "Granular rack",
+  "by": "sandburgen",
+  "v": 1,
+  "file": "clips/demulsion-modular-effect-rack_v1.mp4",
+  "poster": "posters/demulsion-modular-effect-rack.jpg",
+  "dur": 15.2,
+  "caption": "DEMULSION RACK by sandburgen is now on Audiotool. A granular rack, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_2",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "PRESET OCTAVE UP"
+   ],
+   [
+    2,
+    "PRESET FIFTH UP"
+   ],
+   [
+    3,
+    "PRESET SUB OCTAVE"
+   ],
+   [
+    4,
+    "PRESET DOUBLER"
+   ],
+   [
+    5,
+    "PRESET ARP"
+   ],
+   [
+    6,
+    "PRESET PAD"
+   ],
+   [
+    7,
+    "PRESET DUB ECHO"
+   ],
+   [
+    8,
+    "PRESET STUTTER"
+   ],
+   [
+    9,
+    "PRESET SUB ARP"
+   ],
+   [
+    10,
+    "PRESET FREEZE"
+   ],
+   [
+    11,
+    "PRESET GLITCH"
+   ],
+   [
+    12,
+    "PRESET DRONE"
+   ],
+   [
+    13,
+    "PRESET FEEDBACK ECHO"
+   ],
+   [
+    14,
+    "PRESET INIT"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   4,
+   8,
+   11
+  ],
+  "midi": null
+ },
+ {
+  "id": "colossus",
+  "name": "Colossus",
+  "type": "Analog polysynth",
+  "by": "olosch",
+  "v": 1,
+  "file": "clips/colossus_v1.mp4",
+  "poster": "posters/colossus.jpg",
+  "dur": 15.3,
+  "caption": "Colossus by olosch is now on Audiotool. An analog polysynth, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "Colossus SuperSaw"
+   ],
+   [
+    2,
+    "Stadium Anthem Lead"
+   ],
+   [
+    3,
+    "Syncopated Neo Lead"
+   ],
+   [
+    4,
+    "Retro 80s Laser Lead"
+   ],
+   [
+    5,
+    null
+   ],
+   [
+    6,
+    "Acid Screamer"
+   ],
+   [
+    7,
+    "Subzero Sub Bass"
+   ],
+   [
+    8,
+    "Neon City Bass"
+   ],
+   [
+    9,
+    "Industrial Factory Stomp"
+   ],
+   [
+    10,
+    "Blade Runner Brass"
+   ],
+   [
+    11,
+    "Eight-Voice Horns"
+   ],
+   [
+    12,
+    "Warm Vintage Pad"
+   ],
+   [
+    13,
+    "Deep Space Nebula"
+   ],
+   [
+    14,
+    "Solar Flare Swarm"
+   ],
+   [
+    15,
+    "Dub Techno Sub Chord"
+   ],
+   [
+    16,
+    "Analog String Ensemble"
+   ],
+   [
+    17,
+    "Pluck & Squelch"
+   ],
+   [
+    18,
+    "Tokyo Night Drive"
+   ],
+   [
+    19,
+    "Marimba Crystals"
+   ],
+   [
+    20,
+    "Hyperspace Jump Arp"
+   ],
+   [
+    21,
+    "Cathedral Organ 8-Rank"
+   ],
+   [
+    22,
+    "Sci-Fi Computer Chatter"
+   ],
+   [
+    23,
+    "Factory Default"
+   ]
+  ],
+  "presets_picked": [
+   7,
+   8,
+   15,
+   17
+  ],
+  "midi": "arp"
+ },
+ {
+  "id": "drum-gate",
+  "name": "Drum Gate",
+  "type": "Drum gate",
+  "by": "olosch",
+  "v": 1,
+  "file": "clips/drum-gate_v1.mp4",
+  "poster": "posters/drum-gate.jpg",
+  "dur": 15.2,
+  "caption": "Drum Gate by olosch is now on Audiotool. A drum gate, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_5",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "Kick · Tight"
+   ],
+   [
+    2,
+    "Kick · Natural"
+   ],
+   [
+    3,
+    "Snare · Clean"
+   ],
+   [
+    4,
+    "Snare · Fat"
+   ],
+   [
+    5,
+    "Toms · Ring Out"
+   ],
+   [
+    6,
+    "Hi-Hat · Spill Control"
+   ],
+   [
+    7,
+    "Overheads · Gentle"
+   ],
+   [
+    8,
+    "Room · Gated Reverb"
+   ],
+   [
+    9,
+    "Parallel Punch"
+   ],
+   [
+    10,
+    "Factory Default"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   3,
+   6,
+   8
+  ],
+  "midi": null
+ },
+ {
+  "id": "electric-guitar",
+  "name": "Electric Guitar",
+  "type": "Electric guitar",
+  "by": "olosch",
+  "v": 1,
+  "file": "clips/electric-guitar_v1.mp4",
+  "poster": "posters/electric-guitar.jpg",
+  "dur": 15.3,
+  "caption": "Electric Guitar by olosch is now on Audiotool. An electric guitar, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "Clean Chords"
+   ],
+   [
+    2,
+    "Crunch Rhythm"
+   ],
+   [
+    3,
+    "High Gain Rhythm"
+   ],
+   [
+    4,
+    "Palm Mute Chug"
+   ],
+   [
+    5,
+    "Drop D Riffs"
+   ],
+   [
+    6,
+    "HAND · FRET 12"
+   ],
+   [
+    7,
+    "Feedback Lead"
+   ],
+   [
+    8,
+    "Neck Solo Smooth"
+   ],
+   [
+    9,
+    "HAND · FRET 5"
+   ],
+   [
+    10,
+    "HAND · AUTO"
+   ],
+   [
+    11,
+    "Init"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   4,
+   5,
+   6
+  ],
+  "midi": "salvation"
+ },
+ {
+  "id": "duckbloom",
+  "name": "DUCKbloom",
+  "type": "Reverb and delay",
+  "by": "dquerg",
+  "v": 1,
+  "file": "clips/duckbloom_v1.mp4",
+  "poster": "posters/duckbloom.jpg",
+  "dur": 15.2,
+  "caption": "DUCKbloom by dquerg is now on Audiotool. A reverb and delay, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_3",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "TIDE WASH"
+   ],
+   [
+    2,
+    "SOFT VEIL"
+   ],
+   [
+    3,
+    "DARK BLOOM"
+   ],
+   [
+    4,
+    "BRIGHT HALL"
+   ],
+   [
+    5,
+    "DENSE CLOUD"
+   ],
+   [
+    6,
+    "SLOW BUILD"
+   ],
+   [
+    7,
+    "AMBER HAZE"
+   ],
+   [
+    8,
+    "LATE SWELL"
+   ],
+   [
+    9,
+    "HOLLOW RISE"
+   ],
+   [
+    10,
+    "SLAP BLOOM"
+   ],
+   [
+    11,
+    "THIN ECHOES"
+   ],
+   [
+    12,
+    "FAR REPEATS"
+   ],
+   [
+    13,
+    "BLOOM TRAIL"
+   ],
+   [
+    14,
+    "KIT ROOM"
+   ],
+   [
+    15,
+    "SNARE BOX"
+   ],
+   [
+    16,
+    "PLATE SNAP"
+   ],
+   [
+    17,
+    "SMALL CHAMBER"
+   ],
+   [
+    18,
+    "CHORUS MASS"
+   ],
+   [
+    19,
+    "WIDE FLUTTER"
+   ],
+   [
+    20,
+    "SHIMMER SWARM"
+   ],
+   [
+    21,
+    "DRIFT FIELD"
+   ],
+   [
+    22,
+    "GATE BLOOM"
+   ],
+   [
+    23,
+    "CHOP BLOOM"
+   ],
+   [
+    24,
+    "HANG GATE"
+   ],
+   [
+    25,
+    "NEAR FREEZE"
+   ],
+   [
+    26,
+    "HOLD MASS"
+   ],
+   [
+    27,
+    "DARK SUSTAIN"
+   ],
+   [
+    28,
+    "PULSE GRID"
+   ],
+   [
+    29,
+    "DOTTED PULSE"
+   ],
+   [
+    30,
+    "TRIPLET BLOOM"
+   ],
+   [
+    31,
+    "INIT"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   8,
+   16,
+   24
+  ],
+  "midi": null
+ },
+ {
+  "id": "fk-lead",
+  "name": "FK Lead Synth",
+  "type": "Lead synth",
+  "by": "jayfk",
+  "v": 1,
+  "file": "clips/fk-lead_v1.mp4",
+  "poster": "posters/fk-lead.jpg",
+  "dur": 15.3,
+  "caption": "FK Lead Synth by jayfk is now on Audiotool. A lead synth, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": true,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": "lead"
  }
 ]
