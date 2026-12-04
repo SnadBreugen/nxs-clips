@@ -23,6 +23,7 @@ a-plugins wird nach `../a-plugins` geklont, falls nicht vorhanden (oder Pfad üb
 
 - `devices.json`: pro Device MIDI-Spur (`bass`, `keys`, `organ`, Drums) oder `loop` für Effekte, Position der Preset-Pfeile oder Pads, Knopf für Sweeps, Ausschnitt des Devices auf der Seite (Viewport 1440x1300).
 - `info.json`: Anzeigename, Typ und Bauer.
+- Presets in einem eigenen Fenster des Devices (z. B. BRACHINSKI): `modal` mit `open` (Knopf, der das Fenster oeffnet), `item` (Eintraege) und optional `close`, dazu `presets` als 1-basierte Nummern der Eintraege.
 - `arrows.py`: Hilfsskript, um Preset-Pfeile automatisch zu finden.
 
 Neue Devices brauchen derzeit einen Eintrag in beiden Dateien. Geplant: das automatisch aus den Manifesten in `a-plugins/site/play/devices/` ableiten.

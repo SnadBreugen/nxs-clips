@@ -270,7 +270,7 @@ def new_name(old, new):
 
 async def step(pg, i):
     """Naechster Sound: Element im iframe unter dem Punkt per DOM-Events ausloesen (robust gegen Screenshots)."""
-    if (C.get('iselect') is not None or C.get('ilist')) and TARGETS:   # Preset-Menue im Device
+    if (C.get('iselect') is not None or C.get('ilist') or C.get('modal')) and TARGETS:   # Preset-Menue im Device
         await menu_apply(pg, MENU[TARGETS[min(i, len(TARGETS) - 1)]]); await pg.wait_for_timeout(60)
         return
     if C.get('select'):   # Preset-Menue des Players
@@ -349,12 +349,24 @@ MENU = {}
 from menu import MENU_JS, MENU_TABS_JS, MENU_CLICK_JS, MENU_SELECT_JS
 
 
+MODAL_OPEN_JS = r"""(sel)=>{const b=document.querySelector(sel);if(b)b.click();return !!b}"""
+MODAL_LIST_JS = r"""(sel)=>[...document.querySelectorAll(sel)].map(e=>((e.querySelector('b')||e).textContent||'').trim().slice(0,28))"""
+MODAL_CLICK_JS = r"""([sel,j])=>{const e=document.querySelectorAll(sel)[j];if(e)e.click();return !!e}"""
+MODAL_CLOSE_JS = r"""(sel)=>{const b=sel?document.querySelector(sel):null;if(b&&b.offsetParent)b.click();return true}"""
+
+
 def iframe(pg):
     return [f for f in pg.frames if f != pg.main_frame][0]
 
 
 async def menu_entries(pg):
     fr = iframe(pg)
+    if C.get('modal'):   # Preset-Fenster: Knopf oeffnet es, Klick auf einen Eintrag laedt und schliesst
+        m = C['modal']
+        await fr.evaluate(MODAL_OPEN_JS, m['open']); await pg.wait_for_timeout(300)
+        names = await fr.evaluate(MODAL_LIST_JS, m['item'])
+        await fr.evaluate(MODAL_CLOSE_JS, m.get('close', '')); await pg.wait_for_timeout(150)
+        return [{'modal': 1, 'j': j, 'name': n} for j, n in enumerate(names) if not m.get('skip') or j not in m['skip']]
     if C.get('iselect') is not None:
         return await fr.evaluate(MENU_JS, C['iselect'])
     first = await fr.evaluate(MENU_JS, None)
@@ -371,6 +383,12 @@ async def menu_entries(pg):
 
 async def menu_apply(pg, e):
     fr = iframe(pg)
+    if 'modal' in e:
+        m = C['modal']
+        await fr.evaluate(MODAL_OPEN_JS, m['open']); await pg.wait_for_timeout(120)
+        await fr.evaluate(MODAL_CLICK_JS, [m['item'], e['j']]); await pg.wait_for_timeout(120)
+        await fr.evaluate(MODAL_CLOSE_JS, m.get('close', ''))
+        return
     if 'sel' in e:
         await fr.evaluate(MENU_SELECT_JS, [e['sel'], e['j']])
     else:
@@ -384,7 +402,7 @@ async def menu_apply(pg, e):
 async def scan_presets(b, limit=96):
     """Klickt sich einmal durch die Presets, merkt sich die Namen und waehlt Pluck- und Bass-Sounds."""
     pg = await open_page(b)
-    if C.get('iselect') is not None or C.get('ilist'):
+    if C.get('iselect') is not None or C.get('ilist') or C.get('modal'):
         ents = await menu_entries(pg)
         names = []
         for k, e in enumerate(ents[:limit], 1):
@@ -465,7 +483,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(**BROWSER, headless=True, args=ARGS)
         print('browser offen', round(time.time() - T_START), 's', flush=True)
-        if ('next' in C or C.get('iselect') is not None or C.get('ilist')) and not C.get('keep_order'):
+        if ('next' in C or C.get('iselect') is not None or C.get('ilist') or C.get('modal')) and not C.get('keep_order'):
             TARGETS.extend(await scan_presets(b))
             # fuer die Live-Vorschau der Seite: Preset-Zustaende merken
             json.dump({'names': ALLNAMES, 'snaps': {str(k): v for k, v in SNAPS.items()}}, open(f'{OUT}/snaps.json', 'w'))

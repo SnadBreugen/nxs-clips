@@ -3850,5 +3850,179 @@
   "presets_all": [],
   "presets_picked": [],
   "midi": "lead"
+ },
+ {
+  "id": "bassmaschine",
+  "name": "BassMaschine",
+  "type": "Acid bass synth",
+  "by": "jayfk",
+  "v": 1,
+  "file": "clips/bassmaschine_v1.mp4",
+  "poster": "posters/bassmaschine.jpg",
+  "dur": 15.3,
+  "caption": "BassMaschine by jayfk is now on Audiotool. An acid bass synth, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "1. Custom (Empty)"
+   ],
+   [
+    2,
+    "2. Melodic Tresillo Groove"
+   ],
+   [
+    3,
+    "3. Classic Offbeat House"
+   ],
+   [
+    4,
+    "4. Rolling Melodic House"
+   ],
+   [
+    5,
+    "5. Classic Acid Squelch"
+   ],
+   [
+    6,
+    "6. Peak-Time Techno Gallop"
+   ],
+   [
+    7,
+    "7. Deep Disco Octave Jump"
+   ],
+   [
+    8,
+    "8. Berlin Dub Techno Pulse"
+   ],
+   [
+    9,
+    "9. UK Garage 2-Step Sub Bounce"
+   ],
+   [
+    10,
+    "10. Italo Disco Driving Octaves"
+   ],
+   [
+    11,
+    "11. Synthwave Outrun 16ths"
+   ],
+   [
+    12,
+    "12. Progressive Trance Rolling Bass"
+   ],
+   [
+    13,
+    "13. Minimal Micro-House Groove"
+   ],
+   [
+    14,
+    "14. French House Filtered Funk"
+   ],
+   [
+    15,
+    "15. Detroit Electro Robotic Bass"
+   ],
+   [
+    16,
+    "16. 90s Rave Acid Hammer"
+   ],
+   [
+    17,
+    "17. Deep Melodic Afterlife Arp"
+   ],
+   [
+    18,
+    "18. Reggaeton / Moombahton Dembow Sub"
+   ],
+   [
+    19,
+    "19. Nu-Disco Slap Synth Bass"
+   ],
+   [
+    20,
+    "20. Easter Egg: Blue Monday"
+   ],
+   [
+    21,
+    "21. Easter Egg: Blade Blood Rave — Part 1 (Root: G)"
+   ],
+   [
+    22,
+    "22. Easter Egg: Blade Blood Rave — Part 2 (Root: G)"
+   ],
+   [
+    23,
+    "23. Easter Egg: Sweet Dreams — Part 1"
+   ],
+   [
+    24,
+    "24. Easter Egg: Sweet Dreams — Part 2"
+   ],
+   [
+    25,
+    "25. Easter Egg: Sweet Dreams — Part 3"
+   ],
+   [
+    26,
+    "26. Easter Egg: Sweet Dreams — Part 4"
+   ],
+   [
+    27,
+    "27. Easter Egg: Billie Jean Walking Groove"
+   ]
+  ],
+  "presets_picked": [
+   5,
+   16,
+   15,
+   6
+  ],
+  "midi": "bass"
+ },
+ {
+  "id": "brachinski",
+  "name": "BRACHINSKI",
+  "type": "Drum synth",
+  "by": "sandburgen",
+  "v": 1,
+  "file": "clips/brachinski_v1.mp4",
+  "poster": "posters/brachinski.jpg",
+  "dur": 15.3,
+  "caption": "BRACHINSKI by sandburgen is now on Audiotool. A drum synth, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #drummachine",
+  "loop": null,
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "INIT"
+   ],
+   [
+    2,
+    "BEAT 01"
+   ],
+   [
+    3,
+    "BEAT 02"
+   ],
+   [
+    4,
+    "BEAT 03"
+   ],
+   [
+    5,
+    "BEAT 04"
+   ]
+  ],
+  "presets_picked": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "midi": "drums"
  }
 ]

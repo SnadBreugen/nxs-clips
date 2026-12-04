@@ -322,5 +322,35 @@
   "name": "FK Lead Synth",
   "type": "Lead synth",
   "by": "jayfk"
+ },
+ "duckflock": {
+  "name": "DUCKflock",
+  "type": "Granular effect",
+  "by": "dquerg"
+ },
+ "got-the-spins": {
+  "name": "gotthespins",
+  "type": "Pendulum sequencer",
+  "by": "ellipsenpark"
+ },
+ "ducktame": {
+  "name": "DUCKtame",
+  "type": "Resonance suppressor",
+  "by": "dquerg"
+ },
+ "horst-formant-filter": {
+  "name": "HORST",
+  "type": "Talking synth",
+  "by": "sandburgen"
+ },
+ "dynamic-eq": {
+  "name": "Dynamic EQ",
+  "type": "Dynamic eq",
+  "by": "olosch"
+ },
+ "hyla-h900": {
+  "name": "HYLA H900",
+  "type": "Bass guitar",
+  "by": "splact"
  }
 }

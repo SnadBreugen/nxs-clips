@@ -24,7 +24,8 @@
   "version": "fe3022e7-e779-4b16-b22c-f1abcacf79ba"
  },
  "bassmaschine": {
-  "failed": "97430a79-78e5-4cdb-9d2e-e37246ca09eb"
+  "v": 1,
+  "version": "97430a79-78e5-4cdb-9d2e-e37246ca09eb"
  },
  "bd8": {
   "v": 3,
@@ -35,7 +36,8 @@
   "version": "e6c4abd0-f2fa-43ec-8fee-b49b92f62e17"
  },
  "brachinski": {
-  "failed": "795f531c-f5b3-470b-b95d-b1c7b103adb9"
+  "v": 1,
+  "version": "795f531c-f5b3-470b-b95d-b1c7b103adb9"
  },
  "brass-hybrid": {
   "v": 1,

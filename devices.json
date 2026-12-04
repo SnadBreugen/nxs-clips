@@ -533,7 +533,6 @@
   ]
  },
  "brachinski": {
-  "auto": true,
   "stage": [
    294,
    79,
@@ -541,8 +540,19 @@
    640
   ],
   "midi": "drums",
-  "ilist": true,
-  "check": "preset-list"
+  "modal": {
+   "open": "button.presetbtn",
+   "item": "button.pr-item",
+   "close": "button.mfx-b"
+  },
+  "fixed_midi": true,
+  "space": true,
+  "presets": [
+   2,
+   3,
+   4,
+   5
+  ]
  },
  "ducking": {
   "auto": true,
@@ -711,7 +721,6 @@
   ]
  },
  "bassmaschine": {
-  "auto": true,
   "stage": [
    294,
    79,
@@ -719,8 +728,15 @@
    640
   ],
   "midi": "bass",
-  "ilist": true,
-  "check": "preset-list"
+  "iselect": 0,
+  "fixed_midi": true,
+  "space": true,
+  "presets": [
+   5,
+   16,
+   15,
+   6
+  ]
  },
  "british-lead": {
   "auto": true,
@@ -905,5 +921,89 @@
     0.75
    ]
   ]
+ },
+ "duckflock": {
+  "auto": true,
+  "stage": [
+   262,
+   140,
+   916,
+   640
+  ],
+  "loop": "vp_2",
+  "next": [
+   689,
+   172
+  ]
+ },
+ "fuzzler-bass-guitars": {
+  "auto": true,
+  "stage": [
+   205,
+   79,
+   1030,
+   601
+  ],
+  "midi": "bass",
+  "ilist": true,
+  "check": "preset-list"
+ },
+ "got-the-spins": {
+  "auto": true,
+  "stage": [
+   223,
+   79,
+   994,
+   640
+  ],
+  "midi": "keys"
+ },
+ "ducktame": {
+  "auto": true,
+  "stage": [
+   205,
+   140,
+   1030,
+   633
+  ],
+  "loop": "vp_2",
+  "next": [
+   770,
+   175
+  ]
+ },
+ "horst-formant-filter": {
+  "auto": true,
+  "stage": [
+   332,
+   79,
+   777,
+   640
+  ],
+  "midi": "organ"
+ },
+ "dynamic-eq": {
+  "auto": true,
+  "stage": [
+   208,
+   140,
+   1024,
+   640
+  ],
+  "loop": "vp_2",
+  "next": [
+   1185,
+   173
+  ]
+ },
+ "hyla-h900": {
+  "auto": true,
+  "stage": [
+   205,
+   79,
+   1030,
+   327
+  ],
+  "midi": "bass"
  }
 }
