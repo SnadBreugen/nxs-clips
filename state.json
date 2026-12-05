@@ -95,9 +95,25 @@
   "v": 1,
   "version": "71a42063-b6ff-4252-b11c-e2903f65e2d3"
  },
+ "duckflock": {
+  "v": 2,
+  "version": "88e1423f-ef89-46af-8795-aedf9da12f20"
+ },
+ "ducking": {
+  "v": 1,
+  "version": "24d4708b-b3f1-4b2f-8cff-8b0bc4404140"
+ },
  "duckott": {
   "v": 4,
   "version": "502dddf4-d050-4409-8ff9-26184c7e0a09"
+ },
+ "ducktame": {
+  "v": 1,
+  "version": "a9f4a9d8-4cfe-4f1a-b97f-f6ad81d16b9c"
+ },
+ "dynamic-eq": {
+  "v": 1,
+  "version": "9fab02cb-a270-4fa8-88f2-dac650e38188"
  },
  "electric-guitar": {
   "v": 1,
@@ -107,9 +123,24 @@
   "v": 1,
   "version": "33361322-c000-4021-b161-2596fe7590b9"
  },
+ "fuzzler-bass-guitars": {
+  "failed": "e5aa06e2-cc91-45cf-91a2-87bb955c9491"
+ },
+ "got-the-spins": {
+  "v": 1,
+  "version": "a7292717-f26c-4450-ab25-eee1ce5670f1"
+ },
+ "horst-formant-filter": {
+  "v": 1,
+  "version": "d220f6ef-af09-4ea5-9685-ea98e4e34058"
+ },
  "hum": {
   "v": 4,
   "version": "a724dd9e-514d-42bb-9343-da1ee699fe42"
+ },
+ "hyla-h900": {
+  "v": 1,
+  "version": "a5f336da-87c8-42cb-9ac3-50db984bbbb6"
  },
  "larynx": {
   "v": 7,

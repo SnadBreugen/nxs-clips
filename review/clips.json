@@ -2301,7 +2301,7 @@
   "poster": "posters/tape-echo.jpg",
   "dur": 15.2,
   "caption": "Tape Echo by olosch is now on Audiotool. A tape echo, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_6",
+  "loop": "pluck",
   "sweep": false,
   "fx": true,
   "presets_all": [
@@ -3361,7 +3361,7 @@
   "fx": true,
   "presets_all": [],
   "presets_picked": [],
-  "midi": "lead"
+  "midi": "keys"
  },
  {
   "id": "demulsion-modular-effect-rack",
@@ -3555,7 +3555,7 @@
    15,
    17
   ],
-  "midi": "arp"
+  "midi": "keys"
  },
  {
   "id": "drum-gate",
@@ -3567,7 +3567,7 @@
   "poster": "posters/drum-gate.jpg",
   "dur": 15.2,
   "caption": "Drum Gate by olosch is now on Audiotool. A drum gate, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_5",
+  "loop": "vp_2",
   "sweep": false,
   "fx": true,
   "presets_all": [
@@ -3685,7 +3685,7 @@
    5,
    6
   ],
-  "midi": "salvation"
+  "midi": "keys"
  },
  {
   "id": "duckbloom",
@@ -3697,7 +3697,7 @@
   "poster": "posters/duckbloom.jpg",
   "dur": 15.2,
   "caption": "DUCKbloom by dquerg is now on Audiotool. A reverb and delay, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_3",
+  "loop": "vp_2",
   "sweep": false,
   "fx": true,
   "presets_all": [
@@ -3849,7 +3849,7 @@
   "fx": true,
   "presets_all": [],
   "presets_picked": [],
-  "midi": "lead"
+  "midi": "keys"
  },
  {
   "id": "bassmaschine",
@@ -4024,5 +4024,704 @@
    5
   ],
   "midi": "drums"
+ },
+ {
+  "id": "duckflock",
+  "name": "DUCKflock",
+  "type": "Granular effect",
+  "by": "dquerg",
+  "v": 2,
+  "file": "clips/duckflock_v2.mp4",
+  "poster": "posters/duckflock.jpg",
+  "dur": 15.2,
+  "caption": "DUCKflock by dquerg is now on Audiotool. A granular effect, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_5",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "CHOIR"
+   ],
+   [
+    2,
+    "PULSE · 1/16"
+   ],
+   [
+    3,
+    "CLOUD · FREE"
+   ],
+   [
+    4,
+    "PULSE · 1/16"
+   ],
+   [
+    5,
+    "8-beat ring · frozen"
+   ],
+   [
+    6,
+    "8-beat ring · live"
+   ],
+   [
+    7,
+    "SCATTER"
+   ],
+   [
+    8,
+    "BLOOM"
+   ],
+   [
+    9,
+    "PULSE · 1/8"
+   ],
+   [
+    10,
+    "CLOUD · FREE"
+   ],
+   [
+    11,
+    "CHOIR"
+   ],
+   [
+    12,
+    "PULSE · 1/16"
+   ],
+   [
+    13,
+    "CLOUD · FREE"
+   ],
+   [
+    14,
+    "PULSE · 1/16"
+   ],
+   [
+    15,
+    "8-beat ring · frozen"
+   ],
+   [
+    16,
+    "8-beat ring · live"
+   ],
+   [
+    17,
+    "SCATTER"
+   ],
+   [
+    18,
+    "BLOOM"
+   ],
+   [
+    19,
+    "PULSE · 1/8"
+   ],
+   [
+    20,
+    "CLOUD · FREE"
+   ],
+   [
+    21,
+    "CHOIR"
+   ],
+   [
+    22,
+    "PULSE · 1/16"
+   ],
+   [
+    23,
+    "CLOUD · FREE"
+   ],
+   [
+    24,
+    "PULSE · 1/16"
+   ],
+   [
+    25,
+    "8-beat ring · frozen"
+   ],
+   [
+    26,
+    "8-beat ring · live"
+   ],
+   [
+    27,
+    "SCATTER"
+   ],
+   [
+    28,
+    "BLOOM"
+   ],
+   [
+    29,
+    "PULSE · 1/8"
+   ],
+   [
+    30,
+    "CLOUD · FREE"
+   ],
+   [
+    31,
+    "CHOIR"
+   ],
+   [
+    32,
+    "PULSE · 1/16"
+   ],
+   [
+    33,
+    "CLOUD · FREE"
+   ],
+   [
+    34,
+    "PULSE · 1/16"
+   ],
+   [
+    35,
+    "8-beat ring · frozen"
+   ],
+   [
+    36,
+    "8-beat ring · live"
+   ],
+   [
+    37,
+    "SCATTER"
+   ],
+   [
+    38,
+    "BLOOM"
+   ],
+   [
+    39,
+    "PULSE · 1/8"
+   ],
+   [
+    40,
+    "CLOUD · FREE"
+   ],
+   [
+    41,
+    "CHOIR"
+   ],
+   [
+    42,
+    "PULSE · 1/16"
+   ],
+   [
+    43,
+    "CLOUD · FREE"
+   ],
+   [
+    44,
+    "PULSE · 1/16"
+   ],
+   [
+    45,
+    "8-beat ring · frozen"
+   ],
+   [
+    46,
+    "8-beat ring · live"
+   ],
+   [
+    47,
+    "SCATTER"
+   ],
+   [
+    48,
+    "BLOOM"
+   ],
+   [
+    49,
+    "PULSE · 1/8"
+   ],
+   [
+    50,
+    "CLOUD · FREE"
+   ],
+   [
+    51,
+    "CHOIR"
+   ],
+   [
+    52,
+    "PULSE · 1/16"
+   ],
+   [
+    53,
+    "CLOUD · FREE"
+   ],
+   [
+    54,
+    "PULSE · 1/16"
+   ],
+   [
+    55,
+    "8-beat ring · frozen"
+   ],
+   [
+    56,
+    "8-beat ring · live"
+   ],
+   [
+    57,
+    "SCATTER"
+   ],
+   [
+    58,
+    "BLOOM"
+   ],
+   [
+    59,
+    "PULSE · 1/8"
+   ],
+   [
+    60,
+    "CLOUD · FREE"
+   ],
+   [
+    61,
+    "CHOIR"
+   ],
+   [
+    62,
+    "PULSE · 1/16"
+   ],
+   [
+    63,
+    "CLOUD · FREE"
+   ],
+   [
+    64,
+    "PULSE · 1/16"
+   ],
+   [
+    65,
+    "8-beat ring · frozen"
+   ],
+   [
+    66,
+    "8-beat ring · live"
+   ],
+   [
+    67,
+    "SCATTER"
+   ],
+   [
+    68,
+    "BLOOM"
+   ],
+   [
+    69,
+    "PULSE · 1/8"
+   ],
+   [
+    70,
+    "CLOUD · FREE"
+   ],
+   [
+    71,
+    "CHOIR"
+   ],
+   [
+    72,
+    "PULSE · 1/16"
+   ],
+   [
+    73,
+    "CLOUD · FREE"
+   ],
+   [
+    74,
+    "PULSE · 1/16"
+   ],
+   [
+    75,
+    "8-beat ring · frozen"
+   ],
+   [
+    76,
+    "8-beat ring · live"
+   ],
+   [
+    77,
+    "SCATTER"
+   ],
+   [
+    78,
+    "BLOOM"
+   ],
+   [
+    79,
+    "PULSE · 1/8"
+   ],
+   [
+    80,
+    "CLOUD · FREE"
+   ],
+   [
+    81,
+    "CHOIR"
+   ],
+   [
+    82,
+    "PULSE · 1/16"
+   ],
+   [
+    83,
+    "CLOUD · FREE"
+   ],
+   [
+    84,
+    "PULSE · 1/16"
+   ],
+   [
+    85,
+    "8-beat ring · frozen"
+   ],
+   [
+    86,
+    "8-beat ring · live"
+   ],
+   [
+    87,
+    "SCATTER"
+   ],
+   [
+    88,
+    "BLOOM"
+   ],
+   [
+    89,
+    "PULSE · 1/8"
+   ],
+   [
+    90,
+    "CLOUD · FREE"
+   ],
+   [
+    91,
+    "CHOIR"
+   ],
+   [
+    92,
+    "PULSE · 1/16"
+   ],
+   [
+    93,
+    "CLOUD · FREE"
+   ],
+   [
+    94,
+    "PULSE · 1/16"
+   ],
+   [
+    95,
+    "8-beat ring · frozen"
+   ],
+   [
+    96,
+    "8-beat ring · live"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   25,
+   49,
+   73
+  ],
+  "midi": null
+ },
+ {
+  "id": "ducking",
+  "name": "DUCKing",
+  "type": "Sidechain compressor",
+  "by": "dquerg",
+  "v": 1,
+  "file": "clips/ducking_v1.mp4",
+  "poster": "posters/ducking.jpg",
+  "dur": 15.2,
+  "caption": "DUCKing by dquerg is now on Audiotool. A sidechain compressor, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_2",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "CLEAN CONTROL"
+   ],
+   [
+    2,
+    "PUNCH"
+   ],
+   [
+    3,
+    "DRUM BUS"
+   ],
+   [
+    4,
+    "BUS GLUE"
+   ],
+   [
+    5,
+    "BASS LEVELING"
+   ],
+   [
+    6,
+    "RHYTHMIC DUCK 1/4"
+   ],
+   [
+    7,
+    "HALF-TIME PUMP"
+   ],
+   [
+    8,
+    "SUB DUCK FROM SIDECHAIN"
+   ],
+   [
+    9,
+    "SPLIT SIDECHAIN DUCK"
+   ],
+   [
+    10,
+    "SIDECHAIN DUCK"
+   ],
+   [
+    11,
+    "GATE 1/8"
+   ],
+   [
+    12,
+    "TREMOLO 1/16"
+   ],
+   [
+    13,
+    "TRANCE GATE"
+   ],
+   [
+    14,
+    "UPWARD LIFT"
+   ],
+   [
+    15,
+    "MULTIBAND MASTER"
+   ],
+   [
+    16,
+    "FULL BAND"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   5,
+   9,
+   13
+  ],
+  "midi": null
+ },
+ {
+  "id": "got-the-spins",
+  "name": "gotthespins",
+  "type": "Pendulum sequencer",
+  "by": "ellipsenpark",
+  "v": 1,
+  "file": "clips/got-the-spins_v1.mp4",
+  "poster": "posters/got-the-spins.jpg",
+  "dur": 15.3,
+  "caption": "gotthespins by ellipsenpark is now on Audiotool. A pendulum sequencer, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": false,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": "arp"
+ },
+ {
+  "id": "ducktame",
+  "name": "DUCKtame",
+  "type": "Resonance suppressor",
+  "by": "dquerg",
+  "v": 1,
+  "file": "clips/ducktame_v1.mp4",
+  "poster": "posters/ducktame.jpg",
+  "dur": 15.2,
+  "caption": "DUCKtame by dquerg is now on Audiotool. A resonance suppressor, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_5",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "GENTLE POLISH"
+   ],
+   [
+    2,
+    "TAME THE MIX"
+   ],
+   [
+    3,
+    "VOCAL HARSHNESS"
+   ],
+   [
+    4,
+    "DE-ESS"
+   ],
+   [
+    5,
+    "GUITAR FIZZ"
+   ],
+   [
+    6,
+    "CYMBAL GLARE"
+   ],
+   [
+    7,
+    "ROOM RESONANCES"
+   ],
+   [
+    8,
+    "SYNTH TAMER"
+   ],
+   [
+    9,
+    "PARALLEL SMOOTH"
+   ],
+   [
+    10,
+    "DEFAULT"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   3,
+   6,
+   8
+  ],
+  "midi": null
+ },
+ {
+  "id": "horst-formant-filter",
+  "name": "HORST",
+  "type": "Talking synth",
+  "by": "sandburgen",
+  "v": 1,
+  "file": "clips/horst-formant-filter_v1.mp4",
+  "poster": "posters/horst-formant-filter.jpg",
+  "dur": 15.3,
+  "caption": "HORST by sandburgen is now on Audiotool. A talking synth, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": false,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": "organ"
+ },
+ {
+  "id": "dynamic-eq",
+  "name": "Dynamic EQ",
+  "type": "Dynamic eq",
+  "by": "olosch",
+  "v": 1,
+  "file": "clips/dynamic-eq_v1.mp4",
+  "poster": "posters/dynamic-eq.jpg",
+  "dur": 15.2,
+  "caption": "Dynamic EQ by olosch is now on Audiotool. A dynamic eq, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_5",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "Sibilance De-Esser"
+   ],
+   [
+    2,
+    "Vocal Proximity Tamer"
+   ],
+   [
+    3,
+    "Harsh Mid Smoother"
+   ],
+   [
+    4,
+    "Podcast Broadcast Polish"
+   ],
+   [
+    5,
+    "Kick Sub Resonator Tamer"
+   ],
+   [
+    6,
+    "Snare Ring Suppressor"
+   ],
+   [
+    7,
+    "Overhead Cymbal De-Harsh"
+   ],
+   [
+    8,
+    "Bass Fretboard Leveler"
+   ],
+   [
+    9,
+    "Bass Pick & Clack Tamer"
+   ],
+   [
+    10,
+    "Acoustic Soundhole Boom"
+   ],
+   [
+    11,
+    "Fret Squeak Attenuator"
+   ],
+   [
+    12,
+    "High Gain Palm Mute Chug"
+   ],
+   [
+    13,
+    "Mix Bus Mud Unclutter"
+   ],
+   [
+    14,
+    "Master Dynamic Air Excite"
+   ],
+   [
+    15,
+    "Master Sub-Bass Governor"
+   ],
+   [
+    16,
+    "Aggressive Synth Lead Duck"
+   ],
+   [
+    17,
+    "Factory Default"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   5,
+   9,
+   13
+  ],
+  "midi": null
+ },
+ {
+  "id": "hyla-h900",
+  "name": "HYLA H900",
+  "type": "Bass guitar",
+  "by": "splact",
+  "v": 1,
+  "file": "clips/hyla-h900_v1.mp4",
+  "poster": "posters/hyla-h900.jpg",
+  "dur": 15.3,
+  "caption": "HYLA H900 by splact is now on Audiotool. A bass guitar, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": false,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": "bass"
  }
 ]
