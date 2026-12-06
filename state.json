@@ -119,12 +119,28 @@
   "v": 1,
   "version": "90df9ce0-9756-480c-95cb-2927bffa20bf"
  },
+ "eqgalaxy": {
+  "v": 2,
+  "version": "f0dd7bd5-46e1-4d90-b28c-99d5533676a7"
+ },
+ "fearful-gain": {
+  "v": 1,
+  "version": "f3a480e2-8b40-4ef4-b986-169f23804f62"
+ },
+ "final-cat-pro": {
+  "v": 1,
+  "version": "dc1c35d5-08bb-4ae5-a206-013c00ccf1dd"
+ },
  "fk-lead": {
   "v": 1,
   "version": "33361322-c000-4021-b161-2596fe7590b9"
  },
  "fuzzler-bass-guitars": {
   "failed": "e5aa06e2-cc91-45cf-91a2-87bb955c9491"
+ },
+ "g-bus-compressor": {
+  "v": 1,
+  "version": "ddbef26f-9cbb-4c63-ac41-7d9f8d2f07b1"
  },
  "got-the-spins": {
   "v": 1,
@@ -141,6 +157,21 @@
  "hyla-h900": {
   "v": 1,
   "version": "a5f336da-87c8-42cb-9ac3-50db984bbbb6"
+ },
+ "im-normal": {
+  "v": 2,
+  "version": "d8c8f625-7fa4-4d73-abb6-9e0366d45712"
+ },
+ "juniz-8": {
+  "v": 1,
+  "version": "28bd1709-5d64-448d-9e51-366f4c2dfd2f"
+ },
+ "kamphof": {
+  "v": 1,
+  "version": "64b9bd5f-a619-470e-ad31-3d177f379917"
+ },
+ "kickass-drum-kit": {
+  "failed": "4ae9843a-d8d5-44b2-bd7f-d502ea769208"
  },
  "larynx": {
   "v": 7,

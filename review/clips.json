@@ -4035,7 +4035,7 @@
   "poster": "posters/duckflock.jpg",
   "dur": 15.2,
   "caption": "DUCKflock by dquerg is now on Audiotool. A granular effect, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_5",
+  "loop": "vp_2",
   "sweep": false,
   "fx": true,
   "presets_all": [
@@ -4534,7 +4534,7 @@
   "fx": true,
   "presets_all": [],
   "presets_picked": [],
-  "midi": "arp"
+  "midi": "keys"
  },
  {
   "id": "ducktame",
@@ -4546,7 +4546,7 @@
   "poster": "posters/ducktame.jpg",
   "dur": 15.2,
   "caption": "DUCKtame by dquerg is now on Audiotool. A resonance suppressor, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_5",
+  "loop": "vp_2",
   "sweep": false,
   "fx": true,
   "presets_all": [
@@ -4626,7 +4626,7 @@
   "poster": "posters/dynamic-eq.jpg",
   "dur": 15.2,
   "caption": "Dynamic EQ by olosch is now on Audiotool. A dynamic eq, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_5",
+  "loop": "vp_2",
   "sweep": false,
   "fx": true,
   "presets_all": [
@@ -4723,5 +4723,762 @@
   "presets_all": [],
   "presets_picked": [],
   "midi": "bass"
+ },
+ {
+  "id": "eqgalaxy",
+  "name": "BEST AUDIOTOOL EQ FREE",
+  "type": "500-band equalizer",
+  "by": "tmthing2",
+  "v": 2,
+  "file": "clips/eqgalaxy_v2.mp4",
+  "poster": "posters/eqgalaxy.jpg",
+  "dur": 15.2,
+  "caption": "BEST AUDIOTOOL EQ FREE by tmthing2 is now on Audiotool. A 500-band equalizer, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_3",
+  "sweep": true,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": null
+ },
+ {
+  "id": "im-normal",
+  "name": "TOTAL DISARRAY 2048",
+  "type": "Instrument",
+  "by": "jovee",
+  "v": 2,
+  "file": "clips/im-normal_v2.mp4",
+  "poster": "posters/im-normal.jpg",
+  "dur": 15.3,
+  "caption": "TOTAL DISARRAY 2048 by jovee is now on Audiotool. An instrument, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": false,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": "calling"
+ },
+ {
+  "id": "fearful-gain",
+  "name": "FearfulGain",
+  "type": "Gain",
+  "by": "tmthing2",
+  "v": 1,
+  "file": "clips/fearful-gain_v1.mp4",
+  "poster": "posters/fearful-gain.jpg",
+  "dur": 15.2,
+  "caption": "FearfulGain by tmthing2 is now on Audiotool. A gain, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_1",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": null
+ },
+ {
+  "id": "juniz-8",
+  "name": "JUNIZ-8",
+  "type": "Synth",
+  "by": "pedro_lucas_mota_de_sena",
+  "v": 1,
+  "file": "clips/juniz-8_v1.mp4",
+  "poster": "posters/juniz-8.jpg",
+  "dur": 15.3,
+  "caption": "JUNIZ-8 by pedro_lucas_mota_de_sena is now on Audiotool. A synth, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "Sub Bass Punch"
+   ],
+   [
+    2,
+    "80s Italo Disco Bass"
+   ],
+   [
+    3,
+    "Reso Acid Pluck"
+   ],
+   [
+    4,
+    "Rubber Slap Bass"
+   ],
+   [
+    5,
+    "Darkwave Deep Saw"
+   ],
+   [
+    6,
+    "Miami Vice Synthline"
+   ],
+   [
+    7,
+    "Fat Moogish Thump"
+   ],
+   [
+    8,
+    "Analog Growler"
+   ],
+   [
+    9,
+    "New Wave Sharp Pluck"
+   ],
+   [
+    10,
+    "Deep House Sub Organ"
+   ],
+   [
+    11,
+    "Daft Funk Talker"
+   ],
+   [
+    12,
+    "Wide Chorus Synthbass"
+   ],
+   [
+    13,
+    "Retro Roller 16th"
+   ],
+   [
+    14,
+    "Detroit Sine-Subbed"
+   ],
+   [
+    15,
+    "Aggro Reso Bite"
+   ],
+   [
+    16,
+    "Chorused Fretless"
+   ],
+   [
+    17,
+    "Vaporwave Low End"
+   ],
+   [
+    18,
+    "Electro Boogaloo"
+   ],
+   [
+    19,
+    "Subtle P-Bass Sim"
+   ],
+   [
+    20,
+    "Cyberpunk Ripper"
+   ],
+   [
+    21,
+    "Solid State Low"
+   ],
+   [
+    22,
+    "Stranger Low Drone"
+   ],
+   [
+    23,
+    "Funk Squeeze"
+   ],
+   [
+    24,
+    "Juno 60 Octa Bass"
+   ],
+   [
+    25,
+    null
+   ],
+   [
+    26,
+    "Iconic Juno Brass 1"
+   ],
+   [
+    27,
+    "Big 80s Horn Section"
+   ],
+   [
+    28,
+    "Staccato Synth Horn"
+   ],
+   [
+    29,
+    "Vangelis Bladerunner Horn"
+   ],
+   [
+    30,
+    "Mellow French Horn"
+   ],
+   [
+    31,
+    "Synth Brass Swell"
+   ],
+   [
+    32,
+    "Toto Brass Fanfare"
+   ],
+   [
+    33,
+    "Power Trumpet Ensemble"
+   ],
+   [
+    34,
+    "Chamber Brass Octaves"
+   ],
+   [
+    35,
+    "Brite 80s Polymoog Horns"
+   ],
+   [
+    36,
+    "Smooth Flugelhorn"
+   ],
+   [
+    37,
+    "Sub Brass Impact"
+   ],
+   [
+    38,
+    "Dramatic Brass Hit"
+   ],
+   [
+    39,
+    "Synth Brass Pad Hybrid"
+   ],
+   [
+    40,
+    "Trombone Solo Warm"
+   ],
+   [
+    41,
+    "Chorused Brass Orchestra"
+   ],
+   [
+    42,
+    "Analog Muted Horn"
+   ],
+   [
+    43,
+    "Reso Brass Bite"
+   ],
+   [
+    44,
+    "Arena Rock Brass"
+   ],
+   [
+    45,
+    "Quiet Morning Horn"
+   ],
+   [
+    46,
+    "Modern Retrowave Brass"
+   ],
+   [
+    47,
+    "Slow Attack Tubas"
+   ],
+   [
+    48,
+    "High Fanfare Saws"
+   ],
+   [
+    49,
+    "Warm Brass Choir"
+   ],
+   [
+    50,
+    "Tight Funk Stabs"
+   ],
+   [
+    51,
+    "Singing Saw Solo"
+   ],
+   [
+    52,
+    "80s Pop PWM Lead"
+   ],
+   [
+    53,
+    "Screaming Reso Lead"
+   ],
+   [
+    54,
+    "Sweet Sineish Whistle"
+   ],
+   [
+    55,
+    "Dual Octave Power Lead"
+   ],
+   [
+    56,
+    "Blade Runner CS Lead"
+   ],
+   [
+    57,
+    "Sync Style Buzz Lead"
+   ],
+   [
+    58,
+    "Warm Flute Solo"
+   ],
+   [
+    59,
+    "Retro Miami Sunset Lead"
+   ],
+   [
+    60,
+    "Acid Screamer 303 Lead"
+   ],
+   [
+    61,
+    "Chorused High Melody"
+   ],
+   [
+    62,
+    "Vintage Theremin Vibe"
+   ],
+   [
+    63,
+    "Detuned Anthem Lead"
+   ],
+   [
+    64,
+    "Nostalgic Tape Lead"
+   ],
+   [
+    65,
+    "Trance Pulse Spike"
+   ],
+   [
+    66,
+    "Space Saxophone"
+   ],
+   [
+    67,
+    "Vangelis Horn Lead"
+   ],
+   [
+    68,
+    "Sharp Digital Glass Lead"
+   ],
+   [
+    69,
+    "Lofi Chiptune Square"
+   ],
+   [
+    70,
+    "Cosmic Cry Solo"
+   ],
+   [
+    71,
+    "Eurobeat Fast Saw"
+   ],
+   [
+    72,
+    "Pure Vintage Sine"
+   ],
+   [
+    73,
+    "80s Anime Hero Theme"
+   ],
+   [
+    74,
+    "Reso Chirp Lead"
+   ],
+   [
+    75,
+    "Juno 106 Preset 11 Lead"
+   ],
+   [
+    76,
+    "Hypnotic Dream Singer"
+   ],
+   [
+    77,
+    "Stranger Synth Sequence"
+   ],
+   [
+    78,
+    "Classic Polysynth Chords"
+   ],
+   [
+    79,
+    "Reso Pluck Arp"
+   ],
+   [
+    80,
+    "80s Sunset Comping"
+   ],
+   [
+    81,
+    "Dark Tech Chords"
+   ],
+   [
+    82,
+    "Juno PWM Ensemble"
+   ],
+   [
+    83,
+    "Synth Stabs 1984"
+   ],
+   [
+    84,
+    "Sweeper Filter Synth"
+   ],
+   [
+    85,
+    "Spacey Poly Bells"
+   ],
+   [
+    86,
+    "Subtle Warm Poly"
+   ],
+   [
+    87,
+    "Synthwave Gated Chords"
+   ],
+   [
+    88,
+    "Wide Wobble Chords"
+   ],
+   [
+    89,
+    "80s Arcade Synth"
+   ],
+   [
+    90,
+    "Juno 60 Classic Poly 1"
+   ],
+   [
+    91,
+    "Cyberpunk Staccato"
+   ],
+   [
+    92,
+    "Ethereal Cloud Synth"
+   ],
+   [
+    93,
+    "Reso Chime Poly"
+   ],
+   [
+    94,
+    "Disco Filter Drops"
+   ],
+   [
+    95,
+    "Warm Brass-Like Synth"
+   ],
+   [
+    96,
+    "Synth Bell Cascade"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "midi": "arp"
+ },
+ {
+  "id": "final-cat-pro",
+  "name": "Final Cat Pro",
+  "type": "Mastering chain",
+  "by": "joa",
+  "v": 1,
+  "file": "clips/final-cat-pro_v1.mp4",
+  "poster": "posters/final-cat-pro.jpg",
+  "dur": 15.2,
+  "caption": "Final Cat Pro by joa is now on Audiotool. A mastering chain, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_2",
+  "sweep": true,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": null
+ },
+ {
+  "id": "kamphof",
+  "name": "KAMPHOF II",
+  "type": "Analog polysynth",
+  "by": "sandburgen",
+  "v": 1,
+  "file": "clips/kamphof_v1.mp4",
+  "poster": "posters/kamphof.jpg",
+  "dur": 15.3,
+  "caption": "KAMPHOF II by sandburgen is now on Audiotool. An analog polysynth, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "BRASS SWELL"
+   ],
+   [
+    2,
+    "CHORDS 2/7"
+   ],
+   [
+    3,
+    "WARM CHORDS"
+   ],
+   [
+    4,
+    "GLASS CHORDS"
+   ],
+   [
+    5,
+    "CHORDS 5/7"
+   ],
+   [
+    6,
+    "CHORDS 6/7"
+   ],
+   [
+    7,
+    "CHORD PULSE"
+   ],
+   [
+    8,
+    "HEAVEN PAD"
+   ],
+   [
+    9,
+    "CRYSTAL PAD"
+   ],
+   [
+    10,
+    "DARK DRIFT"
+   ],
+   [
+    11,
+    "SWELL PAD"
+   ],
+   [
+    12,
+    "AIR CHOIR"
+   ],
+   [
+    13,
+    "PADS 6/6"
+   ],
+   [
+    14,
+    "SOFT KEYS"
+   ],
+   [
+    15,
+    "ELECTRIC KEYS"
+   ],
+   [
+    16,
+    "GLASS BELL"
+   ],
+   [
+    17,
+    "DEEP MALLET"
+   ],
+   [
+    18,
+    "GLASS ARP"
+   ],
+   [
+    19,
+    "NIGHT ARP"
+   ],
+   [
+    20,
+    "KEYS 7/7"
+   ],
+   [
+    21,
+    "ROUND BASS"
+   ],
+   [
+    22,
+    "NIGHT BASS"
+   ],
+   [
+    23,
+    "BASS 3/6"
+   ],
+   [
+    24,
+    "PLUCK BASS"
+   ],
+   [
+    25,
+    "RUBBER BASS"
+   ],
+   [
+    26,
+    "BASS 6/6"
+   ],
+   [
+    27,
+    "SOLO BRASS"
+   ],
+   [
+    28,
+    "LEADS 2/6"
+   ],
+   [
+    29,
+    "LEADS 3/6"
+   ],
+   [
+    30,
+    "SQUARE LEAD"
+   ],
+   [
+    31,
+    "LEADS 5/6"
+   ],
+   [
+    32,
+    "SCREAM LEAD"
+   ],
+   [
+    33,
+    "DIVISION"
+   ],
+   [
+    34,
+    "RANDOM BLEEPS"
+   ],
+   [
+    35,
+    "FX 3/6"
+   ],
+   [
+    36,
+    "DIVISION"
+   ],
+   [
+    37,
+    "NOISE SWEEP"
+   ],
+   [
+    38,
+    "PULSE DRONE"
+   ],
+   [
+    39,
+    "INIT 1/1"
+   ]
+  ],
+  "presets_picked": [
+   21,
+   22,
+   23,
+   24
+  ],
+  "midi": "arp"
+ },
+ {
+  "id": "g-bus-compressor",
+  "name": "G-Bus Compressor",
+  "type": "Bus compressor",
+  "by": "olosch",
+  "v": 1,
+  "file": "clips/g-bus-compressor_v1.mp4",
+  "poster": "posters/g-bus-compressor.jpg",
+  "dur": 15.2,
+  "caption": "G-Bus Compressor by olosch is now on Audiotool. A bus compressor, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_3",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "Master Bus Glue (Classic)"
+   ],
+   [
+    2,
+    "Master Bus Gentle Touch"
+   ],
+   [
+    3,
+    "Master Bus Punchy Modern"
+   ],
+   [
+    4,
+    "Rock Radio Mix Bus"
+   ],
+   [
+    5,
+    "Drum Bus Heavy Punch"
+   ],
+   [
+    6,
+    "Drum Bus Smack & Snap"
+   ],
+   [
+    7,
+    "Drum Parallel New York"
+   ],
+   [
+    8,
+    "Drum Bus Hip-Hop Boom"
+   ],
+   [
+    9,
+    "Drum Ambient Room Crusher"
+   ],
+   [
+    10,
+    "EDM Pumping Bus"
+   ],
+   [
+    11,
+    "Synthwave / Disco Bus"
+   ],
+   [
+    12,
+    "Acoustic / Folk Gentle Glue"
+   ],
+   [
+    13,
+    "Guitar Bus Leveler"
+   ],
+   [
+    14,
+    "Rock Guitar Crunch Bus"
+   ],
+   [
+    15,
+    "Bass Guitar Solid Anchor"
+   ],
+   [
+    16,
+    "Vocal Group Warm Hug"
+   ],
+   [
+    17,
+    "Broadcast Voice Leveler"
+   ],
+   [
+    18,
+    "Master Limiting Pre-Stage"
+   ],
+   [
+    19,
+    "Invisible Dynamics Polish"
+   ],
+   [
+    20,
+    "Hard Transient Tamer"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   6,
+   11,
+   16
+  ],
+  "midi": null
  }
 ]

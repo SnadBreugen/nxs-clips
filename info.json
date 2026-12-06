@@ -352,5 +352,25 @@
   "name": "HYLA H900",
   "type": "Bass guitar",
   "by": "splact"
+ },
+ "eqgalaxy": {
+  "name": "BEST AUDIOTOOL EQ FREE",
+  "type": "500-band equalizer",
+  "by": "tmthing2"
+ },
+ "im-normal": {
+  "name": "TOTAL DISARRAY 2048",
+  "type": "Instrument",
+  "by": "jovee"
+ },
+ "fearful-gain": {
+  "name": "FearfulGain",
+  "type": "Gain",
+  "by": "tmthing2"
+ },
+ "final-cat-pro": {
+  "name": "Final Cat Pro",
+  "type": "Mastering chain",
+  "by": "joa"
  }
 }

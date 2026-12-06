@@ -1005,5 +1005,107 @@
    327
   ],
   "midi": "bass"
+ },
+ "eqgalaxy": {
+  "auto": true,
+  "stage": [
+   294,
+   140,
+   853,
+   640
+  ],
+  "loop": "vp_2",
+  "knob": [
+   659,
+   732
+  ],
+  "lo": 0.15,
+  "hi": 0.9
+ },
+ "im-normal": {
+  "auto": true,
+  "stage": [
+   294,
+   79,
+   853,
+   640
+  ],
+  "midi": "keys"
+ },
+ "fearful-gain": {
+  "auto": true,
+  "stage": [
+   294,
+   140,
+   853,
+   640
+  ],
+  "loop": "vp_2"
+ },
+ "juniz-8": {
+  "auto": true,
+  "stage": [
+   294,
+   79,
+   853,
+   640
+  ],
+  "midi": "keys",
+  "next": [
+   766,
+   117
+  ]
+ },
+ "final-cat-pro": {
+  "auto": true,
+  "stage": [
+   294,
+   140,
+   853,
+   640
+  ],
+  "loop": "vp_2",
+  "knob": [
+   697,
+   612
+  ],
+  "lo": 0.15,
+  "hi": 0.9,
+  "extra": [
+   [
+    10,
+    0.5
+   ],
+   [
+    12,
+    0.9166666666666666
+   ]
+  ]
+ },
+ "g-bus-compressor": {
+  "auto": true,
+  "stage": [
+   484,
+   140,
+   471,
+   640
+  ],
+  "loop": "vp_2",
+  "next": [
+   898,
+   748
+  ]
+ },
+ "kickass-drum-kit": {
+  "auto": true,
+  "stage": [
+   205,
+   79,
+   1030,
+   601
+  ],
+  "midi": "drums",
+  "ilist": true,
+  "check": "preset-list"
  }
 }
