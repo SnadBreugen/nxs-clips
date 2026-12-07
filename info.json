@@ -372,5 +372,35 @@
   "name": "Final Cat Pro",
   "type": "Mastering chain",
   "by": "joa"
+ },
+ "graphical-delay": {
+  "name": "Graphical Delay",
+  "type": "Multi-tap delay",
+  "by": "olosch"
+ },
+ "lost-my-marbles": {
+  "name": "lostmymarbles",
+  "type": "Marble sequencer",
+  "by": "ellipsenpark"
+ },
+ "leveling-amplifier": {
+  "name": "Leveling Amplifier",
+  "type": "Optical compressor",
+  "by": "olosch"
+ },
+ "master-precision": {
+  "name": "Master Precision",
+  "type": "Mastering chain",
+  "by": "olosch"
+ },
+ "nitida-organ": {
+  "name": "Nitida Organ",
+  "type": "Tonewheel organ",
+  "by": "andreas"
+ },
+ "mf-12-phaser": {
+  "name": "MF-12 Phaser",
+  "type": "Phaser",
+  "by": "olosch"
  }
 }

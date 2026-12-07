@@ -146,6 +146,10 @@
   "v": 1,
   "version": "a7292717-f26c-4450-ab25-eee1ce5670f1"
  },
+ "graphical-delay": {
+  "v": 1,
+  "version": "bec23c28-db93-4aaa-990b-fefd85e4f6bd"
+ },
  "horst-formant-filter": {
   "v": 1,
   "version": "d220f6ef-af09-4ea5-9685-ea98e4e34058"
@@ -177,9 +181,25 @@
   "v": 7,
   "version": "7c6a6e5f-54c9-4e63-bdcf-70a2541fb7c0"
  },
+ "leveling-amplifier": {
+  "v": 1,
+  "version": "b734162b-51fe-4eee-bcb8-c6e8c17b6c16"
+ },
  "lmdrum": {
   "v": 5,
   "version": "61828ed4-2f3e-4dca-a72b-6fa69684a1b6"
+ },
+ "lost-my-marbles": {
+  "v": 1,
+  "version": "340ff937-d7df-4b14-a69f-1e2e0f2ae6fd"
+ },
+ "master-precision": {
+  "v": 1,
+  "version": "d4de95e9-080c-4dc7-80b8-9fad6e4e31cc"
+ },
+ "mf-12-phaser": {
+  "v": 1,
+  "version": "c4cc41e2-09ac-4456-8c62-7075117268be"
  },
  "model-d": {
   "v": 4,
@@ -189,9 +209,21 @@
   "v": 4,
   "version": 30
  },
+ "nitida-keys": {
+  "v": 1,
+  "version": 47
+ },
+ "nitida-organ": {
+  "v": 1,
+  "version": 39
+ },
  "nitidawt": {
   "v": 7,
   "version": 145
+ },
+ "nxs-synth": {
+  "v": 1,
+  "version": "42bc21cb-1e91-4624-899f-7e8d2718601a"
  },
  "nyan": {
   "v": 5,

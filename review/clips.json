@@ -4734,7 +4734,7 @@
   "poster": "posters/eqgalaxy.jpg",
   "dur": 15.2,
   "caption": "BEST AUDIOTOOL EQ FREE by tmthing2 is now on Audiotool. A 500-band equalizer, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_3",
+  "loop": "vp_2",
   "sweep": true,
   "fx": true,
   "presets_all": [],
@@ -4756,7 +4756,7 @@
   "fx": true,
   "presets_all": [],
   "presets_picked": [],
-  "midi": "calling"
+  "midi": "keys"
  },
  {
   "id": "fearful-gain",
@@ -4768,7 +4768,7 @@
   "poster": "posters/fearful-gain.jpg",
   "dur": 15.2,
   "caption": "FearfulGain by tmthing2 is now on Audiotool. A gain, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_1",
+  "loop": "vp_2",
   "sweep": false,
   "fx": true,
   "presets_all": [],
@@ -5180,7 +5180,7 @@
    3,
    4
   ],
-  "midi": "arp"
+  "midi": "keys"
  },
  {
   "id": "final-cat-pro",
@@ -5376,7 +5376,7 @@
    23,
    24
   ],
-  "midi": "arp"
+  "midi": "keys"
  },
  {
   "id": "g-bus-compressor",
@@ -5388,7 +5388,7 @@
   "poster": "posters/g-bus-compressor.jpg",
   "dur": 15.2,
   "caption": "G-Bus Compressor by olosch is now on Audiotool. A bus compressor, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_3",
+  "loop": "vp_2",
   "sweep": false,
   "fx": true,
   "presets_all": [
@@ -5480,5 +5480,1185 @@
    16
   ],
   "midi": null
+ },
+ {
+  "id": "graphical-delay",
+  "name": "Graphical Delay",
+  "type": "Multi-tap delay",
+  "by": "olosch",
+  "v": 1,
+  "file": "clips/graphical-delay_v1.mp4",
+  "poster": "posters/graphical-delay.jpg",
+  "dur": 15.2,
+  "caption": "Graphical Delay by olosch is now on Audiotool. A multi-tap delay, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_1",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "Classic 1/4 Send"
+   ],
+   [
+    2,
+    "Dotted 8th Stereo"
+   ],
+   [
+    3,
+    "Crisp 1/16 Ping-Pong"
+   ],
+   [
+    4,
+    "Skip-Beat Triplets"
+   ],
+   [
+    5,
+    "Tape Echo Warmth"
+   ],
+   [
+    6,
+    "Slapback Room"
+   ],
+   [
+    7,
+    "Dub Ambient Space"
+   ],
+   [
+    8,
+    "RESET ECHOES"
+   ],
+   [
+    9,
+    "Swelling Repeats"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   3,
+   5,
+   7
+  ],
+  "midi": null
+ },
+ {
+  "id": "lost-my-marbles",
+  "name": "lostmymarbles",
+  "type": "Marble sequencer",
+  "by": "ellipsenpark",
+  "v": 1,
+  "file": "clips/lost-my-marbles_v1.mp4",
+  "poster": "posters/lost-my-marbles.jpg",
+  "dur": 15.3,
+  "caption": "lostmymarbles by ellipsenpark is now on Audiotool. A marble sequencer, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": false,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": "calling"
+ },
+ {
+  "id": "leveling-amplifier",
+  "name": "Leveling Amplifier",
+  "type": "Optical compressor",
+  "by": "olosch",
+  "v": 1,
+  "file": "clips/leveling-amplifier_v1.mp4",
+  "poster": "posters/leveling-amplifier.jpg",
+  "dur": 15.2,
+  "caption": "Leveling Amplifier by olosch is now on Audiotool. An optical compressor, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_2",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "In Your Face Vocal"
+   ],
+   [
+    2,
+    "Gentle Acoustic Singer"
+   ],
+   [
+    3,
+    "Vintage Broadcast Announcer"
+   ],
+   [
+    4,
+    "Backing Vocal Bus"
+   ],
+   [
+    5,
+    "Electric Bass - Solid Anchor"
+   ],
+   [
+    6,
+    "Upright Acoustic Bass"
+   ],
+   [
+    7,
+    "Synth Bass Leveler"
+   ],
+   [
+    8,
+    "Motown Thump Bass"
+   ],
+   [
+    9,
+    "Snare Fat Glue"
+   ],
+   [
+    10,
+    "Drum Parallel Smash"
+   ],
+   [
+    11,
+    "Overhead Room Tamer"
+   ],
+   [
+    12,
+    "Electronic Drum Bus"
+   ],
+   [
+    13,
+    "Warm Tube Electric Guitar"
+   ],
+   [
+    14,
+    "Clean Single-Coil Funk Comp"
+   ],
+   [
+    15,
+    "Acoustic Strum Leveler"
+   ],
+   [
+    16,
+    "Mellow Jazz Archtop"
+   ],
+   [
+    17,
+    null
+   ],
+   [
+    18,
+    "Piano & Strings Warmth"
+   ],
+   [
+    19,
+    "Brass & Horn Section"
+   ],
+   [
+    20,
+    "Heavy Opto Crush & Heat"
+   ],
+   [
+    21,
+    "Gentle Tape Parallel Shine"
+   ],
+   [
+    22,
+    "Lead Vocal - Silk & Glue"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   2,
+   6,
+   12
+  ],
+  "midi": null
+ },
+ {
+  "id": "nitida-keys",
+  "name": "Nitida Keys",
+  "type": "Stage piano",
+  "by": "andreas",
+  "v": 1,
+  "file": "clips/nitida-keys_v1.mp4",
+  "poster": "posters/nitida-keys.jpg",
+  "dur": 15.3,
+  "caption": "Nitida Keys by andreas is now on Audiotool. A stage piano, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "Soft Ballad"
+   ],
+   [
+    2,
+    "Ballad Grand Pad"
+   ],
+   [
+    3,
+    "TINE · TONEBAR"
+   ],
+   [
+    4,
+    "Salamander Grand Piano V3"
+   ],
+   [
+    5,
+    "Strings Under Piano"
+   ],
+   [
+    6,
+    "close, present, even"
+   ],
+   [
+    7,
+    "full, open, long"
+   ],
+   [
+    8,
+    "close, present, even"
+   ],
+   [
+    9,
+    "TINE · TONEBAR"
+   ],
+   [
+    10,
+    "Salamander Grand Piano V3"
+   ],
+   [
+    11,
+    "Dance Piano"
+   ],
+   [
+    12,
+    "full, open, long"
+   ],
+   [
+    13,
+    "close, present, even"
+   ],
+   [
+    14,
+    "TINE · TONEBAR"
+   ],
+   [
+    15,
+    "Salamander Grand Piano V3"
+   ],
+   [
+    16,
+    "Smoky Reed"
+   ],
+   [
+    17,
+    "Salamander Grand Piano V3"
+   ],
+   [
+    18,
+    "close, present, even"
+   ],
+   [
+    19,
+    "full, open, long"
+   ],
+   [
+    20,
+    "Soul Reed"
+   ],
+   [
+    21,
+    "Gospel Tine Pad"
+   ],
+   [
+    22,
+    "Salamander Grand Piano V3"
+   ],
+   [
+    23,
+    "Soul Tine Trem"
+   ],
+   [
+    24,
+    "Salamander Grand Piano V3"
+   ],
+   [
+    25,
+    "Honky Bar"
+   ],
+   [
+    26,
+    "Driven Reed"
+   ],
+   [
+    27,
+    "TINE · TONEBAR"
+   ],
+   [
+    28,
+    "Salamander Grand Piano V3"
+   ],
+   [
+    29,
+    "full, open, long"
+   ],
+   [
+    30,
+    "Worship Pad Piano"
+   ],
+   [
+    31,
+    "TINE · TONEBAR"
+   ],
+   [
+    32,
+    "Swell Pad Keys"
+   ],
+   [
+    33,
+    "soft felt, dark, intimate"
+   ],
+   [
+    34,
+    "full, open, long"
+   ],
+   [
+    35,
+    "Concert Hall"
+   ],
+   [
+    36,
+    "Chamber Room"
+   ],
+   [
+    37,
+    "Romantic Grand"
+   ],
+   [
+    38,
+    "close, present, even"
+   ],
+   [
+    39,
+    "woody, boxy, shorter"
+   ],
+   [
+    40,
+    "soft felt, dark, intimate"
+   ],
+   [
+    41,
+    "Bedroom Felt"
+   ],
+   [
+    42,
+    "TINE · TONEBAR"
+   ],
+   [
+    43,
+    "Salamander Grand Piano V3"
+   ],
+   [
+    44,
+    "soft felt, dark, intimate"
+   ],
+   [
+    45,
+    "full, open, long"
+   ],
+   [
+    46,
+    "Grand + Strings"
+   ],
+   [
+    47,
+    "TINE · TONEBAR"
+   ],
+   [
+    48,
+    "Salamander Grand Piano V3"
+   ],
+   [
+    49,
+    "Octave Grand"
+   ],
+   [
+    50,
+    "TINE · TONEBAR"
+   ],
+   [
+    51,
+    "Suitcase Pan"
+   ],
+   [
+    52,
+    "Chorus Dream"
+   ],
+   [
+    53,
+    "Glass Tines"
+   ],
+   [
+    54,
+    "Reed Classic"
+   ],
+   [
+    55,
+    "Reed Tremolo"
+   ],
+   [
+    56,
+    "PICKUPS · FILTERS"
+   ],
+   [
+    57,
+    "Muted Clav"
+   ],
+   [
+    58,
+    "Clav Phaser"
+   ],
+   [
+    59,
+    "Neck − Bridge"
+   ],
+   [
+    60,
+    "Neck + Bridge"
+   ],
+   [
+    61,
+    "TINE · TONEBAR"
+   ],
+   [
+    62,
+    "Salamander Grand Piano V3"
+   ],
+   [
+    63,
+    "Soft Ballad"
+   ],
+   [
+    64,
+    "Ballad Grand Pad"
+   ],
+   [
+    65,
+    "TINE · TONEBAR"
+   ],
+   [
+    66,
+    "Salamander Grand Piano V3"
+   ],
+   [
+    67,
+    "Strings Under Piano"
+   ],
+   [
+    68,
+    "close, present, even"
+   ],
+   [
+    69,
+    "full, open, long"
+   ],
+   [
+    70,
+    "close, present, even"
+   ],
+   [
+    71,
+    "TINE · TONEBAR"
+   ],
+   [
+    72,
+    "Salamander Grand Piano V3"
+   ],
+   [
+    73,
+    "Dance Piano"
+   ],
+   [
+    74,
+    "full, open, long"
+   ],
+   [
+    75,
+    "close, present, even"
+   ],
+   [
+    76,
+    "TINE · TONEBAR"
+   ],
+   [
+    77,
+    "Salamander Grand Piano V3"
+   ],
+   [
+    78,
+    "Smoky Reed"
+   ],
+   [
+    79,
+    "Salamander Grand Piano V3"
+   ],
+   [
+    80,
+    "close, present, even"
+   ],
+   [
+    81,
+    "full, open, long"
+   ],
+   [
+    82,
+    "Soul Reed"
+   ],
+   [
+    83,
+    "Gospel Tine Pad"
+   ],
+   [
+    84,
+    "Salamander Grand Piano V3"
+   ],
+   [
+    85,
+    "Soul Tine Trem"
+   ],
+   [
+    86,
+    "Salamander Grand Piano V3"
+   ],
+   [
+    87,
+    "Honky Bar"
+   ],
+   [
+    88,
+    "Driven Reed"
+   ],
+   [
+    89,
+    "TINE · TONEBAR"
+   ],
+   [
+    90,
+    "Salamander Grand Piano V3"
+   ],
+   [
+    91,
+    "full, open, long"
+   ],
+   [
+    92,
+    "Worship Pad Piano"
+   ],
+   [
+    93,
+    "TINE · TONEBAR"
+   ],
+   [
+    94,
+    "Swell Pad Keys"
+   ],
+   [
+    95,
+    "soft felt, dark, intimate"
+   ],
+   [
+    96,
+    "full, open, long"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   3,
+   4,
+   6
+  ],
+  "midi": "keys"
+ },
+ {
+  "id": "master-precision",
+  "name": "Master Precision",
+  "type": "Mastering chain",
+  "by": "olosch",
+  "v": 1,
+  "file": "clips/master-precision_v1.mp4",
+  "poster": "posters/master-precision.jpg",
+  "dur": 15.2,
+  "caption": "Master Precision by olosch is now on Audiotool. A mastering chain, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_5",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "Streaming Master (-14 LUFS)"
+   ],
+   [
+    2,
+    "ELECTRONIC"
+   ],
+   [
+    3,
+    "Analog Warmth & Glue"
+   ],
+   [
+    4,
+    "Acoustic & Classical Clean"
+   ],
+   [
+    5,
+    "Modern Pop Polish"
+   ],
+   [
+    6,
+    "Hip-Hop & Trap Heavy"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "midi": null
+ },
+ {
+  "id": "nitida-organ",
+  "name": "Nitida Organ",
+  "type": "Tonewheel organ",
+  "by": "andreas",
+  "v": 1,
+  "file": "clips/nitida-organ_v1.mp4",
+  "poster": "posters/nitida-organ.jpg",
+  "dur": 15.3,
+  "caption": "Nitida Organ by andreas is now on Audiotool. A tonewheel organ, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "Gospel Comping"
+   ],
+   [
+    2,
+    "Shout Build (Wheel)"
+   ],
+   [
+    3,
+    "Praise Break"
+   ],
+   [
+    4,
+    "Hymn Choir"
+   ],
+   [
+    5,
+    "Testimony"
+   ],
+   [
+    6,
+    "Soft Tonewheel"
+   ],
+   [
+    7,
+    "Expression Swell"
+   ],
+   [
+    8,
+    "Jazz Trio"
+   ],
+   [
+    9,
+    "Bebop Lines"
+   ],
+   [
+    10,
+    "Ballad Flutes"
+   ],
+   [
+    11,
+    "Soul Jazz"
+   ],
+   [
+    12,
+    "Hard Bop Solo"
+   ],
+   [
+    13,
+    "Smoky Club"
+   ],
+   [
+    14,
+    "Jazz Waltz"
+   ],
+   [
+    15,
+    "Late Set Whisper"
+   ],
+   [
+    16,
+    "Big Band Shout"
+   ],
+   [
+    17,
+    "Rock Organ"
+   ],
+   [
+    18,
+    "Hard Rock Grind"
+   ],
+   [
+    19,
+    "Prog Fanfare"
+   ],
+   [
+    20,
+    "Psychedelic Swirl"
+   ],
+   [
+    21,
+    "Garage Stab"
+   ],
+   [
+    22,
+    "Heavy Riff"
+   ],
+   [
+    23,
+    "Stadium Pad"
+   ],
+   [
+    24,
+    "Screaming Lead (Wheel)"
+   ],
+   [
+    25,
+    "Blues Classic"
+   ],
+   [
+    26,
+    "Slow Blues"
+   ],
+   [
+    27,
+    "Blues Shuffle"
+   ],
+   [
+    28,
+    "Roadhouse"
+   ],
+   [
+    29,
+    "Juke Joint Spring"
+   ],
+   [
+    30,
+    "Hollow Cry"
+   ],
+   [
+    31,
+    "Boogie Woogie"
+   ],
+   [
+    32,
+    "Detroit Soul"
+   ],
+   [
+    33,
+    "Funk Stab"
+   ],
+   [
+    34,
+    "Funk Clave"
+   ],
+   [
+    35,
+    "Neo-Soul"
+   ],
+   [
+    36,
+    "Soft Tonewheel"
+   ],
+   [
+    37,
+    "Southern Soul"
+   ],
+   [
+    38,
+    "Reggae Bubble"
+   ],
+   [
+    39,
+    "Ska Upstroke"
+   ],
+   [
+    40,
+    "Latin Boogaloo"
+   ],
+   [
+    41,
+    "Worship & Church"
+   ],
+   [
+    42,
+    "Worship Swell (Pedal)"
+   ],
+   [
+    43,
+    "Sanctuary Hymn"
+   ],
+   [
+    44,
+    "Altar Call"
+   ],
+   [
+    45,
+    "Choir Loft"
+   ],
+   [
+    46,
+    "Revival"
+   ],
+   [
+    47,
+    "Communion Soft"
+   ],
+   [
+    48,
+    "Upper Rotary Only"
+   ],
+   [
+    49,
+    "Pop & Ballad"
+   ],
+   [
+    50,
+    "Pop Ballad"
+   ],
+   [
+    51,
+    "Pop Pad"
+   ],
+   [
+    52,
+    "Bright Pop"
+   ],
+   [
+    53,
+    "Bell Tones"
+   ],
+   [
+    54,
+    "Whistle Top"
+   ],
+   [
+    55,
+    "Indie Organ"
+   ],
+   [
+    56,
+    "Percussive Pluck"
+   ],
+   [
+    57,
+    "Cinema Swell"
+   ],
+   [
+    58,
+    "60s Transistor"
+   ],
+   [
+    59,
+    "Combo Flute"
+   ],
+   [
+    60,
+    "Garage Combo"
+   ],
+   [
+    61,
+    "Surf Spring"
+   ],
+   [
+    62,
+    "Beat Group"
+   ],
+   [
+    63,
+    "Transistor 2"
+   ],
+   [
+    64,
+    "Reed Tab Lead"
+   ],
+   [
+    65,
+    "Flute Tabs"
+   ],
+   [
+    66,
+    "Psych Carnival"
+   ],
+   [
+    67,
+    "Pipe & Classical"
+   ],
+   [
+    68,
+    "Full Organ"
+   ],
+   [
+    69,
+    "Flute Duet"
+   ],
+   [
+    70,
+    "Cornet Solo"
+   ],
+   [
+    71,
+    "Quiet Gedackt"
+   ],
+   [
+    72,
+    "Bright Plenum"
+   ],
+   [
+    73,
+    "Toccata"
+   ],
+   [
+    74,
+    "Chapel Tremulant"
+   ],
+   [
+    75,
+    "Processional"
+   ],
+   [
+    76,
+    "Pads & Ambient"
+   ],
+   [
+    77,
+    "Dusty Tape"
+   ],
+   [
+    78,
+    "Soft Tonewheel"
+   ],
+   [
+    79,
+    "Chill Hop"
+   ],
+   [
+    80,
+    "Half-Speed Wobble"
+   ],
+   [
+    81,
+    "Reverb Cabinet"
+   ],
+   [
+    82,
+    "Glass Choir"
+   ],
+   [
+    83,
+    "Walking Pluck Bass"
+   ],
+   [
+    84,
+    "Synth Pedal"
+   ],
+   [
+    85,
+    "Deep Soft Pedal"
+   ],
+   [
+    86,
+    "Transistor Bass"
+   ],
+   [
+    87,
+    "Pipe Pedal 16"
+   ],
+   [
+    88,
+    "Funk Pedal"
+   ],
+   [
+    89,
+    "Organ Trio Bass"
+   ],
+   [
+    90,
+    "Sunday Shout"
+   ],
+   [
+    91,
+    "Gospel Comping"
+   ],
+   [
+    92,
+    "Shout Build (Wheel)"
+   ],
+   [
+    93,
+    "Praise Break"
+   ],
+   [
+    94,
+    "Hymn Choir"
+   ],
+   [
+    95,
+    "Testimony"
+   ],
+   [
+    96,
+    "Soft Tonewheel"
+   ]
+  ],
+  "presets_picked": [
+   21,
+   33,
+   56,
+   83
+  ],
+  "midi": "organ"
+ },
+ {
+  "id": "mf-12-phaser",
+  "name": "MF-12 Phaser",
+  "type": "Phaser",
+  "by": "olosch",
+  "v": 1,
+  "file": "clips/mf-12-phaser_v1.mp4",
+  "poster": "posters/mf-12-phaser.jpg",
+  "dur": 15.2,
+  "caption": "MF-12 Phaser by olosch is now on Audiotool. A phaser, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_2",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "Deep Space 12-Stage"
+   ],
+   [
+    2,
+    "Vintage 6-Stage Stomp"
+   ],
+   [
+    3,
+    "Screaming Reso Peak"
+   ],
+   [
+    4,
+    "Fast Ring-Mod Texture"
+   ],
+   [
+    5,
+    "Laser Pew-Pew Zap"
+   ],
+   [
+    6,
+    "Liquid Rotary Speaker"
+   ],
+   [
+    7,
+    "Allpass Vibrato"
+   ],
+   [
+    8,
+    "Dub Chords Bubble"
+   ],
+   [
+    9,
+    "Electric Piano Shimmer"
+   ],
+   [
+    10,
+    "Funk Clavinet Bite"
+   ],
+   [
+    11,
+    "Psychedelic Guitar Solo"
+   ],
+   [
+    12,
+    "Vocal Formant Shift"
+   ],
+   [
+    13,
+    "Sub-Bass Sweeper"
+   ],
+   [
+    14,
+    "Acid Bubbler"
+   ],
+   [
+    15,
+    "Warm Analog Pad"
+   ],
+   [
+    16,
+    "Drum Bus Jet Flange"
+   ],
+   [
+    17,
+    "Subtle Master Thickener"
+   ],
+   [
+    18,
+    "Underwater Drone"
+   ],
+   [
+    19,
+    "Slow Ocean Breeze"
+   ],
+   [
+    20,
+    "Dirty Tape OTA Crunch"
+   ],
+   [
+    21,
+    "Alien Transmission"
+   ],
+   [
+    22,
+    "Hollow Glass Bell"
+   ],
+   [
+    23,
+    "Factory Default"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   6,
+   12,
+   18
+  ],
+  "midi": null
+ },
+ {
+  "id": "nxs-synth",
+  "name": "NXS Synth",
+  "type": "Synth",
+  "by": "pedro_lucas_mota_de_sena",
+  "v": 1,
+  "file": "clips/nxs-synth_v1.mp4",
+  "poster": "posters/nxs-synth.jpg",
+  "dur": 15.3,
+  "caption": "NXS Synth by pedro_lucas_mota_de_sena is now on Audiotool. A synth, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": true,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": "calling"
  }
 ]
