@@ -48,7 +48,7 @@ Link (nur mit Audiotool-Konto): https://script.google.com/a/macros/audiotool.com
 Quelltext: `gapp/Code.gs` und `gapp/Index.html` (Apps-Script-Projekt von Snad). Daten im Drive-Ordner "NXS Clips":
 - `nxs-catalog.json`: schreibt die Pipeline (neue Datei pro Lauf, alte in den Papierkorb), enthält Clips mit Drive-Datei-ID, `rendered_t` und `done`-Notizen.
 - `nxs-review.json`: schreibt nur die Seite (Status, Änderungswünsche, Render-Wünsche `render` mit Zeitstempel `t`, Captions, Protokoll). Ein Render-Wunsch ist offen, solange `render.t` größer als `rendered_t` im Katalog ist.
-- Ordner `Werkstatt` und `Approved` mit den Videos. Approve verschiebt die Datei, Captions.txt in Approved schreibt die Seite.
+- Ordner `Werkstatt` und `Approved` mit den Videos. Approve verschiebt die Datei, neben jedem approvten Video legt die Seite eine Textdatei mit der Caption (gleicher Name, .txt).
 
 ### Täglicher Abgleich mit der Google-Seite
 

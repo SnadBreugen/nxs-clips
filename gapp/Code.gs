@@ -1,4 +1,4 @@
-// NXS clip review, Google Workspace Web-App (v2.8)
+// NXS clip review, Google Workspace Web-App (v2.9)
 // Sofort-Render: "Apply" startet die GitHub Action render.yml im Repo nxs-clips. Die Action meldet sich ueber doPost zurueck
 // (zweite Bereitstellung "Anyone", geschuetzt mit HOOK_SECRET). GitHub-Schluessel: Script-Eigenschaft GH_TOKEN.
 // Daten: nxs-catalog.json (schreibt die Render-Pipeline), nxs-review.json (schreibt nur diese Seite)
@@ -129,17 +129,33 @@ function moveFile_(fileId, folderId) {
   try { DriveApp.getFileById(fileId).moveTo(DriveApp.getFolderById(folderId)); } catch (err) { Logger.log(err); }
 }
 
+// Pro approvtem Clip eine Textdatei mit der Caption neben dem Video in Approved (Name wie das Video, .txt).
+// Die Datei-ID steht in review.clips[id].capFile, damit Umbenennen nichts kaputt macht. Aendert sich die
+// Videodatei (Neu-Render), bekommt die Textdatei den neuen Videonamen. Nicht mehr approvte Clips: Textdatei weg.
 function captions_(cat, r) {
-  const lines = [];
+  const folder = DriveApp.getFolderById(APPR);
   cat.clips.forEach(e => {
     const c = r.clips[e.id];
-    if (c && c.status === 'approved') lines.push(e.name + ' (v' + e.v + ')\n' + (c.caption || e.caption));
+    if (!c) return;
+    let f = null;
+    if (c.capFile) { try { f = DriveApp.getFileById(c.capFile); if (f.isTrashed()) f = null; } catch (err) { f = null; } }
+    if (c.status === 'approved') {
+      const text = (c.caption || e.caption || '') + '\n';
+      let base = e.name + '_v' + e.v;
+      try { base = DriveApp.getFileById(e.file).getName().replace(/\.mp4$/i, ''); } catch (err) { Logger.log(err); }
+      if (!f) { f = folder.createFile(base + '.txt', text, MimeType.PLAIN_TEXT); c.capFile = f.getId(); }
+      else {
+        if (f.getBlob().getDataAsString() !== text) f.setContent(text);
+        if (c.capFor && c.capFor !== e.file) f.setName(base + '.txt');
+      }
+      c.capFor = e.file;
+    } else if (f) {
+      f.setTrashed(true); delete c.capFile; delete c.capFor;
+    }
   });
-  const folder = DriveApp.getFolderById(APPR);
-  const it = folder.getFilesByName('Captions.txt');
-  const text = lines.join('\n\n') + '\n';
-  if (it.hasNext()) it.next().setContent(text);
-  else folder.createFile('Captions.txt', text, MimeType.PLAIN_TEXT);
+  // die fruehere Sammeldatei gibt es nicht mehr
+  const old = folder.getFilesByName('Captions.txt');
+  while (old.hasNext()) old.next().setTrashed(true);
 }
 
 function describe_(p) {
@@ -176,6 +192,7 @@ function act(id, type, payload) {
       c.status = 'parked';
       if (payload) c.request = { t, by, text: payload };
       c.log.push({ t, by, text: 'Moved to Needs work' + (payload ? ': ' + payload : '') });
+      captions_(cat, r);
     } else if (type === 'unpark') {
       c.status = 'werkstatt'; c.log.push({ t, by, text: 'Back to in progress' });
     } else if (type === 'seen') {
@@ -255,7 +272,7 @@ function doPost(e) {
         while (old.hasNext()) { const f = old.next(); if (f.getId() !== keep.getId()) f.setTrashed(true); }
         (q.trash || []).forEach(id => { try { DriveApp.getFileById(id).setTrashed(true); } catch (err) { Logger.log(err); } });
         const cat = JSON.parse(q.json), r = review_();
-        if (cat.clips.some(x => (r.clips[x.id] || {}).status === 'approved')) captions_(cat, r);
+        captions_(cat, r); saveReview_(r);
       } finally { lock.releaseLock(); }
       return out({ ok: true });
     }
