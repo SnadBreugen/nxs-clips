@@ -201,6 +201,10 @@
   "v": 1,
   "version": "c4cc41e2-09ac-4456-8c62-7075117268be"
  },
+ "model-ac-1984": {
+  "v": 2,
+  "version": "c35cebc2-a9be-4bce-9c44-40d8e533b1ba"
+ },
  "model-d": {
   "v": 4,
   "version": "f51e3a53-1415-4697-9561-5f813bb6c769"
@@ -221,6 +225,14 @@
   "v": 7,
   "version": 145
  },
+ "noise-remover": {
+  "v": 2,
+  "version": "e322f05a-38e5-4caf-8554-0626ea4ef776"
+ },
+ "nxs-dj-rig-v3": {
+  "v": 1,
+  "version": "fd391689-b0af-4e41-9963-cc31676cb1a2"
+ },
  "nxs-synth": {
   "v": 1,
   "version": "42bc21cb-1e91-4624-899f-7e8d2718601a"
@@ -229,13 +241,24 @@
   "v": 5,
   "version": "7a68fb07-e72c-4762-ac4f-a735c7539f27"
  },
+ "octaver": {
+  "v": 1,
+  "version": "8eadaade-af06-4e16-88cd-b0af8582282b"
+ },
  "opal": {
   "v": 4,
   "version": "91e8d8b2-47d6-418b-95a8-4674a507d48f"
  },
+ "parlour": {
+  "failed": "8e18c602-5152-4e41-88d4-2870ce4fa7b5"
+ },
  "quack": {
   "v": 3,
   "version": "cc61e91a-e04a-45db-97f4-fb6c87e233c2"
+ },
+ "rec-sample": {
+  "v": 1,
+  "version": "39b21e82-1fef-44ad-943e-f335d2abd8b9"
  },
  "reese": {
   "v": 5,
@@ -244,6 +267,13 @@
  "rhythm-wah": {
   "v": 4,
   "version": "f04272f3-8f56-417f-ba58-551f48da9b6e"
+ },
+ "rorschach-v0-1-8": {
+  "failed": "dfaf2db4-82fb-44ea-9349-e13ab02656f2"
+ },
+ "schimmer": {
+  "v": 1,
+  "version": "2cf9bfe1-ea8b-410d-8db2-8c656e35a0f5"
  },
  "sid": {
   "v": 5,

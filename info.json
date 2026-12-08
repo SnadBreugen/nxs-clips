@@ -402,5 +402,35 @@
   "name": "MF-12 Phaser",
   "type": "Phaser",
   "by": "olosch"
+ },
+ "model-ac-1984": {
+  "name": "Model AC-1984",
+  "type": "Reverb",
+  "by": "sumad"
+ },
+ "noise-remover": {
+  "name": "Noise Remover",
+  "type": "Noise reduction",
+  "by": "olosch"
+ },
+ "rec-sample": {
+  "name": "REC SAMPLE",
+  "type": "Sampler",
+  "by": "sumad"
+ },
+ "nxs-dj-rig-v3": {
+  "name": "NXS DJ Rig",
+  "type": "Dj effect",
+  "by": "imnotlilzee"
+ },
+ "octaver": {
+  "name": "Octaver",
+  "type": "Octaver",
+  "by": "olosch"
+ },
+ "schimmer": {
+  "name": "SCHIMMER",
+  "type": "Piano synth",
+  "by": "jayfk"
  }
 }

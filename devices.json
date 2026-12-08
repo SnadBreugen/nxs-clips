@@ -1213,5 +1213,152 @@
     0.25
    ]
   ]
+ },
+ "model-ac-1984": {
+  "auto": true,
+  "stage": [
+   205,
+   140,
+   1030,
+   515
+  ],
+  "loop": "vp_2",
+  "knob": [
+   835,
+   367
+  ],
+  "lo": 0.15,
+  "hi": 0.9,
+  "extra": []
+ },
+ "parlour": {
+  "auto": true,
+  "stage": [
+   205,
+   79,
+   1030,
+   462
+  ],
+  "midi": "drums",
+  "ilist": true,
+  "check": "preset-list"
+ },
+ "noise-remover": {
+  "auto": true,
+  "stage": [
+   205,
+   140,
+   1030,
+   515
+  ],
+  "loop": "vp_2",
+  "next": [
+   1168,
+   200
+  ]
+ },
+ "rec-sample": {
+  "auto": true,
+  "stage": [
+   294,
+   79,
+   853,
+   640
+  ],
+  "midi": "keys",
+  "knob": [
+   783,
+   395
+  ],
+  "lo": 0.15,
+  "hi": 0.9,
+  "extra": [
+   [
+    2,
+    0.0
+   ],
+   [
+    6,
+    0.5
+   ]
+  ]
+ },
+ "nxs-dj-rig-v3": {
+  "auto": true,
+  "stage": [
+   294,
+   140,
+   853,
+   640
+  ],
+  "loop": "vp_2",
+  "knob": [
+   618,
+   441
+  ],
+  "lo": 0.15,
+  "hi": 0.9,
+  "extra": [
+   [
+    7,
+    0.0
+   ],
+   [
+    8,
+    0.2
+   ]
+  ]
+ },
+ "rorschach-v0-1-8": {
+  "auto": true,
+  "stage": [
+   205,
+   79,
+   1030,
+   601
+  ],
+  "midi": "keys",
+  "ilist": true,
+  "check": "preset-list"
+ },
+ "octaver": {
+  "auto": true,
+  "stage": [
+   205,
+   140,
+   1030,
+   412
+  ],
+  "loop": "vp_2",
+  "next": [
+   1059,
+   179
+  ]
+ },
+ "schimmer": {
+  "auto": true,
+  "stage": [
+   294,
+   79,
+   853,
+   640
+  ],
+  "midi": "keys",
+  "knob": [
+   922,
+   235
+  ],
+  "lo": 0.15,
+  "hi": 0.9,
+  "extra": [
+   [
+    28,
+    0.09333333333333332
+   ],
+   [
+    31,
+    0.14285714285714285
+   ]
+  ]
  }
 }
