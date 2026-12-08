@@ -158,6 +158,13 @@ function captions_(cat, r) {
   while (old.hasNext()) old.next().setTrashed(true);
 }
 
+// Einmal von Hand ausfuehren: Textdateien fuer alle schon approvten Clips anlegen
+function rebuildCaptions() {
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try { const r = review_(); captions_(catalog_(), r); saveReview_(r); } finally { lock.releaseLock(); }
+  Logger.log('Caption-Dateien angelegt.');
+}
+
 function describe_(p) {
   const parts = [p.fx ? 'reverb and delay on' : 'reverb and delay off'];
   if (p.midi) parts.push('MIDI ' + (p.midiName || p.midi));
