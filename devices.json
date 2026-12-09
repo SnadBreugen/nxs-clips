@@ -612,7 +612,17 @@
    646
   ],
   "lo": 0.15,
-  "hi": 0.9
+  "hi": 0.9,
+  "extra": [
+   [
+    1,
+    0.0
+   ],
+   [
+    4,
+    0.8
+   ]
+  ]
  },
  "al-dente": {
   "auto": true,
@@ -1360,5 +1370,117 @@
     0.14285714285714285
    ]
   ]
+ },
+ "ooough": {
+  "auto": true,
+  "stage": [
+   294,
+   140,
+   853,
+   640
+  ],
+  "loop": "vp_2"
+ },
+ "sedere-di-gatto": {
+  "auto": true,
+  "stage": [
+   294,
+   79,
+   853,
+   640
+  ],
+  "midi": "keys",
+  "knob": [
+   903,
+   322
+  ],
+  "lo": 0.15,
+  "hi": 0.9,
+  "extra": [
+   [
+    3,
+    0.0
+   ],
+   [
+    10,
+    0.25
+   ]
+  ]
+ },
+ "paintballs": {
+  "auto": true,
+  "stage": [
+   294,
+   140,
+   853,
+   640
+  ],
+  "loop": "vp_2"
+ },
+ "pitch-tuner": {
+  "auto": true,
+  "stage": [
+   205,
+   140,
+   1030,
+   567
+  ],
+  "loop": "vp_2",
+  "next": [
+   1181,
+   200
+  ]
+ },
+ "spectro-matic": {
+  "auto": true,
+  "stage": [
+   294,
+   79,
+   853,
+   640
+  ],
+  "midi": "keys",
+  "knob": [
+   366,
+   617
+  ],
+  "lo": 0.15,
+  "hi": 0.9,
+  "extra": [
+   [
+    2,
+    0.8120981752908928
+   ],
+   [
+    3,
+    0.3939393939393939
+   ]
+  ]
+ },
+ "program-equalizer": {
+  "auto": true,
+  "stage": [
+   205,
+   140,
+   1030,
+   375
+  ],
+  "loop": "vp_2",
+  "next": [
+   683,
+   477
+  ]
+ },
+ "taster-piano-device": {
+  "auto": true,
+  "stage": [
+   205,
+   79,
+   1030,
+   601
+  ],
+  "midi": "keys",
+  "ilist": true,
+  "check": "preset-list"
  }
 }

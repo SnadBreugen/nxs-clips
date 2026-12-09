@@ -6671,7 +6671,7 @@
   "poster": "posters/model-ac-1984.jpg",
   "dur": 15.2,
   "caption": "Model AC-1984 by sumad is now on Audiotool. A reverb, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_4",
+  "loop": "vp_2",
   "sweep": true,
   "fx": true,
   "presets_all": [],
@@ -6688,7 +6688,7 @@
   "poster": "posters/noise-remover.jpg",
   "dur": 15.2,
   "caption": "Noise Remover by olosch is now on Audiotool. A noise reduction, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_1",
+  "loop": "vp_2",
   "sweep": false,
   "fx": true,
   "presets_all": [
@@ -6752,7 +6752,7 @@
   "fx": true,
   "presets_all": [],
   "presets_picked": [],
-  "midi": "lead"
+  "midi": "keys"
  },
  {
   "id": "nxs-dj-rig-v3",
@@ -6764,7 +6764,7 @@
   "poster": "posters/nxs-dj-rig-v3.jpg",
   "dur": 15.2,
   "caption": "NXS DJ Rig by imnotlilzee is now on Audiotool. A dj effect, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_4",
+  "loop": "vp_2",
   "sweep": true,
   "fx": true,
   "presets_all": [],
@@ -6781,7 +6781,7 @@
   "poster": "posters/octaver.jpg",
   "dur": 15.2,
   "caption": "Octaver by olosch is now on Audiotool. An octaver, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_1",
+  "loop": "vp_2",
   "sweep": false,
   "fx": true,
   "presets_all": [
@@ -6862,5 +6862,304 @@
   "presets_all": [],
   "presets_picked": [],
   "midi": "keys"
+ },
+ {
+  "id": "ooough",
+  "name": "The Ooough",
+  "type": "Saturator",
+  "by": "jovee",
+  "v": 2,
+  "file": "clips/ooough_v2.mp4",
+  "poster": "posters/ooough.jpg",
+  "dur": 15.2,
+  "caption": "The Ooough by jovee is now on Audiotool. A saturator, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_5",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": null
+ },
+ {
+  "id": "sedere-di-gatto",
+  "name": "Sedere di Gatto",
+  "type": "Supersaw synth",
+  "by": "joa",
+  "v": 2,
+  "file": "clips/sedere-di-gatto_v2.mp4",
+  "poster": "posters/sedere-di-gatto.jpg",
+  "dur": 15.3,
+  "caption": "Sedere di Gatto by joa is now on Audiotool. A supersaw synth, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": true,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": "keys"
+ },
+ {
+  "id": "paintballs",
+  "name": "Splatter Bounce",
+  "type": "Toy effect",
+  "by": "wireb1rd",
+  "v": 1,
+  "file": "clips/paintballs_v1.mp4",
+  "poster": "posters/paintballs.jpg",
+  "dur": 15.2,
+  "caption": "Splatter Bounce by wireb1rd is now on Audiotool. A toy effect, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_1",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": null
+ },
+ {
+  "id": "sine",
+  "name": "Sine",
+  "type": "Sine synth",
+  "by": "joa",
+  "v": 1,
+  "file": "clips/sine_v1.mp4",
+  "poster": "posters/sine.jpg",
+  "dur": 15.3,
+  "caption": "Sine by joa is now on Audiotool. A sine synth, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": true,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": "arp"
+ },
+ {
+  "id": "pitch-tuner",
+  "name": "Pitch Tuner",
+  "type": "Pitch correction",
+  "by": "olosch",
+  "v": 1,
+  "file": "clips/pitch-tuner_v1.mp4",
+  "poster": "posters/pitch-tuner.jpg",
+  "dur": 15.2,
+  "caption": "Pitch Tuner by olosch is now on Audiotool. A pitch correction, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_4",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "Modern Trap Hard"
+   ],
+   [
+    2,
+    "Atlanta Robot Snap"
+   ],
+   [
+    3,
+    "Melodic Drill Glider"
+   ],
+   [
+    4,
+    "Hyperpop Bright"
+   ],
+   [
+    5,
+    "Natural Pop Vocal"
+   ],
+   [
+    6,
+    "Gentle Folk Assist"
+   ],
+   [
+    7,
+    "Acoustic Ballad"
+   ],
+   [
+    8,
+    "Transparent Polish"
+   ],
+   [
+    9,
+    "Smooth R&B Runs"
+   ],
+   [
+    10,
+    "Late Night Soul"
+   ],
+   [
+    11,
+    "Neo-Soul Micro Tune"
+   ],
+   [
+    12,
+    "Velvet Lead Vocals"
+   ],
+   [
+    13,
+    "EDM Club Lead"
+   ],
+   [
+    14,
+    "Future Bass Slicer"
+   ],
+   [
+    15,
+    "House Vocal Chop"
+   ],
+   [
+    16,
+    "Deep Tech Drone"
+   ],
+   [
+    17,
+    "Parallel Chorus Double"
+   ],
+   [
+    18,
+    "Subtle Pitch Thickener"
+   ],
+   [
+    19,
+    "Cyberpunk Shifter"
+   ],
+   [
+    20,
+    "Chromatic Free Flow"
+   ],
+   [
+    21,
+    "Vocal Layer Ghost"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   6,
+   11,
+   16
+  ],
+  "midi": null
+ },
+ {
+  "id": "spectro-matic",
+  "name": "Spectral Image Synthesizer",
+  "type": "Spectral generator",
+  "by": "dj-iamepic",
+  "v": 1,
+  "file": "clips/spectro-matic_v1.mp4",
+  "poster": "posters/spectro-matic.jpg",
+  "dur": 15.3,
+  "caption": "Spectral Image Synthesizer by dj-iamepic is now on Audiotool. A spectral generator, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": true,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": "lead"
+ },
+ {
+  "id": "program-equalizer",
+  "name": "Program Equalizer",
+  "type": "Tube equalizer",
+  "by": "olosch",
+  "v": 1,
+  "file": "clips/program-equalizer_v1.mp4",
+  "poster": "posters/program-equalizer.jpg",
+  "dur": 15.2,
+  "caption": "Program Equalizer by olosch is now on Audiotool. A tube equalizer, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_2",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "Kick Drum - Low End Trick"
+   ],
+   [
+    2,
+    "808 Sub Boom & Tighten"
+   ],
+   [
+    3,
+    "Snare Weight & Crack"
+   ],
+   [
+    4,
+    "Drum Bus Glue & Punch"
+   ],
+   [
+    5,
+    "Bass Guitar Definition"
+   ],
+   [
+    6,
+    "Synth Bass Sub Smack"
+   ],
+   [
+    7,
+    "Upright Bass Warmth"
+   ],
+   [
+    8,
+    "Vocal Air & Body"
+   ],
+   [
+    9,
+    "Silky Lead Vocal"
+   ],
+   [
+    10,
+    "Radio / Telephone Vocal"
+   ],
+   [
+    11,
+    "Acoustic Guitar Sparkle"
+   ],
+   [
+    12,
+    "Heavy Electric Rhythm Chunk"
+   ],
+   [
+    13,
+    "16 KCS"
+   ],
+   [
+    14,
+    "Analog Pad Velvet"
+   ],
+   [
+    15,
+    "Lead Synth Piercing Bite"
+   ],
+   [
+    16,
+    "Vintage Rhodes Mellow"
+   ],
+   [
+    17,
+    "30 CPS"
+   ],
+   [
+    18,
+    "60 CPS"
+   ],
+   [
+    19,
+    "10 KCS"
+   ],
+   [
+    20,
+    "Mix Bus - Tape Sat & Smile"
+   ],
+   [
+    21,
+    "Lo-Fi Vintage Vinyl Filter"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   6,
+   11,
+   16
+  ],
+  "midi": null
  }
 ]

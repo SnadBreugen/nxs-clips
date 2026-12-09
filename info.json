@@ -432,5 +432,30 @@
   "name": "SCHIMMER",
   "type": "Piano synth",
   "by": "jayfk"
+ },
+ "ooough": {
+  "name": "The Ooough",
+  "type": "Saturator",
+  "by": "jovee"
+ },
+ "sedere-di-gatto": {
+  "name": "Sedere di Gatto",
+  "type": "Supersaw synth",
+  "by": "joa"
+ },
+ "paintballs": {
+  "name": "Splatter Bounce",
+  "type": "Toy effect",
+  "by": "wireb1rd"
+ },
+ "pitch-tuner": {
+  "name": "Pitch Tuner",
+  "type": "Pitch correction",
+  "by": "olosch"
+ },
+ "spectro-matic": {
+  "name": "Spectral Image Synthesizer",
+  "type": "Spectral generator",
+  "by": "dj-iamepic"
  }
 }

@@ -245,12 +245,28 @@
   "v": 1,
   "version": "8eadaade-af06-4e16-88cd-b0af8582282b"
  },
+ "ooough": {
+  "v": 2,
+  "version": "ea0f666f-353a-467a-aa95-def189a4fef1"
+ },
  "opal": {
   "v": 4,
   "version": "91e8d8b2-47d6-418b-95a8-4674a507d48f"
  },
+ "paintballs": {
+  "v": 1,
+  "version": "05fdda46-ccbf-4c3b-baae-e0970ea372dd"
+ },
  "parlour": {
   "failed": "8e18c602-5152-4e41-88d4-2870ce4fa7b5"
+ },
+ "pitch-tuner": {
+  "v": 1,
+  "version": "85d13b41-cf35-4135-85f6-8d0853a7a147"
+ },
+ "program-equalizer": {
+  "v": 1,
+  "version": "55874a88-5aac-4024-8c7f-9174639028f1"
  },
  "quack": {
   "v": 3,
@@ -275,9 +291,21 @@
   "v": 1,
   "version": "2cf9bfe1-ea8b-410d-8db2-8c656e35a0f5"
  },
+ "sedere-di-gatto": {
+  "v": 2,
+  "version": "f8fd33c2-d98c-44e3-a472-437c53cbce99"
+ },
  "sid": {
   "v": 5,
   "version": "03d75512-ab7c-4b96-b5e9-a38acc6bc28b"
+ },
+ "sine": {
+  "v": 1,
+  "version": "f5931d0f-098d-45ac-a309-4bb8c9f8396d"
+ },
+ "spectro-matic": {
+  "v": 1,
+  "version": "8c148e46-c108-433c-8a8a-aece36e38a47"
  },
  "tape": {
   "v": 6,
@@ -286,6 +314,9 @@
  "tape-echo": {
   "v": 5,
   "version": "ca885b1e-c052-4ab0-a358-d57a9e7d1ca2"
+ },
+ "taster-piano-device": {
+  "failed": "f2c86816-502d-46e4-a304-86ddff15fd0a"
  },
  "teeth": {
   "v": 4,
