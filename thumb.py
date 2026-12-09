@@ -14,11 +14,14 @@ def main(src, name, typ, by, out, t='1'):
     fr = Image.open(tmp).convert('RGB'); a = np.asarray(fr.convert('L')).astype(int)
     diff = abs(a - a[0, 0]) > 12
     rows = np.where(diff.sum(1) > 50)[0]
-    # Device = erster zusammenhaengender Block (darunter folgt mit Luecke der Name)
-    top = rows[0]; bot = top
-    for y in rows:
-        if y - bot > 30: break
-        bot = y
+    # Bloecke mit Luecken > 30 px; die letzten zwei sind Name und "by ...", alles davor ist das Device
+    # (dunkle Devices haben innen Luecken, darum nicht beim ersten Block aufhoeren)
+    g = []; s0 = p = rows[0]
+    for y in rows[1:]:
+        if y - p > 30: g.append((s0, p)); s0 = y
+        p = y
+    g.append((s0, p))
+    top, bot = g[0][0], (g[-3][1] if len(g) >= 3 else g[0][1])
     cols = np.where(diff[top:bot + 1].sum(0) > 20)[0]
     dev = fr.crop((cols[0], top, cols[-1] + 1, bot + 1))
     im = Image.new('RGB', (1080, 1920), BG); d = ImageDraw.Draw(im)
