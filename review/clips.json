@@ -1443,8 +1443,8 @@
   "name": "Quack",
   "type": "Hybrid synth",
   "by": "Que",
-  "v": 3,
-  "file": "clips/quack_v3.mp4",
+  "v": 4,
+  "file": "clips/quack_v4.mp4",
   "poster": "posters/quack.jpg",
   "dur": 15.3,
   "caption": "Quack by Que is now on Audiotool. A hybrid synth, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
@@ -1454,16 +1454,394 @@
   "presets_all": [
    [
     1,
-    "Shape morphs between them."
+    "ANALOG SHAPE"
    ],
    [
     2,
     "SPECTRAL SHAPING"
+   ],
+   [
+    3,
+    "ANALOG SHAPE"
+   ],
+   [
+    4,
+    "REED KEYS"
+   ],
+   [
+    5,
+    "STACK STAB"
+   ],
+   [
+    6,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    7,
+    "HONKY-TONK"
+   ],
+   [
+    8,
+    "Modulator ×1"
+   ],
+   [
+    9,
+    "ANALOG SHAPE"
+   ],
+   [
+    10,
+    "CITY POP POLY"
+   ],
+   [
+    11,
+    "Modulator ×1"
+   ],
+   [
+    12,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    13,
+    "PRESSURE BASS"
+   ],
+   [
+    14,
+    "DEEP SUB"
+   ],
+   [
+    15,
+    "ROLLING REESE"
+   ],
+   [
+    16,
+    "ACID SQUELCH"
+   ],
+   [
+    17,
+    "GROWL FM"
+   ],
+   [
+    18,
+    "RUST BASS"
+   ],
+   [
+    19,
+    "CONVEYOR BASS"
+   ],
+   [
+    20,
+    "At C3 · drag F1 and F2"
+   ],
+   [
+    21,
+    "Modulator ×1"
+   ],
+   [
+    22,
+    "ANALOG SHAPE"
+   ],
+   [
+    23,
+    "BLOWN 808"
+   ],
+   [
+    24,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    25,
+    "ANALOG SHAPE"
+   ],
+   [
+    26,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    27,
+    "TALKING WOBBLE"
+   ],
+   [
+    28,
+    "RUMBLE MID BASS"
+   ],
+   [
+    29,
+    "FM JUMP BASS"
+   ],
+   [
+    30,
+    "ANALOG SHAPE"
+   ],
+   [
+    31,
+    "ANCHOR BASS"
+   ],
+   [
+    32,
+    "ANALOG SHAPE"
+   ],
+   [
+    33,
+    "FRACTURE LEAD"
+   ],
+   [
+    34,
+    "HYPER SAW"
+   ],
+   [
+    35,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    36,
+    "TUBE WHISTLE"
+   ],
+   [
+    37,
+    "TALKBOX LEAD"
+   ],
+   [
+    38,
+    "At C3 · drag F1 and F2"
+   ],
+   [
+    39,
+    "ANALOG SHAPE"
+   ],
+   [
+    40,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    41,
+    "ANALOG SHAPE"
+   ],
+   [
+    42,
+    "At C3 · drag F1 and F2"
+   ],
+   [
+    43,
+    "CARTOON LEAD"
+   ],
+   [
+    44,
+    "HOOVER"
+   ],
+   [
+    45,
+    "PSYCH BRASS"
+   ],
+   [
+    46,
+    "WAVY LEAD"
+   ],
+   [
+    47,
+    "SIREN LEAD"
+   ],
+   [
+    48,
+    "GRIT LEAD"
+   ],
+   [
+    49,
+    "CHANT LEAD"
+   ],
+   [
+    50,
+    "MOUTH BEND"
+   ],
+   [
+    51,
+    "DUB THROW"
+   ],
+   [
+    52,
+    "BAND BRASS"
+   ],
+   [
+    53,
+    "Modulator ×1"
+   ],
+   [
+    54,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    55,
+    "ANALOG SHAPE"
+   ],
+   [
+    56,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    57,
+    "At C3 · drag F1 and F2"
+   ],
+   [
+    58,
+    "ANALOG SHAPE"
+   ],
+   [
+    59,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    60,
+    "PAINTED DUSK"
+   ],
+   [
+    61,
+    "ANALOG SHAPE"
+   ],
+   [
+    62,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    63,
+    "ANALOG SHAPE"
+   ],
+   [
+    64,
+    "DRILL STRINGS"
+   ],
+   [
+    65,
+    "SHOEGAZE WASH"
+   ],
+   [
+    66,
+    "SWELL HALL"
+   ],
+   [
+    67,
+    "FAN PAD"
+   ],
+   [
+    68,
+    "VEIL PAD"
+   ],
+   [
+    69,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    70,
+    "ANALOG SHAPE"
+   ],
+   [
+    71,
+    "NYLON PLUCK"
+   ],
+   [
+    72,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    73,
+    "ANALOG SHAPE"
+   ],
+   [
+    74,
+    "WOOD MALLET"
+   ],
+   [
+    75,
+    "SUPERSAW PLUCK"
+   ],
+   [
+    76,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    77,
+    "TEMPLE BELL"
+   ],
+   [
+    78,
+    "ANALOG SHAPE"
+   ],
+   [
+    79,
+    "FM DETUNE"
+   ],
+   [
+    80,
+    "ANALOG SHAPE"
+   ],
+   [
+    81,
+    "RAVE STAB"
+   ],
+   [
+    82,
+    "FEATHER PLUCK"
+   ],
+   [
+    83,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    84,
+    "BRIDGE ZITHER"
+   ],
+   [
+    85,
+    "FIXED CLANG"
+   ],
+   [
+    86,
+    "FIFTH BELL"
+   ],
+   [
+    87,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    88,
+    "SHEET GONG"
+   ],
+   [
+    89,
+    "ORBIT TEXTURE"
+   ],
+   [
+    90,
+    "WIND TUNNEL"
+   ],
+   [
+    91,
+    "ANALOG SHAPE"
+   ],
+   [
+    92,
+    "TIDAL RESONANCE"
+   ],
+   [
+    93,
+    "SPECTRAL SHAPING"
+   ],
+   [
+    94,
+    "HARMONIC CYCLE"
+   ],
+   [
+    95,
+    "PING-PONG GATE"
+   ],
+   [
+    96,
+    "MIRROR CANON"
    ]
   ],
   "presets_picked": [
-   1,
-   2
+   5,
+   13,
+   14,
+   18
   ],
   "midi": "keys"
  },
@@ -1472,8 +1850,8 @@
   "name": "Reese",
   "type": "Mono bass synth",
   "by": "Snadbrugen",
-  "v": 5,
-  "file": "clips/reese_v5.mp4",
+  "v": 6,
+  "file": "clips/reese_v6.mp4",
   "poster": "posters/reese.jpg",
   "dur": 15.3,
   "caption": "Reese by Snadbrugen is now on Audiotool. A mono bass synth, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
@@ -1551,8 +1929,8 @@
   "name": "Caticom",
   "type": "Chiptune synth",
   "by": "Joa Ebert",
-  "v": 3,
-  "file": "clips/caticom_v3.mp4",
+  "v": 4,
+  "file": "clips/caticom_v4.mp4",
   "poster": "posters/caticom.jpg",
   "dur": 15.3,
   "caption": "Caticom by Joa Ebert is now on Audiotool. A chiptune synth, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
@@ -1585,8 +1963,8 @@
   "name": "Nyan Vocalist",
   "type": "Vocal synth",
   "by": "Joa Ebert",
-  "v": 5,
-  "file": "clips/nyan_v5.mp4",
+  "v": 6,
+  "file": "clips/nyan_v6.mp4",
   "poster": "posters/nyan.jpg",
   "dur": 15.3,
   "caption": "Nyan Vocalist by Joa Ebert is now on Audiotool. A vocal synth, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
@@ -2415,12 +2793,12 @@
   "name": "DUCKott",
   "type": "Three-band compressor",
   "by": "Que",
-  "v": 4,
-  "file": "clips/duckott_v4.mp4",
+  "v": 5,
+  "file": "clips/duckott_v5.mp4",
   "poster": "posters/duckott.jpg",
   "dur": 15.2,
   "caption": "DUCKott by Que is now on Audiotool. A three-band compressor, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "drums",
+  "loop": "vp_5",
   "sweep": false,
   "fx": true,
   "presets_all": [
@@ -2467,9 +2845,9 @@
   ],
   "presets_picked": [
    1,
-   2,
    3,
-   4
+   6,
+   8
   ],
   "midi": null
  },
@@ -2597,12 +2975,12 @@
   "name": "XY Stereo",
   "type": "Stereo tool",
   "by": "Kepz",
-  "v": 4,
-  "file": "clips/xystereo_v4.mp4",
+  "v": 5,
+  "file": "clips/xystereo_v5.mp4",
   "poster": "posters/xystereo.jpg",
   "dur": 15.2,
   "caption": "XY Stereo by Kepz is now on Audiotool. A stereo tool, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "pad",
+  "loop": "vp_3",
   "sweep": true,
   "fx": true,
   "presets_all": [],
@@ -2614,12 +2992,12 @@
   "name": "a-Atlas",
   "type": "Spectral gate",
   "by": "Client",
-  "v": 4,
-  "file": "clips/atlas_v4.mp4",
+  "v": 5,
+  "file": "clips/atlas_v5.mp4",
   "poster": "posters/atlas.jpg",
   "dur": 15.2,
   "caption": "a-Atlas by Client is now on Audiotool. A spectral gate, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "pad",
+  "loop": "vp_1",
   "sweep": true,
   "fx": true,
   "presets_all": [],

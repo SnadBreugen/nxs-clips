@@ -16,7 +16,7 @@
   "version": "98f5f0c1-6a1d-4a4e-aa35-71fb04b36ddb"
  },
  "atlas": {
-  "v": 4,
+  "v": 5,
   "version": "bc5b026d-6d8d-4fe1-9dae-1fbbf09c5396"
  },
  "aurora": {
@@ -60,7 +60,7 @@
   "version": "573f789a-0cb0-4dee-8c03-0b5db10434f8"
  },
  "caticom": {
-  "v": 3,
+  "v": 4,
   "version": "ed899c32-1da7-4ef9-962e-e1ad4f8e84d6"
  },
  "cents": {
@@ -104,7 +104,7 @@
   "version": "24d4708b-b3f1-4b2f-8cff-8b0bc4404140"
  },
  "duckott": {
-  "v": 4,
+  "v": 5,
   "version": "502dddf4-d050-4409-8ff9-26184c7e0a09"
  },
  "ducktame": {
@@ -238,7 +238,7 @@
   "version": "42bc21cb-1e91-4624-899f-7e8d2718601a"
  },
  "nyan": {
-  "v": 5,
+  "v": 6,
   "version": "7a68fb07-e72c-4762-ac4f-a735c7539f27"
  },
  "octaver": {
@@ -269,7 +269,7 @@
   "version": "55874a88-5aac-4024-8c7f-9174639028f1"
  },
  "quack": {
-  "v": 3,
+  "v": 4,
   "version": "cc61e91a-e04a-45db-97f4-fb6c87e233c2"
  },
  "rec-sample": {
@@ -277,7 +277,7 @@
   "version": "39b21e82-1fef-44ad-943e-f335d2abd8b9"
  },
  "reese": {
-  "v": 5,
+  "v": 6,
   "version": "40f0e502-5643-43bf-984c-7f41222d2519"
  },
  "rhythm-wah": {
@@ -331,7 +331,7 @@
   "version": "fcfc6c6a-ea3b-4224-9ff4-5752ec45c4c4"
  },
  "xystereo": {
-  "v": 4,
+  "v": 5,
   "version": "4c95ef81-a7eb-4a2b-aaf4-449a1344d0d3"
  }
 }
