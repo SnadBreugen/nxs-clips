@@ -1,0 +1,26 @@
+YOUTUBE
+Title:
+XY Stereo by Kepz | Stereo tool with XY oscilloscope
+
+Description:
+XY Stereo by Kepz draws the signal as a moving dot with a trail of light: its horizontal position is the left channel, its vertical position the right. A mono sound draws a line, a wide sound a cloud. Each channel has its own input gain and delay. Width runs from mono at 0 % through unchanged at 100 % to boosted at 200 %, pan and output set where and how loud it lands. Use it to fix the balance and width of a sound, or to make oscilloscope art.
+
+Built as an NXS device, it runs in the browser on Audiotool, no install needed.
+
+Try XY Stereo: https://audiotool.com/a-plugins/xystereo/
+All NXS devices: https://audiotool.com/a-plugins
+
+#shorts #audiotool #nxs #musicproduction #mixing #oscilloscope
+
+TIKTOK
+XY Stereo by Kepz. Set level, delay, width and pan, and watch the left and right channels draw a trail of light. Mono draws a line, wide draws a cloud. Runs in the browser on Audiotool.
+Find it at audiotool.com/a-plugins
+
+#audiotool #nxs #musicproducer #mixing #oscilloscope
+
+INSTAGRAM
+XY Stereo by Kepz is now on Audiotool. A stereo tool with an XY oscilloscope: the left and right channels draw a trail of light, a mono sound a line, a wide sound a cloud. Input gain and delay per channel, width from 0 to 200 %, pan and output. Fix the width of a sound or make oscilloscope art. Built as an NXS device, right in the browser.
+
+All NXS devices: link in bio.
+
+#audiotool #nxs #musicproduction #producer #mixing #oscilloscope #stereo #browserdaw
