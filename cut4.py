@@ -5,6 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 # cut4.py <device> <take> <out>
 DEV, TAKE, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 C = json.load(open(os.path.join(ROOT,'devices.json')))[DEV]
+import authors
 INFO = json.load(open(os.path.join(ROOT,'info.json')))[DEV]   # name, type, by
 FPS = 30
 BG = (18, 17, 22)
@@ -47,7 +48,7 @@ def chip(img, x, y, t, right=False, size=44):
 def label(img, x, y, hs=58, ss=30):
     d = ImageDraw.Draw(img)
     d.text((x, y), INFO['name'], font=ImageFont.truetype(EB, hs), fill=(240, 240, 240))
-    d.text((x + 2, y + hs + 14), f"by {INFO['by']}", font=ImageFont.truetype(SM, ss), fill=(150, 150, 150))
+    d.text((x + 2, y + hs + 14), f"by {authors.display(INFO['by'])}", font=ImageFont.truetype(SM, ss), fill=(150, 150, 150))
 
 
 def enc(path, w, h):

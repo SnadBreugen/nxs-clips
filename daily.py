@@ -9,6 +9,7 @@
 Optionen: FORCE=a,b (neu rendern, auch ohne Aenderung), ONLY=a,b (nur diese), MAX=8 (hoechstens so viele Devices pro Lauf), INCLUDE_AUDIOTOOL=1 (auch Audiotools eigene Devices)
 """
 import json, os, re, subprocess, sys, glob, shutil, time
+import authors
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 APLUGINS = os.path.abspath(os.environ.get('APLUGINS', os.path.join(ROOT, '..', 'a-plugins')))
@@ -65,7 +66,7 @@ def caption(info, kind):
     art = 'An' if t[:1].lower() in 'aeiou' or t[:1] == '8' else 'A'
     t2 = t if t[:2].isupper() else t[:1].lower() + t[1:]
     tag = 'audioeffects' if kind == 'vst_effect' else 'drummachine' if re.search(r'drum|beat|kick|rhythm', t.lower()) else 'synthesizer'
-    return (f"{info['name']} by {info['by']} is now on Audiotool. {art} {t2}, built as an NXS device.\n\n"
+    return (f"{info['name']} by {authors.display(info['by'])} is now on Audiotool. {art} {t2}, built as an NXS device.\n\n"
             f"Find all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #{tag}")
 
 
@@ -157,7 +158,7 @@ def main():
                         '-vf', 'scale=360:-2', '-q:v', '4', os.path.join(REVIEW, 'posters', d + '.jpg')], check=True)
         dur = float(sh('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src))
         info = I[d]
-        entry = {'id': d, 'name': info['name'], 'type': info['type'], 'by': info['by'], 'v': v,
+        entry = {'id': d, 'name': info['name'], 'type': info['type'], 'by': authors.display(info['by']), 'v': v,
                  'file': 'clips/' + fn, 'poster': f'posters/{d}.jpg', 'dur': round(dur, 1)}
         changed = d in byid
         if changed:
