@@ -1454,394 +1454,16 @@
   "presets_all": [
    [
     1,
-    "ANALOG SHAPE"
+    "Shape morphs between them."
    ],
    [
     2,
     "SPECTRAL SHAPING"
-   ],
-   [
-    3,
-    "ANALOG SHAPE"
-   ],
-   [
-    4,
-    "REED KEYS"
-   ],
-   [
-    5,
-    "STACK STAB"
-   ],
-   [
-    6,
-    "SPECTRAL SHAPING"
-   ],
-   [
-    7,
-    "HONKY-TONK"
-   ],
-   [
-    8,
-    "Modulator ×1"
-   ],
-   [
-    9,
-    "ANALOG SHAPE"
-   ],
-   [
-    10,
-    "CITY POP POLY"
-   ],
-   [
-    11,
-    "Modulator ×1"
-   ],
-   [
-    12,
-    "SPECTRAL SHAPING"
-   ],
-   [
-    13,
-    "PRESSURE BASS"
-   ],
-   [
-    14,
-    "DEEP SUB"
-   ],
-   [
-    15,
-    "ROLLING REESE"
-   ],
-   [
-    16,
-    "ACID SQUELCH"
-   ],
-   [
-    17,
-    "GROWL FM"
-   ],
-   [
-    18,
-    "RUST BASS"
-   ],
-   [
-    19,
-    "CONVEYOR BASS"
-   ],
-   [
-    20,
-    "At C3 · drag F1 and F2"
-   ],
-   [
-    21,
-    "Modulator ×1"
-   ],
-   [
-    22,
-    "ANALOG SHAPE"
-   ],
-   [
-    23,
-    "BLOWN 808"
-   ],
-   [
-    24,
-    "SPECTRAL SHAPING"
-   ],
-   [
-    25,
-    "ANALOG SHAPE"
-   ],
-   [
-    26,
-    "SPECTRAL SHAPING"
-   ],
-   [
-    27,
-    "TALKING WOBBLE"
-   ],
-   [
-    28,
-    "RUMBLE MID BASS"
-   ],
-   [
-    29,
-    "FM JUMP BASS"
-   ],
-   [
-    30,
-    "ANALOG SHAPE"
-   ],
-   [
-    31,
-    "ANCHOR BASS"
-   ],
-   [
-    32,
-    "ANALOG SHAPE"
-   ],
-   [
-    33,
-    "FRACTURE LEAD"
-   ],
-   [
-    34,
-    "HYPER SAW"
-   ],
-   [
-    35,
-    "SPECTRAL SHAPING"
-   ],
-   [
-    36,
-    "TUBE WHISTLE"
-   ],
-   [
-    37,
-    "TALKBOX LEAD"
-   ],
-   [
-    38,
-    "At C3 · drag F1 and F2"
-   ],
-   [
-    39,
-    "ANALOG SHAPE"
-   ],
-   [
-    40,
-    "SPECTRAL SHAPING"
-   ],
-   [
-    41,
-    "ANALOG SHAPE"
-   ],
-   [
-    42,
-    "At C3 · drag F1 and F2"
-   ],
-   [
-    43,
-    "CARTOON LEAD"
-   ],
-   [
-    44,
-    "HOOVER"
-   ],
-   [
-    45,
-    "PSYCH BRASS"
-   ],
-   [
-    46,
-    "WAVY LEAD"
-   ],
-   [
-    47,
-    "SIREN LEAD"
-   ],
-   [
-    48,
-    "GRIT LEAD"
-   ],
-   [
-    49,
-    "CHANT LEAD"
-   ],
-   [
-    50,
-    "MOUTH BEND"
-   ],
-   [
-    51,
-    "DUB THROW"
-   ],
-   [
-    52,
-    "BAND BRASS"
-   ],
-   [
-    53,
-    "Modulator ×1"
-   ],
-   [
-    54,
-    "SPECTRAL SHAPING"
-   ],
-   [
-    55,
-    "ANALOG SHAPE"
-   ],
-   [
-    56,
-    "SPECTRAL SHAPING"
-   ],
-   [
-    57,
-    "At C3 · drag F1 and F2"
-   ],
-   [
-    58,
-    "ANALOG SHAPE"
-   ],
-   [
-    59,
-    "SPECTRAL SHAPING"
-   ],
-   [
-    60,
-    "PAINTED DUSK"
-   ],
-   [
-    61,
-    "ANALOG SHAPE"
-   ],
-   [
-    62,
-    "SPECTRAL SHAPING"
-   ],
-   [
-    63,
-    "ANALOG SHAPE"
-   ],
-   [
-    64,
-    "DRILL STRINGS"
-   ],
-   [
-    65,
-    "SHOEGAZE WASH"
-   ],
-   [
-    66,
-    "SWELL HALL"
-   ],
-   [
-    67,
-    "FAN PAD"
-   ],
-   [
-    68,
-    "VEIL PAD"
-   ],
-   [
-    69,
-    "SPECTRAL SHAPING"
-   ],
-   [
-    70,
-    "ANALOG SHAPE"
-   ],
-   [
-    71,
-    "NYLON PLUCK"
-   ],
-   [
-    72,
-    "SPECTRAL SHAPING"
-   ],
-   [
-    73,
-    "ANALOG SHAPE"
-   ],
-   [
-    74,
-    "WOOD MALLET"
-   ],
-   [
-    75,
-    "SUPERSAW PLUCK"
-   ],
-   [
-    76,
-    "SPECTRAL SHAPING"
-   ],
-   [
-    77,
-    "TEMPLE BELL"
-   ],
-   [
-    78,
-    "ANALOG SHAPE"
-   ],
-   [
-    79,
-    "FM DETUNE"
-   ],
-   [
-    80,
-    "ANALOG SHAPE"
-   ],
-   [
-    81,
-    "RAVE STAB"
-   ],
-   [
-    82,
-    "FEATHER PLUCK"
-   ],
-   [
-    83,
-    "SPECTRAL SHAPING"
-   ],
-   [
-    84,
-    "BRIDGE ZITHER"
-   ],
-   [
-    85,
-    "FIXED CLANG"
-   ],
-   [
-    86,
-    "FIFTH BELL"
-   ],
-   [
-    87,
-    "SPECTRAL SHAPING"
-   ],
-   [
-    88,
-    "SHEET GONG"
-   ],
-   [
-    89,
-    "ORBIT TEXTURE"
-   ],
-   [
-    90,
-    "WIND TUNNEL"
-   ],
-   [
-    91,
-    "ANALOG SHAPE"
-   ],
-   [
-    92,
-    "TIDAL RESONANCE"
-   ],
-   [
-    93,
-    "SPECTRAL SHAPING"
-   ],
-   [
-    94,
-    "HARMONIC CYCLE"
-   ],
-   [
-    95,
-    "PING-PONG GATE"
-   ],
-   [
-    96,
-    "MIRROR CANON"
    ]
   ],
   "presets_picked": [
-   5,
-   13,
-   14,
-   18
+   1,
+   2
   ],
   "midi": "keys"
  },
@@ -2798,7 +2420,7 @@
   "poster": "posters/duckott.jpg",
   "dur": 15.2,
   "caption": "DUCKott by Que is now on Audiotool. A three-band compressor, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_5",
+  "loop": "drums",
   "sweep": false,
   "fx": true,
   "presets_all": [
@@ -2845,9 +2467,9 @@
   ],
   "presets_picked": [
    1,
+   2,
    3,
-   6,
-   8
+   4
   ],
   "midi": null
  },
@@ -2980,7 +2602,7 @@
   "poster": "posters/xystereo.jpg",
   "dur": 15.2,
   "caption": "XY Stereo by Kepz is now on Audiotool. A stereo tool, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_3",
+  "loop": "pad",
   "sweep": true,
   "fx": true,
   "presets_all": [],
@@ -2997,7 +2619,7 @@
   "poster": "posters/atlas.jpg",
   "dur": 15.2,
   "caption": "a-Atlas by Client is now on Audiotool. A spectral gate, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_1",
+  "loop": "pad",
   "sweep": true,
   "fx": true,
   "presets_all": [],
@@ -7044,12 +6666,12 @@
   "name": "Model AC-1984",
   "type": "Reverb",
   "by": "sumad",
-  "v": 2,
-  "file": "clips/model-ac-1984_v2.mp4",
+  "v": 3,
+  "file": "clips/model-ac-1984_v3.mp4",
   "poster": "posters/model-ac-1984.jpg",
   "dur": 15.2,
   "caption": "Model AC-1984 by sumad is now on Audiotool. A reverb, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_2",
+  "loop": "vp_4",
   "sweep": true,
   "fx": true,
   "presets_all": [],
@@ -7251,7 +6873,7 @@
   "poster": "posters/ooough.jpg",
   "dur": 15.2,
   "caption": "The Ooough by joVee is now on Audiotool. A saturator, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_5",
+  "loop": "vp_2",
   "sweep": false,
   "fx": true,
   "presets_all": [],
@@ -7285,7 +6907,7 @@
   "poster": "posters/paintballs.jpg",
   "dur": 15.2,
   "caption": "Splatter Bounce by Wireb1rd is now on Audiotool. A toy effect, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_1",
+  "loop": "vp_2",
   "sweep": false,
   "fx": true,
   "presets_all": [],
@@ -7307,7 +6929,7 @@
   "fx": true,
   "presets_all": [],
   "presets_picked": [],
-  "midi": "arp"
+  "midi": "keys"
  },
  {
   "id": "pitch-tuner",
@@ -7319,7 +6941,7 @@
   "poster": "posters/pitch-tuner.jpg",
   "dur": 15.2,
   "caption": "Pitch Tuner by olosch is now on Audiotool. A pitch correction, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_4",
+  "loop": "vp_2",
   "sweep": false,
   "fx": true,
   "presets_all": [
@@ -7431,7 +7053,7 @@
   "fx": true,
   "presets_all": [],
   "presets_picked": [],
-  "midi": "lead"
+  "midi": "keys"
  },
  {
   "id": "program-equalizer",
