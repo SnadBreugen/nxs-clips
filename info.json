@@ -17,8 +17,7 @@
  "caticom": {
   "name": "Caticom",
   "type": "Chiptune synth",
-  "by": "joa",
-  "knob": "Cutoff"
+  "by": "joa"
  },
  "larynx": {
   "name": "Larynx",
