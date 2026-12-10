@@ -6666,8 +6666,8 @@
   "name": "Model AC-1984",
   "type": "Reverb",
   "by": "sumad",
-  "v": 3,
-  "file": "clips/model-ac-1984_v3.mp4",
+  "v": 4,
+  "file": "clips/model-ac-1984_v4.mp4",
   "poster": "posters/model-ac-1984.jpg",
   "dur": 15.2,
   "caption": "Model AC-1984 by sumad is now on Audiotool. A reverb, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
@@ -7161,5 +7161,105 @@
    16
   ],
   "midi": null
+ },
+ {
+  "id": "punch",
+  "name": "Punch",
+  "type": "Transient shaper",
+  "by": "olosch",
+  "v": 1,
+  "file": "clips/punch_v1.mp4",
+  "poster": "posters/punch.jpg",
+  "dur": 15.2,
+  "caption": "Punch by olosch is now on Audiotool. A transient shaper, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_4",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "Kick Punch"
+   ],
+   [
+    2,
+    "Kick Tight"
+   ],
+   [
+    3,
+    "Kick Boom"
+   ],
+   [
+    4,
+    "Snare Crack"
+   ],
+   [
+    5,
+    "Snare Fat"
+   ],
+   [
+    6,
+    "Snare Dry"
+   ],
+   [
+    7,
+    "Drum Bus Snap"
+   ],
+   [
+    8,
+    "Room Killer"
+   ],
+   [
+    9,
+    "Room Bloom"
+   ],
+   [
+    10,
+    "Soft Attack"
+   ],
+   [
+    11,
+    "Pluck Definition"
+   ],
+   [
+    12,
+    "Long Ring"
+   ],
+   [
+    13,
+    "Tame Percussion"
+   ],
+   [
+    14,
+    "Key Ducker"
+   ],
+   [
+    15,
+    "Init"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   4,
+   8,
+   12
+  ],
+  "midi": null
+ },
+ {
+  "id": "tempc",
+  "name": "teMPC Sampler",
+  "type": "Sampler",
+  "by": "sumad",
+  "v": 1,
+  "file": "clips/tempc_v1.mp4",
+  "poster": "posters/tempc.jpg",
+  "dur": 15.3,
+  "caption": "teMPC Sampler by sumad is now on Audiotool. A sampler, built as an NXS device.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": true,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": "within"
  }
 ]

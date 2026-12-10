@@ -1,9 +1,11 @@
 {
  "3d-dimension": {
+  "seen_update": "b899e45e-fca7-4edb-8112-9af197ccf203",
   "v": 3,
   "version": "baf37e96-3783-4598-b412-5c7cd9b482fd"
  },
  "76-compressor": {
+  "seen_update": "f71595b5-e115-4270-b31b-2f6385bff5be",
   "v": 2,
   "version": "9a1cdde1-8f8f-4b34-9268-9835487e59b7"
  },
@@ -12,14 +14,17 @@
   "version": "75bd4506-e5ce-4e9d-aad9-038e67052a4a"
  },
  "al-dente": {
+  "seen_update": "03d7bfef-9c4e-4a7c-8e8c-f18f791984f1",
   "v": 3,
   "version": "98f5f0c1-6a1d-4a4e-aa35-71fb04b36ddb"
  },
  "atlas": {
+  "seen_update": "351114e5-3a83-4a6b-b551-9ffc5192c037",
   "v": 5,
   "version": "bc5b026d-6d8d-4fe1-9dae-1fbbf09c5396"
  },
  "aurora": {
+  "seen_update": "76ee5ba4-bd8c-46b8-af37-c0297dc11198",
   "v": 3,
   "version": "fe3022e7-e779-4b16-b22c-f1abcacf79ba"
  },
@@ -28,14 +33,17 @@
   "version": "97430a79-78e5-4cdb-9d2e-e37246ca09eb"
  },
  "bd8": {
+  "seen_update": "817227bd-80f2-4a75-b01c-7bc02ce83101",
   "v": 3,
   "version": "da121ad3-1a33-4b64-a524-addf3424074e"
  },
  "boots-cats": {
+  "seen_update": "32cc9e00-641a-4653-b39f-5617bc8db8de",
   "v": 1,
   "version": "e6c4abd0-f2fa-43ec-8fee-b49b92f62e17"
  },
  "brachinski": {
+  "seen_update": "8cf95aec-e51d-46e0-9cbd-36d3d22de683",
   "v": 1,
   "version": "795f531c-f5b3-470b-b95d-b1c7b103adb9"
  },
@@ -44,34 +52,42 @@
   "version": "3307690f-e5d7-468e-86ae-da9d54a152bd"
  },
  "brick-wall-limiter": {
+  "seen_update": "2c55843d-d610-42a3-a834-9d7d2c24bf45",
   "v": 1,
   "version": "97ddd761-26fb-4db7-b2ed-35dc56d14897"
  },
  "british-lead": {
+  "seen_update": "1372ffe1-0359-4cd6-a4bc-90e2cb3c4e71",
   "v": 1,
   "version": "6d9eb70f-1a9f-4f2d-8f1e-16bad14a3165"
  },
  "bside": {
+  "seen_update": "7d799a27-8ae0-4ec2-a1b2-fae8bf3fa997",
   "v": 5,
   "version": "3223ac5b-3b31-4659-883a-45c81cf78ab3"
  },
  "cascade": {
+  "seen_update": "86957d8d-9f87-4bd9-957e-b9893c741ba2",
   "v": 4,
   "version": "573f789a-0cb0-4dee-8c03-0b5db10434f8"
  },
  "caticom": {
+  "seen_update": "75676211-4c10-426f-bd9d-b82b5aea0737",
   "v": 4,
   "version": "ed899c32-1da7-4ef9-962e-e1ad4f8e84d6"
  },
  "cents": {
+  "seen_update": "91e7e8cb-4786-4089-9016-9e193d7c3c61",
   "v": 4,
   "version": "278ef230-af45-4de2-af83-144a8ae8c6bf"
  },
  "colossus": {
+  "seen_update": "ac73c09f-86f1-47e3-bb3f-7f978b5940dd",
   "v": 1,
   "version": "e57a5514-4cce-43b7-ab99-90af85fd5670"
  },
  "de-esser": {
+  "seen_update": "7f80d44b-851c-4c8a-9002-d11385225f10",
   "v": 1,
   "version": "230efdc3-9fb9-4c25-b007-60b3a6018cd7"
  },
@@ -80,42 +96,52 @@
   "version": "d27fa27c-7682-4589-89c9-437d6d15488d"
  },
  "demulsion-modular-effect-rack": {
+  "seen_update": "4c57a3c8-1493-4b04-a6ac-879999197e48",
   "v": 1,
   "version": "3b314a8c-ad42-4e4e-86dc-27b27f3d1dff"
  },
  "dome": {
+  "seen_update": "802f839b-0ae4-47d1-b0bd-c1c40bd9b0b1",
   "v": 4,
   "version": "dea31019-5527-49ab-88b3-83bf7b118a2d"
  },
  "drum-gate": {
+  "seen_update": "2b65c3a6-ae5f-4c43-9ad0-8f102f5c2ce3",
   "v": 1,
   "version": "fc18c618-76f3-4fd9-aabc-4d0f2e0847b1"
  },
  "duckbloom": {
+  "seen_update": "25686209-06b9-421c-9ec4-78c9d54767ed",
   "v": 1,
   "version": "71a42063-b6ff-4252-b11c-e2903f65e2d3"
  },
  "duckflock": {
+  "seen_update": "78a6cbc6-5acb-488b-a002-43040e27dcfd",
   "v": 2,
   "version": "88e1423f-ef89-46af-8795-aedf9da12f20"
  },
  "ducking": {
+  "seen_update": "b896a7cc-75b7-4fe1-a12e-ad6876f5e252",
   "v": 1,
   "version": "24d4708b-b3f1-4b2f-8cff-8b0bc4404140"
  },
  "duckott": {
+  "seen_update": "81b38efc-5a3c-4fa1-9037-67bb4de67b56",
   "v": 5,
   "version": "502dddf4-d050-4409-8ff9-26184c7e0a09"
  },
  "ducktame": {
+  "seen_update": "adfc6999-a074-43b5-8df7-4ec2bc096962",
   "v": 1,
   "version": "a9f4a9d8-4cfe-4f1a-b97f-f6ad81d16b9c"
  },
  "dynamic-eq": {
+  "seen_update": "8ba5ba74-b056-45fc-8319-ff3577d89c57",
   "v": 1,
   "version": "9fab02cb-a270-4fa8-88f2-dac650e38188"
  },
  "electric-guitar": {
+  "seen_update": "18ff10bb-fdf8-42f3-b32d-442d8f2524cc",
   "v": 1,
   "version": "90df9ce0-9756-480c-95cb-2927bffa20bf"
  },
@@ -128,6 +154,7 @@
   "version": "f3a480e2-8b40-4ef4-b986-169f23804f62"
  },
  "final-cat-pro": {
+  "seen_update": "eb3aaa92-22dd-4d7a-a407-9e7810dc90bb",
   "v": 1,
   "version": "dc1c35d5-08bb-4ae5-a206-013c00ccf1dd"
  },
@@ -136,9 +163,10 @@
   "version": "33361322-c000-4021-b161-2596fe7590b9"
  },
  "fuzzler-bass-guitars": {
-  "failed": "e5aa06e2-cc91-45cf-91a2-87bb955c9491"
+  "failed": "f84f1bd8-6622-4990-9a7c-070c18620420"
  },
  "g-bus-compressor": {
+  "seen_update": "e167e531-fd32-41fc-aac5-ce7022a8b705",
   "v": 1,
   "version": "ddbef26f-9cbb-4c63-ac41-7d9f8d2f07b1"
  },
@@ -147,6 +175,7 @@
   "version": "a7292717-f26c-4450-ab25-eee1ce5670f1"
  },
  "graphical-delay": {
+  "seen_update": "4bab7c1e-553b-4f5b-86f5-8e784513a133",
   "v": 1,
   "version": "bec23c28-db93-4aaa-990b-fefd85e4f6bd"
  },
@@ -155,10 +184,12 @@
   "version": "d220f6ef-af09-4ea5-9685-ea98e4e34058"
  },
  "hum": {
+  "seen_update": "7a073dad-385e-41bc-b74a-8292b3427017",
   "v": 4,
   "version": "a724dd9e-514d-42bb-9343-da1ee699fe42"
  },
  "hyla-h900": {
+  "seen_update": "8dbb5015-731c-4dc1-a89b-8164cfb59a92",
   "v": 1,
   "version": "a5f336da-87c8-42cb-9ac3-50db984bbbb6"
  },
@@ -171,17 +202,20 @@
   "version": "28bd1709-5d64-448d-9e51-366f4c2dfd2f"
  },
  "kamphof": {
+  "seen_update": "701dfc73-4c27-47f6-861b-07c1225d571d",
   "v": 1,
   "version": "64b9bd5f-a619-470e-ad31-3d177f379917"
  },
  "kickass-drum-kit": {
-  "failed": "4ae9843a-d8d5-44b2-bd7f-d502ea769208"
+  "failed": "ee3b2313-b442-4b2d-9570-e436961ccca9"
  },
  "larynx": {
+  "seen_update": "9e3f20d9-0b07-4018-aaa2-0550c89aec58",
   "v": 7,
   "version": "7c6a6e5f-54c9-4e63-bdcf-70a2541fb7c0"
  },
  "leveling-amplifier": {
+  "seen_update": "70942b01-9ae7-4948-be5e-53d8ead74255",
   "v": 1,
   "version": "b734162b-51fe-4eee-bcb8-c6e8c17b6c16"
  },
@@ -194,18 +228,21 @@
   "version": "340ff937-d7df-4b14-a69f-1e2e0f2ae6fd"
  },
  "master-precision": {
+  "seen_update": "7b8219a2-5cea-4d46-8c24-a29f4036466c",
   "v": 1,
   "version": "d4de95e9-080c-4dc7-80b8-9fad6e4e31cc"
  },
  "mf-12-phaser": {
+  "seen_update": "fb875c4f-66a4-4a11-bcc5-5c7e73d44907",
   "v": 1,
   "version": "c4cc41e2-09ac-4456-8c62-7075117268be"
  },
  "model-ac-1984": {
-  "v": 3,
-  "version": "c35cebc2-a9be-4bce-9c44-40d8e533b1ba"
+  "v": 4,
+  "version": "104f81fd-9636-4ab9-965c-ccea524d2769"
  },
  "model-d": {
+  "seen_update": "23fb8570-39b1-4dd0-88c9-4fa15bdea00d",
   "v": 4,
   "version": "f51e3a53-1415-4697-9561-5f813bb6c769"
  },
@@ -226,6 +263,7 @@
   "version": 145
  },
  "noise-remover": {
+  "seen_update": "bdc14ec9-b01a-42f8-9db1-d8810317299e",
   "v": 2,
   "version": "e322f05a-38e5-4caf-8554-0626ea4ef776"
  },
@@ -238,10 +276,12 @@
   "version": "42bc21cb-1e91-4624-899f-7e8d2718601a"
  },
  "nyan": {
+  "seen_update": "71ea4f08-3592-419e-9fcd-0a4913207b87",
   "v": 6,
   "version": "7a68fb07-e72c-4762-ac4f-a735c7539f27"
  },
  "octaver": {
+  "seen_update": "b2f5c3a8-21d7-43a8-a171-3f0251a93f4b",
   "v": 1,
   "version": "8eadaade-af06-4e16-88cd-b0af8582282b"
  },
@@ -250,6 +290,7 @@
   "version": "ea0f666f-353a-467a-aa95-def189a4fef1"
  },
  "opal": {
+  "seen_update": "f2754499-716e-4e95-bf9a-b719b1da8d50",
   "v": 4,
   "version": "91e8d8b2-47d6-418b-95a8-4674a507d48f"
  },
@@ -258,17 +299,24 @@
   "version": "05fdda46-ccbf-4c3b-baae-e0970ea372dd"
  },
  "parlour": {
-  "failed": "8e18c602-5152-4e41-88d4-2870ce4fa7b5"
+  "failed": "7bf35483-1992-49dd-b35f-e43857f57882"
  },
  "pitch-tuner": {
+  "seen_update": "59e1af54-599e-4665-902e-90acab9bf2b3",
   "v": 1,
   "version": "85d13b41-cf35-4135-85f6-8d0853a7a147"
  },
  "program-equalizer": {
+  "seen_update": "dda6d212-1a21-4baf-a39c-e7c8a325c11d",
   "v": 1,
   "version": "55874a88-5aac-4024-8c7f-9174639028f1"
  },
+ "punch": {
+  "v": 1,
+  "version": "76bf21a0-034a-40e2-b9f8-6efb50ac9905"
+ },
  "quack": {
+  "seen_update": "f13f5d92-02b3-47da-9007-6b588c559acc",
   "v": 4,
   "version": "cc61e91a-e04a-45db-97f4-fb6c87e233c2"
  },
@@ -281,25 +329,29 @@
   "version": "40f0e502-5643-43bf-984c-7f41222d2519"
  },
  "rhythm-wah": {
+  "seen_update": "4aa052fc-93ce-4096-9939-59feb2764774",
   "v": 4,
   "version": "f04272f3-8f56-417f-ba58-551f48da9b6e"
  },
  "rorschach-v0-1-8": {
-  "failed": "dfaf2db4-82fb-44ea-9349-e13ab02656f2"
+  "failed": "c9c7769c-120c-4727-aaa0-a32099db9c3e"
  },
  "schimmer": {
   "v": 1,
   "version": "2cf9bfe1-ea8b-410d-8db2-8c656e35a0f5"
  },
  "sedere-di-gatto": {
+  "seen_update": "b58fbbbf-5bf2-4db7-968f-e5ff3b0d8e7a",
   "v": 2,
   "version": "f8fd33c2-d98c-44e3-a472-437c53cbce99"
  },
  "sid": {
+  "seen_update": "8d290e9b-ba88-4bfa-8e84-9aa43ace98fe",
   "v": 5,
   "version": "03d75512-ab7c-4b96-b5e9-a38acc6bc28b"
  },
  "sine": {
+  "seen_update": "492ca195-739b-4e77-aca7-9345d24ca9f3",
   "v": 1,
   "version": "f5931d0f-098d-45ac-a309-4bb8c9f8396d"
  },
@@ -308,29 +360,39 @@
   "version": "8c148e46-c108-433c-8a8a-aece36e38a47"
  },
  "tape": {
+  "seen_update": "569e94af-40e2-4008-9292-c33104ac0d78",
   "v": 6,
   "version": "de3d4811-860f-47ba-9da1-86af2b8bb610"
  },
  "tape-echo": {
+  "seen_update": "818dfb90-7aa6-4148-9ff7-aae11c99befb",
   "v": 5,
   "version": "ca885b1e-c052-4ab0-a358-d57a9e7d1ca2"
  },
  "taster-piano-device": {
-  "failed": "f2c86816-502d-46e4-a304-86ddff15fd0a"
+  "failed": "45e84a78-09f4-446d-be3d-699a681f35f9"
  },
  "teeth": {
+  "seen_update": "f9a70405-1efc-423b-ac07-2cd0b9630bc6",
   "v": 4,
   "version": "35c97d41-bc51-4524-ae5d-d98de63b8c0f"
  },
+ "tempc": {
+  "v": 1,
+  "version": "d28fc32f-f856-45a9-8063-0e43e7254487"
+ },
  "vocoder": {
+  "seen_update": "0546ca35-67dd-4839-8d9a-f47c5d551513",
   "v": 5,
   "version": "2329922a-5873-4775-8642-51760659b730"
  },
  "vollbruch": {
+  "seen_update": "3046f31f-1687-4668-a4a7-3a98d4f07e5d",
   "v": 4,
   "version": "fcfc6c6a-ea3b-4224-9ff4-5752ec45c4c4"
  },
  "xystereo": {
+  "seen_update": "a2366ae0-c0b6-4e6d-a51a-b28e5473aa48",
   "v": 5,
   "version": "4c95ef81-a7eb-4a2b-aaf4-449a1344d0d3"
  }

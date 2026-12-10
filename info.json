@@ -457,5 +457,10 @@
   "name": "Spectral Image Synthesizer",
   "type": "Spectral generator",
   "by": "dj-iamepic"
+ },
+ "tempc": {
+  "name": "teMPC Sampler",
+  "type": "Sampler",
+  "by": "sumad"
  }
 }
