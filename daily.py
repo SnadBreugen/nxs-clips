@@ -8,7 +8,7 @@
 
 Optionen: FORCE=a,b (neu rendern, auch ohne Aenderung), ONLY=a,b (nur diese), MAX=8 (hoechstens so viele Devices pro Lauf), INCLUDE_AUDIOTOOL=1 (auch Audiotools eigene Devices)
 """
-import json, os, re, subprocess, sys, glob, shutil, time
+import html, json, os, re, subprocess, sys, glob, shutil, time
 import authors
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -61,13 +61,26 @@ def serve():
         time.sleep(1.5)
 
 
-def caption(info, kind):
+def lede(dev):
+    """Kurzbeschreibung von der Plugin-Seite auf a-plugins, 1:1 (<p class="lede">). Kein eigener Text."""
+    try:
+        h = open(os.path.join(APLUGINS, 'site', dev, 'index.html'), encoding='utf-8').read()
+    except OSError:
+        return ''
+    m = re.search(r'<p class="lede">(.*?)</p>', h, re.S)
+    return html.unescape(re.sub(r'<[^>]+>', '', m.group(1))).strip() if m else ''
+
+
+def caption(dev, info, kind):
+    # Nur feste Bausteine plus die Kurzbeschreibung von a-plugins, nichts selbst formuliert.
     t = info['type']
-    art = 'An' if t[:1].lower() in 'aeiou' or t[:1] == '8' else 'A'
-    t2 = t if t[:2].isupper() else t[:1].lower() + t[1:]
     tag = 'audioeffects' if kind == 'vst_effect' else 'drummachine' if re.search(r'drum|beat|kick|rhythm', t.lower()) else 'synthesizer'
-    return (f"{info['name']} by {authors.display(info['by'])} is now on Audiotool. {art} {t2}, built as an NXS device.\n\n"
-            f"Find all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #{tag}")
+    desc = lede(dev)
+    if not desc:
+        print(f'WARNUNG: keine Kurzbeschreibung auf a-plugins fuer {dev}', flush=True)
+    return (f"{info['name']} by {authors.display(info['by'])} is now on Audiotool.\n\n"
+            + (desc + '\n\n' if desc else '')
+            + f"Find all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #{tag}")
 
 
 def render(dev, v):
@@ -163,14 +176,16 @@ def main():
         changed = d in byid
         if changed:
             old = byid[d]
-            entry['caption'] = old.get('caption') or caption(info, P[d]['kind'])
             old.update(entry)
         else:
-            entry['caption'] = caption(info, P[d]['kind'])
             clips.append(entry); byid[d] = entry
         state[d] = {'version': P[d]['version'], 'v': v}
         new.append({'id': d, 'ok': True, 'v': v, 'file': 'clips/' + fn, 'poster': f'posters/{d}.jpg',
                     'updated': changed, 'how': how.get(d, 'manual' if not D[d].get('auto') else '')})
+    # Captions bei jedem Lauf aus der aktuellen Kurzbeschreibung auf a-plugins neu setzen
+    for c in clips:
+        if c['id'] in I:
+            c['caption'] = caption(c['id'], I[c['id']], P.get(c['id'], {}).get('kind', ''))
     json.dump(clips, open(os.path.join(REVIEW, 'clips.json'), 'w'), indent=1, ensure_ascii=False)
     json.dump(state, open(STATE, 'w'), indent=1, sort_keys=True)
     subprocess.run(['python3', 'merge_presets.py'], cwd=ROOT)

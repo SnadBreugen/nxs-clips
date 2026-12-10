@@ -54,6 +54,10 @@ Quelltext: `gapp/Code.gs` und `gapp/Index.html` (Apps-Script-Projekt von Snad). 
 
 `drive_sync.py` verbindet die Pipeline mit der Seite. Der Katalog im Repo (`gapp/nxs-catalog.json`) ist die maßgebliche Kopie, nur die Pipeline schreibt ihn. Ablauf: `prep` (Render-Wünsche aus nxs-review.json übernehmen, FORCE-Liste), `daily.py`, `build` (Drive-Kopien unter 2,9 MB, Upload-Liste), Upload per Drive-Connector, `finalize` (neuer Katalog, alte Datei-IDs zum Wegwerfen). Details im Kopf von drive_sync.py.
 
+## Captions
+
+Die Caption eines Clips besteht nur aus festen Bausteinen (Name, "by" Anzeigename, Link, Hashtags) und der Kurzbeschreibung der Plugin-Seite auf a-plugins (`<p class="lede">`), 1:1 übernommen. Kein selbst formulierter Text. `daily.py` setzt die Captions bei jedem Lauf aus der aktuellen Seite neu, damit Updates der Beschreibung durchkommen. Lange Texte (YouTube, TikTok, Instagram) gibt es nicht mehr.
+
 ## Bauer-Namen
 
 Im Clip und in der Caption steht der Anzeigename von audiotool.com/user/<handle>, nicht der Anmeldename aus a-plugins. Zuordnung in `authors.json`, Code in `authors.py`. Die Shell erreicht audiotool.com nicht: `python3 authors.py missing` listet Handles ohne Eintrag, den Namen per WebFetch holen und mit `python3 authors.py set <handle> <Name>` eintragen, vor `daily.py`.
