@@ -45,7 +45,7 @@ Review-Seite: https://claude.ai/artifact/CGsH3FgwRrkVEgrv3LpNgU (Artifact-Slug `
 
 Link (nur mit Audiotool-Konto): https://script.google.com/a/macros/audiotool.com/s/AKfycbyQ40GYfsKGdsfqLY_8y06oLoRYLtqMjFqIWIzC7dKfeE8xx72HHZqOjhPkVG2q2adPkg/exec
 
-Quelltext: `gapp/Code.gs` und `gapp/Index.html` (Apps-Script-Projekt von Snad). Daten im Drive-Ordner "NXS Clips":
+Quelltext: `gapp/Code.gs` und `gapp/Index.html` (Apps-Script-Projekt von Snad). Ab v2.10 laedt `Code.gs` die Seite aus der neuesten `nxs-page.html` im Ordner "NXS Clips" (Datei muss Snad gehoeren, also per Drive-Connector hochgeladen). Aenderungen an `gapp/Index.html` gehen damit ohne neues Deployment live: Datei als `nxs-page.html` hochladen, die alte in den Papierkorb. Fehlt die Datei, nimmt die Seite die eingebaute Index.html. Daten im Drive-Ordner "NXS Clips":
 - `nxs-catalog.json`: schreibt die Pipeline (neue Datei pro Lauf, alte in den Papierkorb), enthält Clips mit Drive-Datei-ID, `rendered_t` und `done`-Notizen.
 - `nxs-review.json`: schreibt nur die Seite (Status, Änderungswünsche, Render-Wünsche `render` mit Zeitstempel `t`, Captions, Protokoll). Ein Render-Wunsch ist offen, solange `render.t` größer als `rendered_t` im Katalog ist.
 - Ordner `Werkstatt` und `Approved` mit den Videos. Approve verschiebt die Datei, neben jedem approvten Video legt die Seite eine Textdatei mit der Caption (gleicher Name, .txt).

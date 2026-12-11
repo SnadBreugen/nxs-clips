@@ -1,4 +1,4 @@
-// NXS clip review, Google Workspace Web-App (v2.9)
+// NXS clip review, Google Workspace Web-App (v2.10)
 // Sofort-Render: "Apply" startet die GitHub Action render.yml im Repo nxs-clips. Die Action meldet sich ueber doPost zurueck
 // (zweite Bereitstellung "Anyone", geschuetzt mit HOOK_SECRET). GitHub-Schluessel: Script-Eigenschaft GH_TOKEN.
 // Daten: nxs-catalog.json (schreibt die Render-Pipeline), nxs-review.json (schreibt nur diese Seite)
@@ -25,7 +25,7 @@ function doGet(e) {
     t.url = ScriptApp.getService().getUrl();
     return t.evaluate().setTitle('NXS live preview').addMetaTag('viewport', 'width=device-width, initial-scale=1');
   }
-  return HtmlService.createHtmlOutputFromFile('Index')
+  return page_()
     .setTitle('NXS clip review')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
@@ -34,6 +34,23 @@ function doGet(e) {
 function setup() {
   DriveApp.getFolderById(ROOT).setSharing(DriveApp.Access.DOMAIN, DriveApp.Permission.VIEW);
   Logger.log('Freigabe für die Domain gesetzt. Jetzt "Bereitstellen" ausführen.');
+}
+
+// Seite: neueste nxs-page.html im Ordner ROOT (laedt die Pipeline hoch, nur Dateien des Besitzers zaehlen),
+// sonst die eingebaute Index.html. So kommen Updates der Seite ohne neues Deployment an.
+function page_() {
+  try {
+    const me = Session.getEffectiveUser().getEmail();
+    const it = DriveApp.getFolderById(ROOT).getFilesByName('nxs-page.html');
+    let best = null;
+    while (it.hasNext()) {
+      const f = it.next();
+      if (f.isTrashed() || !f.getOwner() || f.getOwner().getEmail() !== me) continue;
+      if (!best || f.getDateCreated() > best.getDateCreated()) best = f;
+    }
+    if (best) return HtmlService.createHtmlOutput(best.getBlob().getDataAsString());
+  } catch (err) { Logger.log(err); }
+  return HtmlService.createHtmlOutputFromFile('Index');
 }
 
 function catalog_() {
