@@ -30,7 +30,7 @@ Neue Devices brauchen derzeit einen Eintrag in beiden Dateien. Geplant: das auto
 
 ## Täglicher Lauf
 
-`daily.py` holt a-plugins, vergleicht die Version jedes Plugins (Feld `version` im Manifest) mit `state.json` und rendert neue oder geänderte Plugins (höchstens `MAX`, Standard 8). Neue Devices richtet `autoconf.py` selbst ein:
+`daily.py` holt a-plugins, vergleicht die Version jedes Plugins (Feld `version` im Manifest) mit `state.json` und rendert neue oder geänderte Plugins (höchstens `MAX`, Standard 8). Die Hälfte davon sind immer die neuesten Plugins (Feld `data-created` auf der a-plugins-Übersicht `site/plugins/index.html`), der Rest ausgewogen zwischen Instrumenten und Effekten. Neue Devices richtet `autoconf.py` selbst ein:
 
 - Name, Typ und Bauer aus der Device-Seite
 - Bildausschnitt aus `.player-box`

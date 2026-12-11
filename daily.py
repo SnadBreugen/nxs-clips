@@ -50,6 +50,19 @@ def plugins():
     return out
 
 
+def created():
+    """Anlegedatum je Plugin von der a-plugins-Uebersicht (site/plugins/index.html, data-created)."""
+    try:
+        h = open(os.path.join(APLUGINS, 'site', 'plugins', 'index.html'), encoding='utf-8').read()
+    except Exception:
+        return {}
+    out = {}
+    for c in re.findall(r'<article class="pcard"([^>]*)>', h):
+        a = dict(re.findall(r'(data-[a-z-]+)="([^"]*)"', c))
+        if a.get('data-id'): out[a['data-id']] = a.get('data-created', '')
+    return out
+
+
 def serve():
     for f in glob.glob(os.path.join(ROOT, 'loops', '*.wav')):
         shutil.copy(f, os.path.join(APLUGINS, 'site', 'media', 'loops'))
@@ -125,6 +138,11 @@ def main():
     todo = mixed
     skipped = [d for d in todo if state.get(d, {}).get('failed') == P[d]['version']]
     todo = [d for d in todo if d not in skipped]
+    # Die Haelfte der Tagesauswahl sind die neuesten Plugins (data-created auf der a-plugins-Uebersicht),
+    # damit frische Community-Plugins sofort drankommen; der Rest wie bisher ausgewogen aus dem Rest
+    cr = created()
+    newest = sorted(todo, key=lambda d: cr.get(d, ''), reverse=True)[:max(1, MAX // 2)]
+    todo = newest + [d for d in todo if d not in newest]
     force = [d for d in os.environ.get('FORCE', '').split(',') if d and d in P]
     todo = force + [d for d in todo if d not in force]
     if os.environ.get('ONLY'):
