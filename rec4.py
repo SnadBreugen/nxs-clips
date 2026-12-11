@@ -25,8 +25,7 @@ import sounds   # MIDI-Spuren, Pools und Loops: sounds.py
 LOOP = C.get('loop')
 if LOOP == 'vp_2' and not C.get('fixed_loop'):
     # Default-Stem pro Device wechseln (fest je Device), Vocal-Stem nur auf Wunsch
-    import zlib
-    LOOP = sounds.LOOP_POOL[zlib.crc32(('s' + DEV).encode()) % len(sounds.LOOP_POOL)]
+    LOOP = sounds.pick_loop(DEV)
     print('loop', LOOP)
 if LOOP:
     LOOPLEN = sounds.loop_len(LOOP)   # vp_*: Valley Pilgrim, 4 Takte bei 126 BPM; a-plugins-Loops 8.057 s
@@ -56,7 +55,7 @@ async ([seq, end, loop, loff]) => {
   const P = window.__aPluginsPlayer; const ctx = P.ctx; const R = P.router;
   let lsrc = null;
   if (loop) {
-    const buf = await ctx.decodeAudioData(await (await fetch('../media/loops/' + loop + (/^(vp|own)/.test(loop) ? '.wav' : '.m4a'))).arrayBuffer());
+    const buf = await ctx.decodeAudioData(await (await fetch('../media/loops/' + loop + (/^(vp|own|lp)_/.test(loop) ? '.wav' : '.m4a'))).arrayBuffer());
     window.__loopBuf = buf;
     lsrc = ctx.createBufferSource(); lsrc.buffer = buf; lsrc.loop = true;
     if (!window.__lg) { window.__lg = ctx.createGain(); window.__lg.gain.value = 0.55; window.__lg.connect(P.device.node); }
@@ -556,7 +555,7 @@ async def main():
             await step(pg, 0); await pg.wait_for_timeout(500)
         if LOOP:
             await pg.evaluate('''async (loop)=>{const P=window.__aPluginsPlayer;const ctx=P.ctx;
-              window.__loopBuf=await ctx.decodeAudioData(await (await fetch('../media/loops/'+loop+(/^(vp|own)/.test(loop)?'.wav':'.m4a'))).arrayBuffer());
+              window.__loopBuf=await ctx.decodeAudioData(await (await fetch('../media/loops/'+loop+(/^(vp|own|lp)_/.test(loop)?'.wav':'.m4a'))).arrayBuffer());
               window.__g=ctx.createGain();window.__g.gain.value=0.55;window.__g.connect(P.device.node);
               window.__play=(t)=>{if(window.__src){window.__src.stop();window.__src.disconnect();}
                 const s=ctx.createBufferSource();s.buffer=window.__loopBuf;s.loop=true;s.connect(window.__g);

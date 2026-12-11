@@ -49,7 +49,7 @@ select{width:100%;background:var(--bg2);border:1px solid var(--line);min-height:
 {
 const ID = <?!= JSON.stringify(id) ?>;
 const FAKE = 'https://nxs.live/';
-const MIDI=[["keys","Keys (Synthetic Tremolo)"],["lead","Lead (Eighty Vibes)"],["arp","Arp (Cased)"],["calling","Synth (Calling)"],["salvation","Pluck (Salvation)"],["within","Synth (Within)"],["organ","Organ (Lofi Vinyl)"],["bass","Bass (Renegade)"],["drums","Drums (Classic pattern)"],["kick","Kick pattern"]];
+const MIDI=[["keys","Keys (Synthetic Tremolo)"],["lead","Lead (Eighty Vibes)"],["arp","Arp (Cased)"],["calling","Synth (Calling)"],["salvation","Pluck (Salvation)"],["within","Synth (Within)"],["organ","Organ (Lofi Vinyl)"],["keys_nazgul_g_major","Synth (Nazgul, G major)"],["keys_lagoon_f_major","Arp (Lagoon, F major)"],["keys_roaddriver_a_minor","Lead (Roaddriver, A minor)"],["bass","Bass (Renegade)"],["bass_mode_a_minor","Bass (Mode, A minor)"],["bass_acid_c_minor","Bass (Acid, C minor)"],["bass_token_d_minor","Bass (Token, D minor)"],["drums","Drums (Classic pattern)"],["kick","Kick pattern"]];
 const LOOPS=[["vp_1","Valley Pilgrim Stem 1"],["vp_2","Valley Pilgrim Stem 2"],["vp_3","Valley Pilgrim Stem 3"],["vp_4","Valley Pilgrim Stem 4"],["vp_5","Valley Pilgrim Stem 5"],["vp_6","Valley Pilgrim Vocal"],["drums","Drum loop"],["bass","Bass loop"],["keys","Keys loop"],["pad","Pad loop"],["pluck","Pluck loop"],["voice","Vocal loop"],["speech","Spoken word"],["mix","Full mix"]];
 const lenOf=k=>/^vp_/.test(k)?N.loopLen:8.057324;   // a-plugins-Loops sind 4 Takte bei 119 BPM
 const BASS=/bass|sub\b|\bbs\b|808/i;

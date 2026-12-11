@@ -64,9 +64,16 @@ Im Clip und in der Caption steht der Anzeigename von audiotool.com/user/<handle>
 
 ## Sounds (MIDI und Loops)
 
-Alle MIDI-Spuren und Loops stehen in `sounds.py` (Datei, Transponierung, Name auf der Seite, Pools). Neue Sounds kommen von Snad:
-1. MIDI-File nach `midi/`, Loop (wav) nach `loops/`, Eintrag in `MIDIS` bzw. `LOOPS` in `sounds.py`, optional in einen Pool (`keys`, `bass`, `drums`). Drum-Spuren heissen `drums_*`.
-2. `python3 sounds.py js` ausgeben und die Zeilen `const MIDI=` und `const LOOPS=` in `gapp/Index.html` und `gapp/Live.html` ersetzen.
-3. `python3 make_previews.py` und die neuen Dateien aus `out/previews/` in den Drive-Ordner fuer Vorhoer-Dateien laden, `python3 live_export.py` und `out/live/live__notes.json` in den Ordner Live.
-4. `gapp/Index.html` als `nxs-page.html` und `gapp/Live.html` als `nxs-live.html` in den Ordner "NXS Clips" laden (alte Datei in den Papierkorb).
-Devices aus `sounds_legacy.json` (vor Dez. 2026 gerendert) behalten bei Neu-Render ihre alte Pool-Spur.
+Alle MIDI-Spuren und Loops stehen in `sounds.py`. Neue Sounds kommen von Snad (Splice, Audiotool), Claude komponiert keine eigenen.
+
+Neue Files aufnehmen: `python3 add_sounds.py <Dateien>`. Der Zweck kommt aus dem Dateinamen (Splice-Schema `<Pack>_<BPM>_<Beschreibung>_<Tonart>`):
+- MIDI mit drum, beat, perc, groove, kit, hat oder top: Drums. Mit bass, 808, sub oder reese: Bass (wird automatisch in die Lage A1 bis G#2 oktaviert). Sonst Keys (Synth, Arp, Lead, Chords, Pad ...).
+- Name auf der Seite: Rolle aus dem Namen plus Rest plus Tonart, z. B. `SO_TH_125_bass_synth_acid_Cmin.mid` wird "Bass (Acid, C minor)".
+- Audio-Dateien sind Loops fuer Effekte, brauchen die BPM im Namen, werden nach `loops/lp_*.wav` umgewandelt und in `loops/index.json` eingetragen. Nur Loops mit ganzen Takten (1, 2, 4, 8, 16) kommen in den Pool.
+
+Neue Devices bekommen ohne festen Wunsch die am wenigsten benutzte Spur ihres Pools, gemerkt in `sounds_picks.json`. Devices aus `sounds_legacy.json` (vor Dez. 2026 gerendert) behalten ihre alte Spur.
+
+Danach:
+1. `python3 sounds.py check` (Uebersicht) und `python3 sounds.py js`, die Zeilen `const MIDI=` und `const LOOPS=` in `gapp/Index.html` und `gapp/Live.html` ersetzen.
+2. `python3 make_previews.py` und die neuen Dateien aus `out/previews/` in den Drive-Ordner fuer Vorhoer-Dateien laden, `python3 live_export.py` und `out/live/live__notes.json` in den Ordner Live.
+3. `gapp/Index.html` als `nxs-page.html` und `gapp/Live.html` als `nxs-live.html` in den Ordner "NXS Clips" laden (alte Datei in den Papierkorb).
