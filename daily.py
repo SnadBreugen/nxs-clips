@@ -75,22 +75,27 @@ def serve():
 
 
 def lede(dev):
-    """Kurzbeschreibung von der Plugin-Seite auf a-plugins, 1:1 (<p class="lede">). Kein eigener Text."""
-    try:
-        h = open(os.path.join(APLUGINS, 'site', dev, 'index.html'), encoding='utf-8').read()
-    except OSError:
-        return ''
-    m = re.search(r'<p class="lede">(.*?)</p>', h, re.S)
-    return html.unescape(re.sub(r'<[^>]+>', '', m.group(1))).strip() if m else ''
+    """Originalbeschreibung des Bauers, 1:1 aus a-plugins/scripts/catalog.json (Feld description, kommt von Audiotool).
+    Nicht der Seitentext <p class="lede"> (der ist redaktionell umgeschrieben). Kein eigener Text.
+    Zeilenumbrueche innerhalb eines Absatzes werden zu Leerzeichen, Absaetze bleiben."""
+    global _CAT
+    if '_CAT' not in globals():
+        try:
+            _CAT = {p['id']: p for p in json.load(open(os.path.join(APLUGINS, 'scripts', 'catalog.json')))['plugins']}
+        except Exception:
+            _CAT = {}
+    d = (_CAT.get(dev, {}).get('description') or '').strip()
+    paras = [' '.join(x.split()) for x in re.split(r'\n\s*\n', d)]
+    return '\n\n'.join(x for x in paras if x)
 
 
 def caption(dev, info, kind):
-    # Nur feste Bausteine plus die Kurzbeschreibung von a-plugins, nichts selbst formuliert.
+    # Nur feste Bausteine plus die Originalbeschreibung des Bauers, nichts selbst formuliert.
     t = info['type']
     tag = 'audioeffects' if kind == 'vst_effect' else 'drummachine' if re.search(r'drum|beat|kick|rhythm', t.lower()) else 'synthesizer'
     desc = lede(dev)
     if not desc:
-        print(f'WARNUNG: keine Kurzbeschreibung auf a-plugins fuer {dev}', flush=True)
+        print(f'WARNUNG: keine Originalbeschreibung fuer {dev}, Caption ohne Beschreibung', flush=True)
     return (f"{info['name']} by {authors.display(info['by'])} is now on Audiotool.\n\n"
             + (desc + '\n\n' if desc else '')
             + f"Find all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #{tag}")

@@ -56,7 +56,7 @@ Quelltext: `gapp/Code.gs` und `gapp/Index.html` (Apps-Script-Projekt von Snad). 
 
 ## Captions
 
-Die Caption eines Clips besteht nur aus festen Bausteinen (Name, "by" Anzeigename, Link, Hashtags) und der Kurzbeschreibung der Plugin-Seite auf a-plugins (`<p class="lede">`), 1:1 übernommen. Kein selbst formulierter Text. `daily.py` setzt die Captions bei jedem Lauf aus der aktuellen Seite neu, damit Updates der Beschreibung durchkommen. Lange Texte (YouTube, TikTok, Instagram) gibt es nicht mehr.
+Die Caption eines Clips besteht nur aus festen Bausteinen (Name, "by" Anzeigename, Link, Hashtags) und der Originalbeschreibung des Bauers aus `a-plugins/scripts/catalog.json` (Feld `description`, kommt von Audiotool), 1:1 übernommen. Nicht der Seitentext `<p class="lede">` von a-plugins, der ist umgeschrieben. Kein selbst formulierter Text. Fehlt die Beschreibung, bleibt die Caption ohne Beschreibung und der Lauf meldet es. `daily.py` setzt die Captions bei jedem Lauf neu. Snad braucht die Texte immer für Instagram (mit "link in bio"), TikTok (ohne) und YouTube (Titel plus Beschreibung mit Link zur Device-Seite).
 
 ## Bauer-Namen
 
