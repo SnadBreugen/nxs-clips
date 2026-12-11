@@ -335,14 +335,25 @@
  "rorschach-v0-1-8": {
   "failed": "c9c7769c-120c-4727-aaa0-a32099db9c3e"
  },
+ "rotary-speaker": {
+  "v": 1,
+  "version": "4f9ec059-55d8-4281-bc33-cafddbba6fb9"
+ },
  "schimmer": {
   "v": 1,
   "version": "2cf9bfe1-ea8b-410d-8db2-8c656e35a0f5"
+ },
+ "screamfist-snamp": {
+  "failed": "389ca096-5226-4904-8bac-9c11127ef515"
  },
  "sedere-di-gatto": {
   "seen_update": "b58fbbbf-5bf2-4db7-968f-e5ff3b0d8e7a",
   "v": 2,
   "version": "f8fd33c2-d98c-44e3-a472-437c53cbce99"
+ },
+ "shitfer": {
+  "v": 1,
+  "version": "1193d960-a1bf-4e9d-b3c6-7b90bdafe5d1"
  },
  "sid": {
   "seen_update": "8d290e9b-ba88-4bfa-8e84-9aa43ace98fe",
@@ -353,6 +364,18 @@
   "seen_update": "492ca195-739b-4e77-aca7-9345d24ca9f3",
   "v": 1,
   "version": "f5931d0f-098d-45ac-a309-4bb8c9f8396d"
+ },
+ "sinusoidal-waveshaper": {
+  "v": 1,
+  "version": "29a48a5e-84f4-4a63-a2ef-873983911612"
+ },
+ "snadpad-xy-performance-fx": {
+  "v": 1,
+  "version": "4ff85003-7803-4ebf-a534-def9357293e0"
+ },
+ "speaker-wreck": {
+  "v": 1,
+  "version": "c07f6bc7-58e1-4486-bd9b-1b9d1292660e"
  },
  "spectro-matic": {
   "v": 1,
@@ -380,6 +403,10 @@
   "v": 1,
   "version": "d28fc32f-f856-45a9-8063-0e43e7254487"
  },
+ "tonematrix-3000-sine-grid-sequencer": {
+  "v": 1,
+  "version": "fc122c7a-7325-4dc1-9d1d-3e191bdd5974"
+ },
  "vocoder": {
   "seen_update": "0546ca35-67dd-4839-8d9a-f47c5d551513",
   "v": 5,
@@ -389,6 +416,10 @@
   "seen_update": "3046f31f-1687-4668-a4a7-3a98d4f07e5d",
   "v": 4,
   "version": "fcfc6c6a-ea3b-4224-9ff4-5752ec45c4c4"
+ },
+ "white": {
+  "v": 1,
+  "version": "b6eaedea-cd1b-440d-b19f-7f5c1ed393f8"
  },
  "xystereo": {
   "seen_update": "a2366ae0-c0b6-4e6d-a51a-b28e5473aa48",

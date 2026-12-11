@@ -1559,398 +1559,8 @@
   "loop": null,
   "sweep": false,
   "fx": true,
-  "presets_all": [
-   [
-    1,
-    "Tri Bass"
-   ],
-   [
-    2,
-    "Tri Lead"
-   ],
-   [
-    3,
-    "Chord Arp"
-   ],
-   [
-    4,
-    "Pulse Pluck"
-   ],
-   [
-    5,
-    "Sweep Zap"
-   ],
-   [
-    6,
-    "Kick"
-   ],
-   [
-    7,
-    "Tom"
-   ],
-   [
-    8,
-    "Snare"
-   ],
-   [
-    9,
-    "Hat"
-   ],
-   [
-    10,
-    "Dirty Wide Lead"
-   ],
-   [
-    11,
-    "Growl Bass"
-   ],
-   [
-    12,
-    "Glass Tri"
-   ],
-   [
-    13,
-    "Tri Fuzz"
-   ],
-   [
-    14,
-    "Wide Arp"
-   ],
-   [
-    15,
-    "Growl Pluck"
-   ],
-   [
-    16,
-    "Laser Wide"
-   ],
-   [
-    17,
-    "Growl Kick"
-   ],
-   [
-    18,
-    "Boom Kick"
-   ],
-   [
-    19,
-    "Crush Snare"
-   ],
-   [
-    20,
-    "Wide Hat"
-   ],
-   [
-    21,
-    "Wobble Bass"
-   ],
-   [
-    22,
-    "PWM Strings"
-   ],
-   [
-    23,
-    "Crushed Bells"
-   ],
-   [
-    24,
-    "Noise Riser"
-   ],
-   [
-    25,
-    null
-   ],
-   [
-    26,
-    null
-   ],
-   [
-    27,
-    null
-   ],
-   [
-    28,
-    null
-   ],
-   [
-    29,
-    null
-   ],
-   [
-    30,
-    null
-   ],
-   [
-    31,
-    null
-   ],
-   [
-    32,
-    null
-   ],
-   [
-    33,
-    null
-   ],
-   [
-    34,
-    null
-   ],
-   [
-    35,
-    null
-   ],
-   [
-    36,
-    null
-   ],
-   [
-    37,
-    null
-   ],
-   [
-    38,
-    null
-   ],
-   [
-    39,
-    null
-   ],
-   [
-    40,
-    null
-   ],
-   [
-    41,
-    null
-   ],
-   [
-    42,
-    null
-   ],
-   [
-    43,
-    null
-   ],
-   [
-    44,
-    null
-   ],
-   [
-    45,
-    null
-   ],
-   [
-    46,
-    null
-   ],
-   [
-    47,
-    null
-   ],
-   [
-    48,
-    null
-   ],
-   [
-    49,
-    null
-   ],
-   [
-    50,
-    null
-   ],
-   [
-    51,
-    null
-   ],
-   [
-    52,
-    null
-   ],
-   [
-    53,
-    null
-   ],
-   [
-    54,
-    null
-   ],
-   [
-    55,
-    null
-   ],
-   [
-    56,
-    null
-   ],
-   [
-    57,
-    null
-   ],
-   [
-    58,
-    null
-   ],
-   [
-    59,
-    null
-   ],
-   [
-    60,
-    null
-   ],
-   [
-    61,
-    null
-   ],
-   [
-    62,
-    null
-   ],
-   [
-    63,
-    null
-   ],
-   [
-    64,
-    null
-   ],
-   [
-    65,
-    null
-   ],
-   [
-    66,
-    null
-   ],
-   [
-    67,
-    null
-   ],
-   [
-    68,
-    null
-   ],
-   [
-    69,
-    null
-   ],
-   [
-    70,
-    null
-   ],
-   [
-    71,
-    null
-   ],
-   [
-    72,
-    null
-   ],
-   [
-    73,
-    null
-   ],
-   [
-    74,
-    null
-   ],
-   [
-    75,
-    null
-   ],
-   [
-    76,
-    null
-   ],
-   [
-    77,
-    null
-   ],
-   [
-    78,
-    null
-   ],
-   [
-    79,
-    null
-   ],
-   [
-    80,
-    null
-   ],
-   [
-    81,
-    null
-   ],
-   [
-    82,
-    null
-   ],
-   [
-    83,
-    null
-   ],
-   [
-    84,
-    null
-   ],
-   [
-    85,
-    null
-   ],
-   [
-    86,
-    null
-   ],
-   [
-    87,
-    null
-   ],
-   [
-    88,
-    null
-   ],
-   [
-    89,
-    null
-   ],
-   [
-    90,
-    null
-   ],
-   [
-    91,
-    null
-   ],
-   [
-    92,
-    null
-   ],
-   [
-    93,
-    null
-   ],
-   [
-    94,
-    null
-   ],
-   [
-    95,
-    null
-   ],
-   [
-    96,
-    null
-   ]
-  ],
-  "presets_picked": [
-   1,
-   2,
-   3,
-   4
-  ],
+  "presets_all": [],
+  "presets_picked": [],
   "midi": "keys"
  },
  {
@@ -7061,7 +6671,7 @@
   "poster": "posters/model-ac-1984.jpg",
   "dur": 15.2,
   "caption": "Model AC-1984 by sumad is now on Audiotool.\n\nAC-1984 – Digital Reverb An independent Audiotool adaptation of Airwindows ClearCoat. The reverb DSP is ported from the original C++ source code by Chris Johnson (Airwindows). Original DSP: Airwindows ClearCoat\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_4",
+  "loop": "vp_2",
   "sweep": true,
   "fx": true,
   "presets_all": [],
@@ -7562,7 +7172,7 @@
   "poster": "posters/punch.jpg",
   "dur": 15.2,
   "caption": "Punch by olosch is now on Audiotool.\n\nA transient shaper that changes how a sound hits and how long it rings, without thresholds or ratios to worry about. Turn attack up for more snap, sustain down for a tighter sound, or the other way round.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_4",
+  "loop": "vp_2",
   "sweep": false,
   "fx": true,
   "presets_all": [
@@ -7650,6 +7260,249 @@
   "fx": true,
   "presets_all": [],
   "presets_picked": [],
+  "midi": "keys"
+ },
+ {
+  "id": "rotary-speaker",
+  "name": "Rotary Speaker",
+  "type": "Rotary speaker",
+  "by": "olosch",
+  "v": 1,
+  "file": "clips/rotary-speaker_v1.mp4",
+  "poster": "posters/rotary-speaker.jpg",
+  "dur": 15.2,
+  "caption": "Rotary Speaker by olosch is now on Audiotool.\n\nA rotating speaker cabinet in the tradition of the wooden organ cabinets of the 1940s onwards, with a spinning horn for the highs and a rotating drum for the lows. It is the swirling soul of gospel, rock and jazz organ.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_1",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "Classic Gospel Swirl"
+   ],
+   [
+    2,
+    "Sweet Chorale"
+   ],
+   [
+    3,
+    "Overdriven Rock"
+   ],
+   [
+    4,
+    "Psychedelic Guitar"
+   ],
+   [
+    5,
+    "Vintage Electric Piano"
+   ],
+   [
+    6,
+    "Stopped Cabinet Resonator"
+   ],
+   [
+    7,
+    "Fast Wobble Synth FX"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "midi": null
+ },
+ {
+  "id": "tonematrix-3000-sine-grid-sequencer",
+  "name": "TONEMATRIX_3000_v0.7.7",
+  "type": "Tone grid sequencer",
+  "by": "Snadbrugen",
+  "v": 1,
+  "file": "clips/tonematrix-3000-sine-grid-sequencer_v1.mp4",
+  "poster": "posters/tonematrix-3000-sine-grid-sequencer.jpg",
+  "dur": 15.3,
+  "caption": "TONEMATRIX_3000_v0.7.7 by Snadbrugen is now on Audiotool.\n\nTONEMATRIX 3000 is a 16 x 16 tone grid based on the legendary Tonematrix, with its classic sine voice.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": true,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
   "midi": "within"
+ },
+ {
+  "id": "white",
+  "name": "WHITE",
+  "type": "Phase modulation synth",
+  "by": "splact",
+  "v": 1,
+  "file": "clips/white_v1.mp4",
+  "poster": "posters/white.jpg",
+  "dur": 15.3,
+  "caption": "WHITE by splact is now on Audiotool.\n\nA simplified Heisenberg: the same phase-modulation idea, cut down to three operators and no menus, so you can find a sound by hand.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #synthesizer",
+  "loop": null,
+  "sweep": true,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": "calling"
+ },
+ {
+  "id": "shitfer",
+  "name": "Formant Frequency Shifter",
+  "type": "Pitch shifter",
+  "by": "joVee",
+  "v": 1,
+  "file": "clips/shitfer_v1.mp4",
+  "poster": "posters/shitfer.jpg",
+  "dur": 15.2,
+  "caption": "Formant Frequency Shifter by joVee is now on Audiotool.\n\nbasic pitch shifter made (mostly) without the help of AI hopefully one day i will be able to not be stupid but i hope you enjoy.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_2",
+  "sweep": true,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": null
+ },
+ {
+  "id": "sinusoidal-waveshaper",
+  "name": "Sinusoidal Waveshaper",
+  "type": "Waveshaper",
+  "by": "Werbs",
+  "v": 1,
+  "file": "clips/sinusoidal-waveshaper_v1.mp4",
+  "poster": "posters/sinusoidal-waveshaper.jpg",
+  "dur": 15.2,
+  "caption": "Sinusoidal Waveshaper by Werbs is now on Audiotool.\n\nA good method for quick, relatively clean loudness.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_5",
+  "sweep": true,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": null
+ },
+ {
+  "id": "snadpad-xy-performance-fx",
+  "name": "SNADPAD",
+  "type": "Free xy performance effect",
+  "by": "Snadbrugen",
+  "v": 1,
+  "file": "clips/snadpad-xy-performance-fx_v1.mp4",
+  "poster": "posters/snadpad-xy-performance-fx.jpg",
+  "dur": 15.2,
+  "caption": "SNADPAD by Snadbrugen is now on Audiotool.\n\nAn evolutionary XY pad. Every spot on the pad is its own combo of effects: beat repeat, tape stop, grains, freeze, shimmer, talking vowels, metal resonance and more. Move your finger and you morph between them.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_4",
+  "sweep": true,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": null
+ },
+ {
+  "id": "speaker-wreck",
+  "name": "Speaker Wreck",
+  "type": "Speaker distortion",
+  "by": "olosch",
+  "v": 1,
+  "file": "clips/speaker-wreck_v1.mp4",
+  "poster": "posters/speaker-wreck.jpg",
+  "dur": 15.2,
+  "caption": "Speaker Wreck by olosch is now on Audiotool.\n\nA speaker destroyer for when clean is not the goal. It simulates small boxes and ported cabinets being pushed beyond their limits, from a little rattle to a completely blown cone.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_5",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "Drum Bus Room"
+   ],
+   [
+    2,
+    "Kick on the Beat"
+   ],
+   [
+    3,
+    "Slapping Snare"
+   ],
+   [
+    4,
+    "Trashed Room Mic"
+   ],
+   [
+    5,
+    "Phone-Proof Bass"
+   ],
+   [
+    6,
+    "Blown Woofer"
+   ],
+   [
+    7,
+    "Barking Fuzz Bass"
+   ],
+   [
+    8,
+    "Parallel Weight"
+   ],
+   [
+    9,
+    "Laptop Speaker"
+   ],
+   [
+    10,
+    "Radio Next Door"
+   ],
+   [
+    11,
+    "Falling-Apart Vocal"
+   ],
+   [
+    12,
+    "Megaphone Shout"
+   ],
+   [
+    13,
+    "Busted Monitor"
+   ],
+   [
+    14,
+    "Neglected"
+   ],
+   [
+    15,
+    "Attic Find"
+   ],
+   [
+    16,
+    "Crackle Only"
+   ],
+   [
+    17,
+    "Full Destruction"
+   ],
+   [
+    18,
+    "Chainsaw"
+   ],
+   [
+    19,
+    "Quiet Parts Wrecked"
+   ],
+   [
+    20,
+    "Terminal"
+   ],
+   [
+    21,
+    "Clean Box"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   6,
+   11,
+   16
+  ],
+  "midi": null
  }
 ]

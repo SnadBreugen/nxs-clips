@@ -581,7 +581,13 @@
    381
   ],
   "lo": 0.15,
-  "hi": 0.9
+  "hi": 0.9,
+  "extra": [
+   [
+    15,
+    0.3
+   ]
+  ]
  },
  "sine": {
   "auto": true,
@@ -1506,6 +1512,128 @@
   "next": [
    769,
    115
+  ]
+ },
+ "rotary-speaker": {
+  "auto": true,
+  "stage": [
+   205,
+   140,
+   1030,
+   515
+  ],
+  "loop": "vp_2",
+  "next": [
+   1181,
+   200
+  ]
+ },
+ "tonematrix-3000-sine-grid-sequencer": {
+  "auto": true,
+  "stage": [
+   478,
+   79,
+   484,
+   640
+  ],
+  "midi": "keys",
+  "knob": [
+   898,
+   675
+  ],
+  "lo": 0.15,
+  "hi": 0.9,
+  "extra": []
+ },
+ "screamfist-snamp": {
+  "auto": true,
+  "stage": [
+   205,
+   140,
+   1030,
+   601
+  ],
+  "loop": "vp_2",
+  "ilist": true,
+  "check": "preset-list"
+ },
+ "shitfer": {
+  "auto": true,
+  "stage": [
+   294,
+   140,
+   853,
+   640
+  ],
+  "loop": "vp_2",
+  "knob": [
+   470,
+   384
+  ],
+  "lo": 0.15,
+  "hi": 0.9,
+  "extra": [
+   [
+    3,
+    0.5
+   ]
+  ]
+ },
+ "sinusoidal-waveshaper": {
+  "auto": true,
+  "stage": [
+   294,
+   140,
+   853,
+   640
+  ],
+  "loop": "vp_2",
+  "knob": [
+   413,
+   703
+  ],
+  "lo": 0.15,
+  "hi": 0.9,
+  "extra": []
+ },
+ "snadpad-xy-performance-fx": {
+  "auto": true,
+  "stage": [
+   294,
+   140,
+   853,
+   640
+  ],
+  "loop": "vp_2",
+  "knob": [
+   368,
+   682
+  ],
+  "lo": 0.15,
+  "hi": 0.9,
+  "extra": [
+   [
+    6,
+    0.0
+   ],
+   [
+    7,
+    0.5
+   ]
+  ]
+ },
+ "speaker-wreck": {
+  "auto": true,
+  "stage": [
+   205,
+   140,
+   1030,
+   557
+  ],
+  "loop": "vp_2",
+  "next": [
+   645,
+   250
   ]
  }
 }

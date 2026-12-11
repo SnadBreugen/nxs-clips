@@ -461,5 +461,35 @@
   "name": "teMPC Sampler",
   "type": "Sampler",
   "by": "sumad"
+ },
+ "rotary-speaker": {
+  "name": "Rotary Speaker",
+  "type": "Rotary speaker",
+  "by": "olosch"
+ },
+ "tonematrix-3000-sine-grid-sequencer": {
+  "name": "TONEMATRIX_3000_v0.7.7",
+  "type": "Tone grid sequencer",
+  "by": "sandburgen"
+ },
+ "shitfer": {
+  "name": "Formant Frequency Shifter",
+  "type": "Pitch shifter",
+  "by": "jovee"
+ },
+ "sinusoidal-waveshaper": {
+  "name": "Sinusoidal Waveshaper",
+  "type": "Waveshaper",
+  "by": "djwerbs"
+ },
+ "snadpad-xy-performance-fx": {
+  "name": "SNADPAD",
+  "type": "Free xy performance effect",
+  "by": "sandburgen"
+ },
+ "speaker-wreck": {
+  "name": "Speaker Wreck",
+  "type": "Speaker distortion",
+  "by": "olosch"
  }
 }
