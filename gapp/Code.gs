@@ -185,6 +185,30 @@ function captions_(cat, r) {
   while (old.hasNext()) old.next().setTrashed(true);
 }
 
+// Einmal von Hand ausfuehren (Neustart 11.12.2026): Approved leeren. Alle approvten Clips zurueck in die Werkstatt,
+// Videos zurueck in den Werkstatt-Ordner, Textdateien und Captions.txt in den Papierkorb. Nichts wird endgueltig geloescht.
+function resetApproved() {
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const r = review_(), t = Date.now(), by = who_();
+    let n = 0, moved = 0, trashed = 0;
+    Object.keys(r.clips).forEach(id => {
+      const c = r.clips[id];
+      if (c.status !== 'approved') return;
+      c.status = 'werkstatt'; delete c.capFile; delete c.capFor;
+      (c.log = c.log || []).push({ t, by, text: 'Back to in progress (Approved reset)' }); n++;
+    });
+    const werk = DriveApp.getFolderById(WERK), it = DriveApp.getFolderById(APPR).getFiles();
+    while (it.hasNext()) {
+      const f = it.next();
+      if (f.isTrashed()) continue;
+      if (/\.mp4$/i.test(f.getName())) { f.moveTo(werk); moved++; } else { f.setTrashed(true); trashed++; }
+    }
+    saveReview_(r);
+    Logger.log(n + ' Clips zurueck in die Werkstatt, ' + moved + ' Videos verschoben, ' + trashed + ' Dateien im Papierkorb.');
+  } finally { lock.releaseLock(); }
+}
+
 // Einmal von Hand ausfuehren: Textdateien fuer alle schon approvten Clips anlegen
 function rebuildCaptions() {
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
