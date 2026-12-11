@@ -20,6 +20,11 @@ BAR = 4 * BEAT
 TAIL = 2.0
 DUR = BARS * BAR
 import sounds   # MIDI-Spuren, Pools und Loops: sounds.py
+ANIM = os.environ.get('ANIM', '1') != '0'
+# Bilddurchgang: AudioContext bis zur Zielzeit laufen lassen, dann anhalten und zwei Bildaufbauten abwarten
+ADVANCE = """async (t)=>{const c=window.__aPluginsPlayer.ctx;const T=window.__t0+t;
+  if(c.currentTime<T){await c.resume();while(c.currentTime<T)await new Promise(r=>setTimeout(r,1));await c.suspend();}
+  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));}"""
 
 
 LOOP = C.get('loop')
@@ -562,6 +567,10 @@ async def main():
                 s.start(0,Math.max(0,t)%window.__loopBuf.duration);window.__src=s;};}''', LOOP)
         else:
             await pg.evaluate("()=>window.__aPluginsPlayer.ctx.suspend()")
+        if ANIM:   # Audio laeuft im Bilddurchgang mit: pro Bild genau 1/FPS Sekunden, damit Anzeigen, Meter und Filter sich bewegen
+            await pg.evaluate("async()=>{const c=window.__aPluginsPlayer.ctx;await c.suspend();window.__t0=c.currentTime;}")
+            if LOOP:
+                await pg.evaluate("()=>window.__play(0)")
         st = C['stage']
         clip = {'x': st[0], 'y': st[1], 'width': st[2], 'height': st[3]}
         n = int((DUR + (0 if LOOP else TAIL)) * FPS)
@@ -578,11 +587,14 @@ async def main():
             want = {nn for (s0, nn, d, vv) in SEQ if s0 <= t < s0 + d}
             js += ''.join([f"P.router.release('seq',{k});" for k in held - want] + [f"P.router.press('seq',{k},100);" for k in want - held])
             held = want
-            if LOOP:
+            if LOOP and not ANIM:
                 js += f"window.__play({t - 0.25});"
             if js:
                 await pg.evaluate(f"()=>{{const P=window.__aPluginsPlayer;{js}}}")
-            await pg.wait_for_timeout(250 if LOOP else 20)
+            if ANIM:
+                await pg.evaluate(ADVANCE, t + 1 / FPS)
+            else:
+                await pg.wait_for_timeout(250 if LOOP else 20)
             await pg.screenshot(path=f'{OUT}/f{f:05d}.png', clip=clip, timeout=120000)
             if CI and f % 30 == 0: print('bild', f, '/', n, round(time.time() - T_START), 's', flush=True)
         await b.close()
