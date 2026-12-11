@@ -19,64 +19,17 @@ BEAT = 60 / BPM
 BAR = 4 * BEAT
 TAIL = 2.0
 DUR = BARS * BAR
-MIDIS = {
-    'bass': (os.path.join(ROOT,'midi','bass_renegade_Fmin.mid'), -24),
-    'keys': (os.path.join(ROOT,'midi','keys_synthetic_tremolo_Cmin.mid'), 0),
-    'organ': (os.path.join(ROOT,'midi','organ_lofi_vinyl_Cmin.mid'), 0),
-    'lead': (os.path.join(ROOT,'midi','lead_eighty_vibes_Gmin.mid'), 0),
-    'arp': (os.path.join(ROOT,'midi','arp_cased_Am.mid'), 0),
-    'calling': (os.path.join(ROOT,'midi','synth_calling_Gmin.mid'), 0),
-    'salvation': (os.path.join(ROOT,'midi','pluck_salvation_Dbmin.mid'), 0),
-    'within': (os.path.join(ROOT,'midi','synth_within_Bbmin.mid'), 0),
-}
-# Melodische Instrumente ("keys") bekommen ein Motiv aus dem Pool, fest pro Device, damit nicht alle gleich klingen
-POOL = ['keys', 'lead', 'arp', 'calling', 'salvation', 'within']
-
-
-def load_midi(kind):
-    if kind == 'drums':   # LM-Drum: Kick 36, Snare 38, Hat zu 42, Clap 39
-        pat = []
-        for b in range(4):
-            for s in range(16):
-                t = b * 4 + s / 4
-                if s in (0, 6, 8, 11): pat.append((t, 0.2, 36, 110))
-                if s in (4, 12): pat.append((t, 0.2, 38, 105))
-                if s == 12 and b % 2: pat.append((t, 0.2, 39, 90))
-                if s % 2 == 0: pat.append((t, 0.1, 42, 70 + (s % 4 == 2) * 20))
-        return pat, 16
-    if kind == 'kick':    # Bass Drum 8: Kick auf jeder Zaehlzeit, letzte Takthaelfte mit Variation
-        pat = []
-        for b in range(4):
-            for q in range(4):
-                pat.append((b * 4 + q, 0.4, 36, 115))
-            if b % 2: pat.append((b * 4 + 3.5, 0.3, 36, 90))
-        return pat, 16
-    path, tr = (os.path.join(ROOT, 'midi', kind + '.mid'), 0) if kind.startswith('own_') else MIDIS[kind]   # own_*: von der Seite hochgeladen
-    m = mido.MidiFile(path)
-    notes, open_ = [], {}
-    for track in m.tracks:
-        t = 0
-        for msg in track:
-            t += msg.time
-            if msg.type == 'note_on' and msg.velocity > 0:
-                open_[msg.note] = (t, msg.velocity)
-            elif msg.type in ('note_off', 'note_on') and msg.note in open_:
-                s, v = open_.pop(msg.note)
-                notes.append((s / m.ticks_per_beat, (t - s) / m.ticks_per_beat, msg.note + tr + C.get('transpose', 0), v))
-    off = np.floor(min(s for s, _, _, _ in notes) / 4) * 4           # Leertakte am Anfang entfernen
-    notes = [(s - off, d, n, v) for s, d, n, v in notes]
-    lb = max(4, int(np.ceil(max(s + d for s, d, _, _ in notes) / 4 - 1e-6)) * 4)
-    return notes, lb
+import sounds   # MIDI-Spuren, Pools und Loops: sounds.py
 
 
 LOOP = C.get('loop')
 if LOOP == 'vp_2' and not C.get('fixed_loop'):
     # Default-Stem pro Device wechseln (fest je Device), Vocal-Stem nur auf Wunsch
     import zlib
-    LOOP = ['vp_1', 'vp_2', 'vp_3', 'vp_4', 'vp_5'][zlib.crc32(('s' + DEV).encode()) % 5]
+    LOOP = sounds.LOOP_POOL[zlib.crc32(('s' + DEV).encode()) % len(sounds.LOOP_POOL)]
     print('loop', LOOP)
 if LOOP:
-    LOOPLEN = 7.619048 if LOOP.startswith('vp') else 8.057324   # vp_*: Valley Pilgrim, 4 Takte bei 126 BPM
+    LOOPLEN = sounds.loop_len(LOOP)   # vp_*: Valley Pilgrim, 4 Takte bei 126 BPM; a-plugins-Loops 8.057 s
     if LOOP.startswith('own_'):   # eigenes Sample von der Seite: Laenge aus der Datei, Clip 8 Takte bei 126 BPM
         import wave
         w = wave.open(os.path.join(ROOT, 'loops', LOOP + '.wav')); LOOPLEN = w.getnframes() / w.getframerate()
@@ -84,13 +37,10 @@ if LOOP:
     BAR = LOOPLEN / 4 if not LOOP.startswith('own_') else 240 / 126
     notes, lb = [], 16
 else:
-    import zlib
-    kind = C['midi']
-    if kind == 'keys' and not C.get('fixed_midi'):
-        kind = POOL[zlib.crc32(('3' + DEV).encode()) % len(POOL)]
+    kind = sounds.pick(C['midi'], DEV, C.get('fixed_midi'))
     print('midi', kind)
     C['_midi'] = kind
-    notes, lb = load_midi(kind)
+    notes, lb = sounds.load(kind, C.get('transpose', 0))
 SEQ = []
 k = 0
 while notes and k * lb < BARS * 4:
@@ -451,7 +401,7 @@ def _pick(names):
         print('presets', len(names), 'vorgegeben', [n for k, n in names if k in pick], flush=True)
         return pick
     need = BARS // EVERY
-    if LOOP or C.get('midi') in ('drums', 'kick'):
+    if LOOP or sounds.is_drum(C.get('_midi') or C.get('midi')):
         pick, seen = [], set()
         if len(names) >= 2 * need:   # ueber die ganze Liste verteilt, damit sich die Sounds deutlich unterscheiden
             step_ = len(names) / need

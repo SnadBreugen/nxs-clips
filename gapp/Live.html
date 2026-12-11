@@ -49,8 +49,9 @@ select{width:100%;background:var(--bg2);border:1px solid var(--line);min-height:
 {
 const ID = <?!= JSON.stringify(id) ?>;
 const FAKE = 'https://nxs.live/';
-const MIDI=[['keys','Keys (Synthetic Tremolo)'],['lead','Lead (Eighty Vibes)'],['arp','Arp (Cased)'],['calling','Synth (Calling)'],['salvation','Pluck (Salvation)'],['within','Synth (Within)'],['bass','Bass (Renegade)'],['organ','Organ (Lofi Vinyl)'],['drums','Drum pattern'],['kick','Kick pattern']];
-const LOOPS=[['vp_1','Valley Pilgrim Stem 1'],['vp_2','Valley Pilgrim Stem 2'],['vp_3','Valley Pilgrim Stem 3'],['vp_4','Valley Pilgrim Stem 4'],['vp_5','Valley Pilgrim Stem 5'],['vp_6','Valley Pilgrim Vocal']];
+const MIDI=[["keys","Keys (Synthetic Tremolo)"],["lead","Lead (Eighty Vibes)"],["arp","Arp (Cased)"],["calling","Synth (Calling)"],["salvation","Pluck (Salvation)"],["within","Synth (Within)"],["organ","Organ (Lofi Vinyl)"],["bass","Bass (Renegade)"],["drums","Drums (Classic pattern)"],["kick","Kick pattern"]];
+const LOOPS=[["vp_1","Valley Pilgrim Stem 1"],["vp_2","Valley Pilgrim Stem 2"],["vp_3","Valley Pilgrim Stem 3"],["vp_4","Valley Pilgrim Stem 4"],["vp_5","Valley Pilgrim Stem 5"],["vp_6","Valley Pilgrim Vocal"],["drums","Drum loop"],["bass","Bass loop"],["keys","Keys loop"],["pad","Pad loop"],["pluck","Pluck loop"],["voice","Vocal loop"],["speech","Spoken word"],["mix","Full mix"]];
+const lenOf=k=>/^vp_/.test(k)?N.loopLen:8.057324;   // a-plugins-Loops sind 4 Takte bei 119 BPM
 const BASS=/bass|sub\b|\bbs\b|808/i;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -137,9 +138,9 @@ async function start(){
       stemCache[stem]=buf}
     if(!playing)return;
     if(!window.__lg){window.__lg=P.ctx.createGain();window.__lg.gain.value=0.55;window.__lg.connect(P.device.node)}
-    src=P.ctx.createBufferSource();src.buffer=stemCache[stem];src.loop=true;src.loopStart=0;src.loopEnd=stem.startsWith('own:')?stemCache[stem].duration:Math.min(stemCache[stem].duration,N.loopLen);src.connect(window.__lg);src.start();
+    src=P.ctx.createBufferSource();src.buffer=stemCache[stem];src.loop=true;src.loopStart=0;src.loopEnd=stem.startsWith('own:')?stemCache[stem].duration:Math.min(stemCache[stem].duration,lenOf(stem));src.connect(window.__lg);src.start();
   }
-  const secLen=L.loop?($('#src').value.startsWith('own:')?2*240/126:N.loopLen/2):secBeats*beat;
+  const secLen=L.loop?($('#src').value.startsWith('own:')?2*240/126:lenOf($('#src').value)/2):secBeats*beat;
   let kind=null;
   if(!L.loop){const v=$('#src').value;if(v.startsWith('own:')){if(!ownMidi[v]){$('#sec').textContent='Loading MIDI ...';ownMidi[v]=parseMidi(b64(await call('getOwn',v.slice(4))))}kind=ownMidi[v]}else kind=N.kinds[v];if(!playing)return}
   const t0=performance.now();

@@ -20,7 +20,7 @@ function doGet(e) {
   // Die offene Bereitstellung (fuer GitHub) zeigt keine Seite, nur Audiotool-Konten sehen die Seite
   if (!Session.getActiveUser().getEmail()) return HtmlService.createHtmlOutput('Not available.');
   if (e && e.parameter && e.parameter.live) {
-    const t = HtmlService.createTemplateFromFile('Live');
+    const t = liveTemplate_();
     t.id = String(e.parameter.live).replace(/[^a-z0-9-]/g, '');
     t.url = ScriptApp.getService().getUrl();
     return t.evaluate().setTitle('NXS live preview').addMetaTag('viewport', 'width=device-width, initial-scale=1');
@@ -36,21 +36,31 @@ function setup() {
   Logger.log('Freigabe für die Domain gesetzt. Jetzt "Bereitstellen" ausführen.');
 }
 
-// Seite: neueste nxs-page.html im Ordner ROOT (laedt die Pipeline hoch, nur Dateien des Besitzers zaehlen),
-// sonst die eingebaute Index.html. So kommen Updates der Seite ohne neues Deployment an.
-function page_() {
+// Live-Vorschau genauso aus nxs-live.html (Vorlage mit id und url), sonst die eingebaute Live.html
+function liveTemplate_() {
+  const f = ownFile_('nxs-live.html');
+  return f ? HtmlService.createTemplate(f.getBlob().getDataAsString()) : HtmlService.createTemplateFromFile('Live');
+}
+
+function ownFile_(name) {
   try {
     const me = Session.getEffectiveUser().getEmail();
-    const it = DriveApp.getFolderById(ROOT).getFilesByName('nxs-page.html');
+    const it = DriveApp.getFolderById(ROOT).getFilesByName(name);
     let best = null;
     while (it.hasNext()) {
       const f = it.next();
       if (f.isTrashed() || !f.getOwner() || f.getOwner().getEmail() !== me) continue;
       if (!best || f.getDateCreated() > best.getDateCreated()) best = f;
     }
-    if (best) return HtmlService.createHtmlOutput(best.getBlob().getDataAsString());
-  } catch (err) { Logger.log(err); }
-  return HtmlService.createHtmlOutputFromFile('Index');
+    return best;
+  } catch (err) { Logger.log(err); return null; }
+}
+
+// Seite: neueste nxs-page.html im Ordner ROOT (laedt die Pipeline hoch, nur Dateien des Besitzers zaehlen),
+// sonst die eingebaute Index.html. So kommen Updates der Seite ohne neues Deployment an.
+function page_() {
+  const f = ownFile_('nxs-page.html');
+  return f ? HtmlService.createHtmlOutput(f.getBlob().getDataAsString()) : HtmlService.createHtmlOutputFromFile('Index');
 }
 
 function catalog_() {

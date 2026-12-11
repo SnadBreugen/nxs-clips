@@ -9,45 +9,13 @@ OUT = os.path.join(ROOT, 'out', 'previews')
 SR = 44100
 BPM = 120
 BEAT = 60 / BPM
-MIDIS = {
-    'bass': ('bass_renegade_Fmin.mid', -24), 'keys': ('keys_synthetic_tremolo_Cmin.mid', 0),
-    'organ': ('organ_lofi_vinyl_Cmin.mid', 0), 'lead': ('lead_eighty_vibes_Gmin.mid', 0),
-    'arp': ('arp_cased_Am.mid', 0), 'calling': ('synth_calling_Gmin.mid', 0),
-    'salvation': ('pluck_salvation_Dbmin.mid', 0), 'within': ('synth_within_Bbmin.mid', 0),
-}
+import sounds
+
+APL = os.path.abspath(os.environ.get('APLUGINS', os.path.join(ROOT, '..', 'a-plugins')))
 
 
 def notes_of(kind):
-    if kind == 'drums':
-        pat = []
-        for b in range(4):
-            for s in range(16):
-                t = b * 4 + s / 4
-                if s in (0, 6, 8, 11): pat.append((t, 0.2, 36, 110))
-                if s in (4, 12): pat.append((t, 0.2, 38, 105))
-                if s == 12 and b % 2: pat.append((t, 0.2, 39, 90))
-                if s % 2 == 0: pat.append((t, 0.1, 42, 70 + (s % 4 == 2) * 20))
-        return pat
-    if kind == 'kick':
-        pat = []
-        for b in range(4):
-            for q in range(4): pat.append((b * 4 + q, 0.4, 36, 115))
-            if b % 2: pat.append((b * 4 + 3.5, 0.3, 36, 90))
-        return pat
-    f, tr = MIDIS[kind]
-    m = mido.MidiFile(os.path.join(ROOT, 'midi', f))
-    notes, op = [], {}
-    for track in m.tracks:
-        t = 0
-        for msg in track:
-            t += msg.time
-            if msg.type == 'note_on' and msg.velocity > 0:
-                op[msg.note] = (t, msg.velocity)
-            elif msg.type in ('note_off', 'note_on') and msg.note in op:
-                s, v = op.pop(msg.note)
-                notes.append((s / m.ticks_per_beat, (t - s) / m.ticks_per_beat, msg.note + tr, v))
-    off = np.floor(min(n[0] for n in notes) / 4) * 4
-    return [(s - off, d, n, v) for s, d, n, v in notes if s - off < 16]
+    return [n for n in sounds.load(kind)[0] if n[0] < 16]
 
 
 def piano(n, d, v):
@@ -60,9 +28,13 @@ def piano(n, d, v):
 
 
 def drum(n, v):
-    L = int(0.4 * SR); t = np.arange(L) / SR; rng = np.random.default_rng(n)
+    L = int(0.5 * SR); t = np.arange(L) / SR; rng = np.random.default_rng(n)
     if n == 36: x = np.sin(2 * np.pi * (45 + 120 * np.exp(-t * 30)) * t) * np.exp(-t * 9)
     elif n in (38, 39): x = rng.uniform(-1, 1, L) * np.exp(-t * 18) * .7 + np.sin(2 * np.pi * 190 * t) * np.exp(-t * 25) * .5
+    elif n == 37: x = np.sin(2 * np.pi * 420 * t) * np.exp(-t * 60) * .6
+    elif n in (45, 48): x = np.sin(2 * np.pi * (110 if n == 45 else 150) * (1 + .3 * np.exp(-t * 20)) * t) * np.exp(-t * 10) * .8
+    elif n == 46: x = np.diff(rng.uniform(-1, 1, L + 1)) * np.exp(-t * 9) * .35
+    elif n == 49: x = np.diff(rng.uniform(-1, 1, L + 1)) * np.exp(-t * 4) * .4
     else: x = np.diff(rng.uniform(-1, 1, L + 1)) * np.exp(-t * 60) * .4
     return x * (v / 127)
 
@@ -71,7 +43,7 @@ def render(kind):
     ns = notes_of(kind)
     y = np.zeros(int(16 * BEAT * SR + SR))
     for s, d, n, v in ns:
-        x = drum(n, v) if kind in ('drums', 'kick') else piano(n, d, v)
+        x = drum(n, v) if sounds.is_drum(kind) else piano(n, d, v)
         i = int(s * BEAT * SR); y[i:i + len(x)] += x[:len(y) - i]
     y = y / (np.abs(y).max() + 1e-9) * 0.8
     return y
@@ -81,16 +53,22 @@ def enc(src_args, dst):
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error'] + src_args + ['-c:a', 'aac', '-b:a', '128k', dst], check=True)
 
 
-def main():
+def main(only=None):
     os.makedirs(OUT, exist_ok=True)
-    for k in list(MIDIS) + ['drums', 'kick']:
+    for k in sounds.all_kinds():
+        if only and k not in only: continue
         y = (render(k) * 32767).astype(np.int16)
         raw = os.path.join(OUT, k + '.raw'); y.tofile(raw)
         enc(['-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', raw], os.path.join(OUT, 'midi_' + k + '.m4a')); os.remove(raw)
-    for i in range(1, 7):
-        enc(['-i', os.path.join(ROOT, 'loops', f'vp_{i}.wav'), '-af', 'afade=t=out:st=7.3:d=0.3'], os.path.join(OUT, f'loop_vp_{i}.m4a'))
+    for k, _ in sounds.LOOPS:   # Vorhoeren (m4a, Seite) und Live-Vorschau (flac)
+        if only and 'loop_' + k not in only: continue
+        src = os.path.join(ROOT, 'loops', k + '.wav') if k.startswith('vp') else os.path.join(APL, 'site', 'media', 'loops', k + '.m4a')
+        L = sounds.loop_len(k)
+        enc(['-i', src, '-af', f'afade=t=out:st={L - 0.3:.3f}:d=0.3'], os.path.join(OUT, f'loop_{k}.m4a'))
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-c:a', 'flac', os.path.join(OUT, f'loop_{k}.flac')], check=True)
     print(sorted(os.listdir(OUT)))
 
 
 if __name__ == '__main__':
-    main()
+    import sys
+    main(set(sys.argv[1:]) or None)

@@ -61,3 +61,12 @@ Die Caption eines Clips besteht nur aus festen Bausteinen (Name, "by" Anzeigenam
 ## Bauer-Namen
 
 Im Clip und in der Caption steht der Anzeigename von audiotool.com/user/<handle>, nicht der Anmeldename aus a-plugins. Zuordnung in `authors.json`, Code in `authors.py`. Die Shell erreicht audiotool.com nicht: `python3 authors.py missing` listet Handles ohne Eintrag, den Namen per WebFetch holen und mit `python3 authors.py set <handle> <Name>` eintragen, vor `daily.py`.
+
+## Sounds (MIDI und Loops)
+
+Alle MIDI-Spuren und Loops stehen in `sounds.py` (Datei, Transponierung, Name auf der Seite, Pools). Neue Sounds kommen von Snad:
+1. MIDI-File nach `midi/`, Loop (wav) nach `loops/`, Eintrag in `MIDIS` bzw. `LOOPS` in `sounds.py`, optional in einen Pool (`keys`, `bass`, `drums`). Drum-Spuren heissen `drums_*`.
+2. `python3 sounds.py js` ausgeben und die Zeilen `const MIDI=` und `const LOOPS=` in `gapp/Index.html` und `gapp/Live.html` ersetzen.
+3. `python3 make_previews.py` und die neuen Dateien aus `out/previews/` in den Drive-Ordner fuer Vorhoer-Dateien laden, `python3 live_export.py` und `out/live/live__notes.json` in den Ordner Live.
+4. `gapp/Index.html` als `nxs-page.html` und `gapp/Live.html` als `nxs-live.html` in den Ordner "NXS Clips" laden (alte Datei in den Papierkorb).
+Devices aus `sounds_legacy.json` (vor Dez. 2026 gerendert) behalten bei Neu-Render ihre alte Pool-Spur.

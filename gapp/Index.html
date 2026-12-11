@@ -78,8 +78,8 @@ summary{cursor:pointer;min-height:38px;display:flex;align-items:center;font-size
 <div class="ver">v2.10</div>
 <script>
 {
-const MIDI=[['keys','Keys (Synthetic Tremolo)'],['lead','Lead (Eighty Vibes)'],['arp','Arp (Cased)'],['calling','Synth (Calling)'],['salvation','Pluck (Salvation)'],['within','Synth (Within)'],['bass','Bass (Renegade)'],['organ','Organ (Lofi Vinyl)'],['drums','Drum pattern'],['kick','Kick pattern']];
-const LOOPS=[['vp_1','Valley Pilgrim Stem 1'],['vp_2','Valley Pilgrim Stem 2'],['vp_3','Valley Pilgrim Stem 3'],['vp_4','Valley Pilgrim Stem 4'],['vp_5','Valley Pilgrim Stem 5'],['vp_6','Valley Pilgrim Vocal']];
+const MIDI=[["keys","Keys (Synthetic Tremolo)"],["lead","Lead (Eighty Vibes)"],["arp","Arp (Cased)"],["calling","Synth (Calling)"],["salvation","Pluck (Salvation)"],["within","Synth (Within)"],["organ","Organ (Lofi Vinyl)"],["bass","Bass (Renegade)"],["drums","Drums (Classic pattern)"],["kick","Kick pattern"]];
+const LOOPS=[["vp_1","Valley Pilgrim Stem 1"],["vp_2","Valley Pilgrim Stem 2"],["vp_3","Valley Pilgrim Stem 3"],["vp_4","Valley Pilgrim Stem 4"],["vp_5","Valley Pilgrim Stem 5"],["vp_6","Valley Pilgrim Vocal"],["drums","Drum loop"],["bass","Bass loop"],["keys","Keys loop"],["pad","Pad loop"],["pluck","Pluck loop"],["voice","Vocal loop"],["speech","Spoken word"],["mix","Full mix"]];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=t=>{const d=new Date(t);return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
 const $=s=>document.querySelector(s);
