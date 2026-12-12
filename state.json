@@ -115,9 +115,8 @@
   "version": "71a42063-b6ff-4252-b11c-e2903f65e2d3"
  },
  "duckflock": {
-  "seen_update": "78a6cbc6-5acb-488b-a002-43040e27dcfd",
-  "v": 2,
-  "version": "88e1423f-ef89-46af-8795-aedf9da12f20"
+  "v": 3,
+  "version": "78a6cbc6-5acb-488b-a002-43040e27dcfd"
  },
  "ducking": {
   "seen_update": "b896a7cc-75b7-4fe1-a12e-ad6876f5e252",
@@ -381,6 +380,18 @@
   "v": 1,
   "version": "8c148e46-c108-433c-8a8a-aece36e38a47"
  },
+ "stompinski-ii-v0-2-2": {
+  "v": 1,
+  "version": "c817ed44-188b-46b6-8641-a80558dae939"
+ },
+ "stompinski-pedalboard-fx": {
+  "v": 1,
+  "version": "6715c8dc-360c-4004-b3cd-25348a6f353e"
+ },
+ "studio-reverb": {
+  "v": 1,
+  "version": "852c2cfc-4c93-4b90-b33b-6030c14888c5"
+ },
  "tape": {
   "seen_update": "569e94af-40e2-4008-9292-c33104ac0d78",
   "v": 6,
@@ -406,6 +417,14 @@
  "tonematrix-3000-sine-grid-sequencer": {
   "v": 1,
   "version": "fc122c7a-7325-4dc1-9d1d-3e191bdd5974"
+ },
+ "vari-mu": {
+  "v": 1,
+  "version": "e4c7f2d6-ee49-495d-982a-d5638a56e913"
+ },
+ "vocal-rider": {
+  "v": 1,
+  "version": "315620be-0efd-4d5f-b795-d6bbbc85b36f"
  },
  "vocoder": {
   "seen_update": "0546ca35-67dd-4839-8d9a-f47c5d551513",

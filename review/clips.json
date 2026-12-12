@@ -4030,12 +4030,12 @@
   "name": "DUCKflock",
   "type": "Granular effect",
   "by": "Que",
-  "v": 2,
-  "file": "clips/duckflock_v2.mp4",
+  "v": 3,
+  "file": "clips/duckflock_v3.mp4",
   "poster": "posters/duckflock.jpg",
   "dur": 15.2,
   "caption": "DUCKflock by Que is now on Audiotool.\n\nDUCKflock. Listens to what just played and plays it back as a cloud of grains, in key, and on the beat when you ask. Short grains chop, long ones become a pad. In the duck family, Flock is the player.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_2",
+  "loop": "vp_5",
   "sweep": false,
   "fx": true,
   "presets_all": [
@@ -7272,7 +7272,7 @@
   "poster": "posters/rotary-speaker.jpg",
   "dur": 15.2,
   "caption": "Rotary Speaker by olosch is now on Audiotool.\n\nA rotating speaker cabinet in the tradition of the wooden organ cabinets of the 1940s onwards, with a spinning horn for the highs and a rotating drum for the lows. It is the swirling soul of gospel, rock and jazz organ. Switch between slow chorale, fast tremolo and brake. Horn and drum have their own rate and depth, a crossover splits the two, and drive adds the growl of an overdriven cabinet amp. Stereo spread sets how wide the miked cabinet sounds. Put it on organ, of course, but also on electric piano, guitar and synth pads for movement, or stop the rotors for the unique resonance of a still cabinet.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_1",
+  "loop": "vp_2",
   "sweep": false,
   "fx": true,
   "presets_all": [
@@ -7328,7 +7328,7 @@
   "fx": true,
   "presets_all": [],
   "presets_picked": [],
-  "midi": "within"
+  "midi": "keys"
  },
  {
   "id": "white",
@@ -7345,7 +7345,7 @@
   "fx": true,
   "presets_all": [],
   "presets_picked": [],
-  "midi": "calling"
+  "midi": "keys"
  },
  {
   "id": "shitfer",
@@ -7374,7 +7374,7 @@
   "poster": "posters/sinusoidal-waveshaper.jpg",
   "dur": 15.2,
   "caption": "Sinusoidal Waveshaper by Werbs is now on Audiotool.\n\nA good method for quick, relatively clean loudness.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_5",
+  "loop": "vp_2",
   "sweep": true,
   "fx": true,
   "presets_all": [],
@@ -7391,7 +7391,7 @@
   "poster": "posters/snadpad-xy-performance-fx.jpg",
   "dur": 15.2,
   "caption": "SNADPAD by Snadbrugen is now on Audiotool.\n\nAn evolutionary XY pad. Every spot on the pad is its own combo of effects: beat repeat, tape stop, grains, freeze, shimmer, talking vowels, metal resonance and more. Move your finger and you morph between them. Set points and let SNADPAD run through them in time with your track, record your moves as 1 to 4 bar loops, or open the EMPTY set and breed your own effect combos.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_4",
+  "loop": "vp_2",
   "sweep": true,
   "fx": true,
   "presets_all": [],
@@ -7408,7 +7408,7 @@
   "poster": "posters/speaker-wreck.jpg",
   "dur": 15.2,
   "caption": "Speaker Wreck by olosch is now on Audiotool.\n\nA speaker destroyer for when clean is not the goal. It simulates small boxes and ported cabinets being pushed beyond their limits, from a little rattle to a completely blown cone. Choose direct, small box or big port, then turn up strain to push the speaker, damage to tear it and filth to dirty it further. Tilt shapes the tone, input gain and the dry and wet levels balance the effect, and the ride function opens or ducks it depending on the level. Make drums sound like they come through a broken speaker, give bass and synths aggressive grit, create lo-fi and telephone-like vocals, or design ruined sounds for film and games.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
-  "loop": "vp_5",
+  "loop": "vp_2",
   "sweep": false,
   "fx": true,
   "presets_all": [
@@ -7503,6 +7503,317 @@
    11,
    16
   ],
+  "midi": null
+ },
+ {
+  "id": "studio-reverb",
+  "name": "Studio Reverb",
+  "type": "Reverb",
+  "by": "olosch",
+  "v": 1,
+  "file": "clips/studio-reverb_v1.mp4",
+  "poster": "posters/studio-reverb.jpg",
+  "dur": 15.2,
+  "caption": "Studio Reverb by olosch is now on Audiotool.\n\nA versatile algorithmic reverb with four classic spaces: plate, hall, chamber and room. It is designed to be the main reverb of a mix, from short ambience to long, lush tails. Predelay, which can sync to the tempo, separates the dry sound from the room; decay, size and diffusion shape the space, and damping, bass, early reflections and modulation fine-tune its colour. Low and high cut keep the reverb clean in the mix, width sets the stereo image, and freeze holds the tail indefinitely. Use a plate on vocals and snares, a hall for strings and pads, a chamber for a classic studio sound, a room to glue an arrangement together, or freeze for ambient beds.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_3",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "Vocal Plate"
+   ],
+   [
+    2,
+    "Bright Plate"
+   ],
+   [
+    3,
+    "Snare Plate"
+   ],
+   [
+    4,
+    "Dark Plate"
+   ],
+   [
+    5,
+    "Concert Hall"
+   ],
+   [
+    6,
+    "Vocal Hall"
+   ],
+   [
+    7,
+    "String Hall"
+   ],
+   [
+    8,
+    "Cathedral"
+   ],
+   [
+    9,
+    "Tempo Hall"
+   ],
+   [
+    10,
+    "Live Chamber"
+   ],
+   [
+    11,
+    "Vocal Chamber"
+   ],
+   [
+    12,
+    "Echo Chamber"
+   ],
+   [
+    13,
+    "Small Room"
+   ],
+   [
+    14,
+    "Drum Room"
+   ],
+   [
+    15,
+    "Wood Room"
+   ],
+   [
+    16,
+    "Ambience"
+   ],
+   [
+    17,
+    "Slap Room"
+   ],
+   [
+    18,
+    "Dark Space"
+   ],
+   [
+    19,
+    "Endless Wash"
+   ],
+   [
+    20,
+    "Shimmer Air"
+   ],
+   [
+    21,
+    "Mono Spring Box"
+   ],
+   [
+    22,
+    "Default Hall"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   6,
+   12,
+   17
+  ],
+  "midi": null
+ },
+ {
+  "id": "vari-mu",
+  "name": "Vari-Mu",
+  "type": "Tube compressor",
+  "by": "olosch",
+  "v": 1,
+  "file": "clips/vari-mu_v1.mp4",
+  "poster": "posters/vari-mu.jpg",
+  "dur": 15.2,
+  "caption": "Vari-Mu by olosch is now on Audiotool.\n\nA variable-mu tube compressor in the tradition of the big studio compressors of the 1950s and their modern mastering descendants. Its compression grows gently the harder you push it, which makes it smooth, warm and musical. Input and threshold set the amount, six time constants choose the attack and release behaviour, and a sidechain filter keeps the low end from pushing it. Linked, dual and mid/side modes give it mastering flexibility, a mix control allows parallel use, and two VU meters show gain reduction or output. Use it to glue a mix bus or master, to ride vocals, bass, piano and acoustic guitar smoothly, or to squash a drum bus for warmth.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_4",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "Bus Glue"
+   ],
+   [
+    2,
+    "Bus Gentle Ride"
+   ],
+   [
+    3,
+    "Drum Bus Squash"
+   ],
+   [
+    4,
+    "Vocal Level"
+   ],
+   [
+    5,
+    "Vocal Upfront"
+   ],
+   [
+    6,
+    "Vocal Smooth"
+   ],
+   [
+    7,
+    "Bass Even"
+   ],
+   [
+    8,
+    "Acoustic Guitar"
+   ],
+   [
+    9,
+    "Piano Ride"
+   ],
+   [
+    10,
+    "Master Glue"
+   ],
+   [
+    11,
+    "Master Lat/Vert"
+   ],
+   [
+    12,
+    "Master Dual Ride"
+   ],
+   [
+    13,
+    "Tube Warmth"
+   ],
+   [
+    14,
+    "Broadcast Limit"
+   ],
+   [
+    15,
+    "Init"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   4,
+   8,
+   12
+  ],
+  "midi": null
+ },
+ {
+  "id": "vocal-rider",
+  "name": "Vocal Rider",
+  "type": "Vocal level rider",
+  "by": "olosch",
+  "v": 1,
+  "file": "clips/vocal-rider_v1.mp4",
+  "poster": "posters/vocal-rider.jpg",
+  "dur": 15.2,
+  "caption": "Vocal Rider by olosch is now on Audiotool.\n\nAn automatic level rider that does what an engineer does with a fader: it turns a vocal up when it gets quiet and down when it gets loud, before any compressor touches it. The result is an even level that still sounds natural. Set a target level and how far it may boost or cut, choose a speed from speech to fast, and let the gate keep breaths and noise from being pushed up. Lookahead lets it move just before the change, and the music control relates the vocal level to the backing track.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_2",
+  "sweep": false,
+  "fx": true,
+  "presets_all": [
+   [
+    1,
+    "Pop Lead Vocal"
+   ],
+   [
+    2,
+    "Ballad Lead"
+   ],
+   [
+    3,
+    "Rap Verse"
+   ],
+   [
+    4,
+    "Backing Vocals"
+   ],
+   [
+    5,
+    "Choir Pad"
+   ],
+   [
+    6,
+    "Podcast Host"
+   ],
+   [
+    7,
+    "Two-Mic Interview"
+   ],
+   [
+    8,
+    "Audiobook Narrator"
+   ],
+   [
+    9,
+    "Punchy Voice-Over"
+   ],
+   [
+    10,
+    "Field Recording"
+   ],
+   [
+    11,
+    "Acoustic Guitar"
+   ],
+   [
+    12,
+    "Even Bass Line"
+   ],
+   [
+    13,
+    "Brass Section"
+   ],
+   [
+    14,
+    "Gentle Leveler"
+   ],
+   [
+    15,
+    "Default Rider"
+   ]
+  ],
+  "presets_picked": [
+   1,
+   4,
+   8,
+   12
+  ],
+  "midi": null
+ },
+ {
+  "id": "stompinski-ii-v0-2-2",
+  "name": "STOMPINSKI II",
+  "type": "Pedalboard",
+  "by": "Snadbrugen",
+  "v": 1,
+  "file": "clips/stompinski-ii-v0-2-2_v1.mp4",
+  "poster": "posters/stompinski-ii-v0-2-2.jpg",
+  "dur": 15.2,
+  "caption": "STOMPINSKI II by Snadbrugen is now on Audiotool.\n\nThe dry brother of STOMPINSKI: seven pedals for shaping and wrecking your sound. DIST, CRUSH, FILTER, EQ, PITCH, TRANS and LOFI. FILTER goes from smooth sweeps to screaming resonance, with a one-knob DJ mode. PITCH shifts up or down by two octaves.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_1",
+  "sweep": true,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
+  "midi": null
+ },
+ {
+  "id": "stompinski-pedalboard-fx",
+  "name": "STOMPINSKI",
+  "type": "Pedalboard",
+  "by": "Snadbrugen",
+  "v": 1,
+  "file": "clips/stompinski-pedalboard-fx_v1.mp4",
+  "poster": "posters/stompinski-pedalboard-fx.jpg",
+  "dur": 15.2,
+  "caption": "STOMPINSKI by Snadbrugen is now on Audiotool.\n\nFive stomp boxes in one row, built from the BRACHINSKI effects: ROBO, MOD, RESONATOR, DELAY and IR VERB. Drag the pedals to change the chain order, kick each one on or off with its footswitch and run every pedal as insert or send. MOD brings seven classic modulations from chorus to Uni-Vibe, the RESONATOR plays a chord you pick on its keyboard, the DELAY syncs to the song with dirt, wobble and ping pong.\n\nFind all NXS devices at audiotool.com/a-plugins\n\n#audiotool #nxs #musicproduction #audioeffects",
+  "loop": "vp_5",
+  "sweep": true,
+  "fx": true,
+  "presets_all": [],
+  "presets_picked": [],
   "midi": null
  }
 ]

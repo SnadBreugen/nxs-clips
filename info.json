@@ -491,5 +491,20 @@
   "name": "Speaker Wreck",
   "type": "Speaker distortion",
   "by": "olosch"
+ },
+ "vocal-rider": {
+  "name": "Vocal Rider",
+  "type": "Vocal level rider",
+  "by": "olosch"
+ },
+ "stompinski-ii-v0-2-2": {
+  "name": "STOMPINSKI II",
+  "type": "Pedalboard",
+  "by": "sandburgen"
+ },
+ "stompinski-pedalboard-fx": {
+  "name": "STOMPINSKI",
+  "type": "Pedalboard",
+  "by": "sandburgen"
  }
 }
