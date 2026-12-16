@@ -1,0 +1,65 @@
+"""thumb2.py <device> <name> <by> <out.jpg> [x=0.0] [shot.png]
+Thumbnail 1080x1920 im neuen Stil (ab 16.12.): Device-UI vollflaechig, nur ein kleiner
+Block unten links in Studio-Schwarz mit "NXS DEVICES", Name und "by <Bauer>".
+Macht einen scharfen Screenshot der Device-Seite (a-plugins lokal auf APLUGINS_PORT, Standard 8095)
+und schneidet daraus einen 9:16-Ausschnitt ueber die volle Device-Hoehe.
+x = Lage des Ausschnitts von 0 (ganz links) bis 1 (ganz rechts).
+shot.png (optional): vorhandenen Screenshot nehmen statt neu aufzunehmen."""
+import asyncio, os, sys
+from PIL import Image, ImageDraw, ImageFont
+
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts')
+EB, SM = os.path.join(R, 'ESBuild-Bold.otf'), os.path.join(R, 'sometype-mono-latin-400-normal.woff')
+BLK, CY, W, G = (18, 19, 22), (40, 229, 255), (255, 255, 255), (170, 170, 175)
+PORT = os.environ.get('APLUGINS_PORT', '8095')
+
+
+async def shoot(dev, path):
+    from playwright.async_api import async_playwright
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        pg = await b.new_page(viewport={'width': 1440, 'height': 1300}, device_scale_factor=4)
+        await pg.goto(f'http://127.0.0.1:{PORT}/{dev}/')
+        await pg.wait_for_timeout(6000)
+        box = await pg.locator('.player-box').first.bounding_box()
+        await pg.screenshot(path=path, clip=box)
+        await b.close()
+
+
+def main(dev, name, by, out, x='0', shot=None):
+    if not shot:
+        shot = out + '.shot.png'
+        asyncio.run(shoot(dev, shot))
+    im = Image.open(shot).convert('RGB')
+    cw = round(im.height * 1080 / 1920)
+    if cw <= im.width:
+        x0 = round((im.width - cw) * float(x))
+        crop = im.crop((x0, 0, x0 + cw, im.height))
+    else:  # schmales Device: volle Breite, Hoehe passend
+        ch = round(im.width * 1920 / 1080)
+        y0 = max(0, (im.height - ch) // 2)
+        crop = im.crop((0, y0, im.width, y0 + ch))
+    bg = crop.resize((1080, 1920), Image.LANCZOS)
+    d = ImageDraw.Draw(bg)
+    pad, x = 44, 60
+    fs = 150
+    while d.textlength(name, font=ImageFont.truetype(EB, fs)) > 1080 - 2 * x - 2 * pad + 40:
+        fs -= 5
+    fT, fL, fB = ImageFont.truetype(EB, fs), ImageFont.truetype(SM, 40), ImageFont.truetype(SM, 44)
+    tw = d.textlength(name, font=fT)
+    bw = max(tw, d.textlength('by ' + by, font=fB), d.textlength('NXS DEVICES', font=fL)) + 2 * pad
+    y_top = 1300
+    y_lab = y_top + pad
+    y_name = y_lab + 40 + 26
+    y_by = y_name + round(fs * 0.82)
+    y_bot = y_by + 44 + pad
+    d.rectangle((x - pad, y_top, x - pad + bw, y_bot), fill=BLK)
+    d.text((x, y_lab), 'NXS DEVICES', font=fL, fill=CY)
+    d.text((x, y_name - round(fs * 0.12)), name, font=fT, fill=W)
+    d.text((x, y_by), 'by ' + by, font=fB, fill=G)
+    bg.save(out, quality=92)
+    print(out, f'Block y {y_top}-{y_bot}')
+
+
+if __name__ == '__main__':
+    main(*sys.argv[1:])
