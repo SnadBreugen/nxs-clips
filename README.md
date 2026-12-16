@@ -54,6 +54,14 @@ Quelltext: `gapp/Code.gs` und `gapp/Index.html` (Apps-Script-Projekt von Snad). 
 
 `drive_sync.py` verbindet die Pipeline mit der Seite. Der Katalog im Repo (`gapp/nxs-catalog.json`) ist die maßgebliche Kopie, nur die Pipeline schreibt ihn. Ablauf: `prep` (Render-Wünsche aus nxs-review.json übernehmen, FORCE-Liste), `daily.py`, `build` (Drive-Kopien unter 2,9 MB, Upload-Liste), Upload per Drive-Connector, `finalize` (neuer Katalog, alte Datei-IDs zum Wegwerfen). Details im Kopf von drive_sync.py.
 
+## Thumbnails und Captions für approvte Clips (ab 16.12.2026)
+
+Zu jedem approvten Clip legt der tägliche Lauf ein Thumbnail und eine Caption-Datei für Instagram, TikTok und YouTube in den Ordner Approved (`extras.py`, Ablauf im Kopf der Datei, Stand in `gapp/extras.json`).
+
+- Thumbnail (`thumb2.py`): Device-UI vollflächig (scharfer Screenshot der Device-Seite, 9:16-Ausschnitt an der farbigsten Stelle). Unten links ein Feld in der Akzentfarbe des Devices, y 1320 bis 1563 (im 3:4- und 4:5-Bereich): Name groß in ES Build Bold (schwarz), darunter "by <Bauer>" in Sometype Mono (weiß, bei hellen Farben schwarz), "NXS DEVICES" klein (28) schwarz direkt unten rechts an der Kante. Vorlage: Nitida_Organ_v1_thumb.jpg.
+- Captions: Instagram mit "Link in bio.", TikTok ohne, YouTube mit Titel "<Name> by <Bauer> | New on Audiotool" und Links auf https://www.audiotool.com/nxs-plugins/<id>/ und https://www.audiotool.com/a-plugins/.
+- Clips, die schon vor dem 16.12. approved waren, stehen als `legacy` in `gapp/extras.json` und bleiben unverändert.
+
 ## Captions
 
 Die Caption eines Clips besteht nur aus festen Bausteinen (Name, "by" Anzeigename, Link, Hashtags) und der Originalbeschreibung des Bauers aus `a-plugins/scripts/catalog.json` (Feld `description`, kommt von Audiotool), 1:1 übernommen. Nicht der Seitentext `<p class="lede">` von a-plugins, der ist umgeschrieben. Kein selbst formulierter Text. Fehlt die Beschreibung, bleibt die Caption ohne Beschreibung und der Lauf meldet es. `daily.py` setzt die Captions bei jedem Lauf neu. Snad braucht die Texte immer für Instagram (mit "link in bio"), TikTok (ohne) und YouTube (Titel plus Beschreibung mit Link zur Device-Seite).

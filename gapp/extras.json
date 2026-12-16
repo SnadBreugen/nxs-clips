@@ -1,0 +1,88 @@
+{
+ "3d-dimension": {
+  "legacy": true
+ },
+ "atlas": {
+  "legacy": true
+ },
+ "aurora": {
+  "legacy": true
+ },
+ "bside": {
+  "legacy": true
+ },
+ "cascade": {
+  "legacy": true
+ },
+ "caticom": {
+  "legacy": true
+ },
+ "cents": {
+  "legacy": true
+ },
+ "dome": {
+  "legacy": true
+ },
+ "duckott": {
+  "legacy": true
+ },
+ "electric-guitar": {
+  "legacy": true
+ },
+ "hum": {
+  "legacy": true
+ },
+ "larynx": {
+  "legacy": true
+ },
+ "lmdrum": {
+  "legacy": true
+ },
+ "mf-12-phaser": {
+  "legacy": true
+ },
+ "model-ac-1984": {
+  "legacy": true
+ },
+ "nitida-keys": {
+  "legacy": true
+ },
+ "nitida-organ": {
+  "captions": "1S6ilphfBwTo1BP6XVQhL6PWU--ZPfC7I",
+  "thumb": "1yO-zWs6djXOPIPyVaGvxPku5zcwKxSqE",
+  "v": 1
+ },
+ "nitidawt": {
+  "legacy": true
+ },
+ "nxs-synth": {
+  "legacy": true
+ },
+ "nyan": {
+  "legacy": true
+ },
+ "octaver": {
+  "legacy": true
+ },
+ "opal": {
+  "legacy": true
+ },
+ "quack": {
+  "legacy": true
+ },
+ "reese": {
+  "legacy": true
+ },
+ "sid": {
+  "legacy": true
+ },
+ "tape": {
+  "legacy": true
+ },
+ "vocoder": {
+  "legacy": true
+ },
+ "xystereo": {
+  "legacy": true
+ }
+}
