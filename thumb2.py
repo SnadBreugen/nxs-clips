@@ -46,7 +46,7 @@ def main(dev, name, by, out, x='0', shot=None):
     fs = 150
     while d.textlength(name, font=ImageFont.truetype(EB, fs)) > 1080 - 2 * x - 2 * pad + 40:
         fs -= 5
-    fT, fL, fB = ImageFont.truetype(EB, fs), ImageFont.truetype(SM, 40), ImageFont.truetype(SM, 44)
+    fT, fL, fB = ImageFont.truetype(EB, fs), ImageFont.truetype(SM, 28), ImageFont.truetype(SM, 44)
     tw = d.textlength(name, font=fT)
     lw = d.textlength('NXS DEVICES', font=fL)
     bw = max(tw, d.textlength('by ' + by, font=fB) + lw + 40) + 2 * pad
@@ -60,7 +60,8 @@ def main(dev, name, by, out, x='0', shot=None):
     d.rectangle((x - pad, y_top, x - pad + bw, y_bot), fill=acc)
     d.text((x, y_name - round(fs * 0.12)), name, font=fT, fill=(0, 0, 0))
     d.text((x, y_by), 'by ' + by, font=fB, fill=W)
-    d.text((x - pad + bw - 28 - lw, y_bot - 28 - 40), 'NXS DEVICES', font=fL, fill=(0, 0, 0))
+    bb = d.textbbox((0, 0), 'NXS DEVICES', font=fL)
+    d.text((x - pad + bw - 14 - bb[2], y_bot - 10 - bb[3]), 'NXS DEVICES', font=fL, fill=(0, 0, 0))
     bg.save(out, quality=92)
     print(out, f'Block y {y_top}-{y_bot}')
 
