@@ -1,6 +1,7 @@
 """thumb2.py <device> <name> <by> <out.jpg> [x=0.0] [shot.png]
 Thumbnail 1080x1920 im neuen Stil (ab 16.12.): Device-UI vollflaechig, nur ein kleiner
-Block unten links in Studio-Schwarz mit "NXS DEVICES", Name und "by <Bauer>".
+Block unten links in der Akzentfarbe des Devices (ACCENT=r,g,b, Standard Rot 215,24,31):
+Name schwarz, "by <Bauer>" weiss darunter, "NXS DEVICES" schwarz unten rechts im Block.
 Macht einen scharfen Screenshot der Device-Seite (a-plugins lokal auf APLUGINS_PORT, Standard 8095)
 und schneidet daraus einen 9:16-Ausschnitt ueber die volle Device-Hoehe.
 x = Lage des Ausschnitts von 0 (ganz links) bis 1 (ganz rechts).
@@ -47,16 +48,19 @@ def main(dev, name, by, out, x='0', shot=None):
         fs -= 5
     fT, fL, fB = ImageFont.truetype(EB, fs), ImageFont.truetype(SM, 40), ImageFont.truetype(SM, 44)
     tw = d.textlength(name, font=fT)
-    bw = max(tw, d.textlength('by ' + by, font=fB), d.textlength('NXS DEVICES', font=fL)) + 2 * pad
-    y_top = 1300
-    y_lab = y_top + pad
-    y_name = y_lab + 40 + 26
-    y_by = y_name + round(fs * 0.82)
+    lw = d.textlength('NXS DEVICES', font=fL)
+    bw = max(tw, d.textlength('by ' + by, font=fB) + lw + 40) + 2 * pad
+    # Block in der Akzentfarbe des Devices (ACCENT=r,g,b), Name schwarz, "by" weiss direkt darunter,
+    # "NXS DEVICES" schwarz unten rechts in der Ecke des Blocks
+    acc = tuple(int(v) for v in os.environ.get('ACCENT', '215,24,31').split(','))
+    y_top = 1320
+    y_name = y_top + pad
+    y_by = y_name + round(fs * 0.74)
     y_bot = y_by + 44 + pad
-    d.rectangle((x - pad, y_top, x - pad + bw, y_bot), fill=BLK)
-    d.text((x, y_lab), 'NXS DEVICES', font=fL, fill=CY)
-    d.text((x, y_name - round(fs * 0.12)), name, font=fT, fill=W)
-    d.text((x, y_by), 'by ' + by, font=fB, fill=G)
+    d.rectangle((x - pad, y_top, x - pad + bw, y_bot), fill=acc)
+    d.text((x, y_name - round(fs * 0.12)), name, font=fT, fill=(0, 0, 0))
+    d.text((x, y_by), 'by ' + by, font=fB, fill=W)
+    d.text((x - pad + bw - 28 - lw, y_bot - 28 - 40), 'NXS DEVICES', font=fL, fill=(0, 0, 0))
     bg.save(out, quality=92)
     print(out, f'Block y {y_top}-{y_bot}')
 
