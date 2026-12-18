@@ -1,8 +1,9 @@
 """cut_rec.py: NXS-Clip aus einer Bildschirmaufnahme von Snad (Device im Audiotool-Studio), im Stil von cut4.py.
 
-python3 cut_rec.py <aufnahme.mp4> <device-id> <t0> <t1> <out.mp4> [--box x0,y0,x1,y1] [--zoom x0,y0,x1,y1]
+python3 cut_rec.py <aufnahme.mp4> <device-id> <t0> <t1> <out.mp4> [--box x0,y0,x1,y1] [--zoom x0,y0,x1,y1] [--more a-b,c-d]
 
-t0..t1: ein durchgehendes Stueck der Aufnahme (Ton wird nicht geschnitten), danach haengt die
+t0..t1: ein durchgehendes Stueck der Aufnahme. --more haengt weitere Stuecke mit hartem Schnitt an
+(Ton mit kurzer Ueberblendung). Nur Stellen nehmen, an denen sich im Device etwas bewegt. Danach haengt die
 Karte "NXS DEVICES" (2,6 s, Ton laeuft darunter weiter und blendet aus).
 box: Device in der Aufnahme (1920x1080). zoom: Ausschnitt fuer die Nahaufnahme oben.
 Ablauf im Bild: ganzes Device gross (3 s), dann Nahaufnahme oben plus ganzes Device darunter, Name und "by".
@@ -32,13 +33,31 @@ INFO = json.load(open(os.path.join(ROOT, 'info.json')))[dev]
 sys.path.insert(0, ROOT)
 import authors
 BY = authors.display(INFO['by'])
-dur = t1 - t0 + CARD_T
+SEGS = [(t0, t1)]
+if '--more' in sys.argv:
+    SEGS += [tuple(float(v) for v in p.split('-')) for p in sys.argv[sys.argv.index('--more') + 1].split(',')]
+SEGS[-1] = (SEGS[-1][0], SEGS[-1][1] + CARD_T)  # Karte laeuft ueber das Ende des letzten Stuecks
+body = sum(b - a for a, b in SEGS) - CARD_T
+dur = body + CARD_T
 tmp = out + '.tmp'
 os.makedirs(tmp, exist_ok=True)
 
 # Ton
 raw = os.path.join(tmp, 'raw.wav'); wav = os.path.join(tmp, 'master.wav')
-subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', str(t0), '-t', str(dur), '-i', src, '-vn', '-ac', '2', '-ar', '48000', raw], check=True)
+XF = 0.12
+parts = []
+for j, (a, b) in enumerate(SEGS):
+    p = os.path.join(tmp, f'seg{j}.wav'); parts.append(p)
+    extra = XF if j < len(SEGS) - 1 else 0  # Ueberblendung frisst XF, darum etwas laenger
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', str(a), '-t', str(b - a + extra), '-i', src, '-vn', '-ac', '2', '-ar', '48000', p], check=True)
+if len(parts) == 1:
+    os.replace(parts[0], raw)
+else:
+    cmd = ['ffmpeg', '-loglevel', 'error', '-y'] + sum([['-i', p] for p in parts], [])
+    fc, last = '', '[0:a]'
+    for j in range(1, len(parts)):
+        o = f'[x{j}]'; fc += f'{last}[{j}:a]acrossfade=d={XF}:c1=tri:c2=tri{o};'; last = o
+    subprocess.run(cmd + ['-filter_complex', fc.rstrip(';'), '-map', last, raw], check=True)
 r = subprocess.run(['ffmpeg', '-hide_banner', '-i', raw, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
 I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1])
 gain = -13.6 - I
@@ -69,14 +88,24 @@ if not ZOOM:
     zw = int(bw * 0.6); zh = int(zw * 0.62)
     ZOOM = [BOX[0] + (bw - zw) // 2, BOX[1] + (bh - zh) // 2, BOX[0] + (bw + zw) // 2, BOX[1] + (bh + zh) // 2]
 
-rd = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-ss', str(t0), '-t', str(dur), '-i', src, '-vf', f'fps={FPS}',
-                       '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+def frames():
+    for a, b in SEGS:
+        p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-ss', str(a), '-t', str(b - a), '-i', src, '-vf', f'fps={FPS}',
+                              '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+        for _ in range(int(round((b - a) * FPS))):
+            yield p.stdout.read(1920 * 1080 * 3)
+        p.kill()
+    while True:
+        yield b''
+
+
+FR = frames()
 wr = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', str(FPS),
                        '-i', '-', '-i', wav, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-pix_fmt', 'yuv420p',
                        '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
 n = int(round(dur * FPS)); last = None
 for i in range(n):
-    buf = rd.stdout.read(1920 * 1080 * 3)
+    buf = next(FR)
     if len(buf) == 1920 * 1080 * 3:
         last = Image.frombuffer('RGB', (1920, 1080), buf)
     fr = last
@@ -96,11 +125,11 @@ for i in range(n):
     label(v, 60, min(top + z.height + 40 + full0.height, 1720) + 60)
     k = min(1, max(0, (t - INTRO) / 0.4))
     img = v0 if k == 0 else (v if k >= 1 else Image.blend(v0, v, k))
-    a = min(1, max(0, (t - (t1 - t0)) / 0.3))
+    a = min(1, max(0, (t - body) / 0.3))
     if a > 0:
         img = Image.blend(img, CARD_V, a)
     wr.stdin.write(img.tobytes())
-    if i in (int(INTRO * FPS) - 10, int(INTRO * FPS) + 60, int((t1 - t0) * 0.6 * FPS), n - 5):
+    if i in (int(INTRO * FPS) - 10, int(INTRO * FPS) + 60, int(body * 0.6 * FPS), n - 5):
         img.save(os.path.join(tmp, f'prev_{i:04d}.png'))
-wr.stdin.close(); wr.wait(); rd.kill()
+wr.stdin.close(); wr.wait()
 print('ok', out, round(dur, 2), 's')
