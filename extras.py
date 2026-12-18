@@ -32,10 +32,20 @@ def load(p, default):
         return default
 
 
+def orig_desc(d):
+    # Originalbeschreibung mit Zeilenumbruechen aus a-plugins (der Katalog-Caption fehlen sie)
+    c = load(os.path.join(APLUGINS, 'scripts', 'catalog.json'), {})
+    items = c if isinstance(c, list) else c.get('plugins', c)
+    for v in (items.values() if isinstance(items, dict) else items):
+        if isinstance(v, dict) and v.get('id') == d:
+            return (v.get('description') or '').strip()
+    return ''
+
+
 def captions(e):
     parts = e['caption'].split('\n\n')
     head, tags = parts[0], parts[-1]
-    desc = '\n\n'.join(p for p in parts[1:-1] if not p.startswith('Find all NXS devices'))
+    desc = orig_desc(e['id']) or '\n\n'.join(p for p in parts[1:-1] if not p.startswith('Find all NXS devices'))
     body = head + '\n\n' + (desc + '\n\n' if desc else '')
     url = f'https://www.audiotool.com/nxs-plugins/{e["id"]}/'
     return (f'INSTAGRAM\n\n{body}Find all NXS devices at audiotool.com/a-plugins. Link in bio.\n\n{tags}\n\n\n'

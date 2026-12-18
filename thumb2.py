@@ -4,7 +4,8 @@ Block unten links in der Akzentfarbe des Devices (ACCENT=r,g,b, Standard Rot 215
 Name schwarz, "by <Bauer>" weiss darunter, "NXS DEVICES" schwarz unten rechts im Block.
 Macht einen scharfen Screenshot der Device-Seite (a-plugins lokal auf APLUGINS_PORT, Standard 8095)
 und schneidet daraus einen 9:16-Ausschnitt ueber die volle Device-Hoehe.
-x = Lage des Ausschnitts von 0 (ganz links) bis 1 (ganz rechts), "auto" (Standard): die farbigste Stelle.
+x = Lage des Ausschnitts von 0 (ganz links) bis 1 (ganz rechts), "auto" (Standard): die farbigste Stelle,
+"fit": ganzes Device in voller Breite auf Device-Hintergrund (auto nimmt das bei fast quadratischen Devices).
 ACCENT nicht gesetzt: haeufigste kraeftige Farbe des Devices, sonst Rot.
 shot.png (optional): vorhandenen Screenshot nehmen statt neu aufzunehmen."""
 import asyncio, os, sys
@@ -60,20 +61,43 @@ def auto_accent(im):
     return tuple(int(v) for v in np.median(rgb, 0))
 
 
+def uniform_bg(im):
+    import numpy as np
+    a = np.asarray(im.resize((64, 64))).astype(int)
+    edge = np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]])
+    return np.abs(edge - edge.mean(0)).max() < 20
+
+
 def main(dev, name, by, out, x='auto', shot=None):
     if not shot:
         shot = out + '.shot.png'
         asyncio.run(shoot(dev, shot))
     im = Image.open(shot).convert('RGB')
     cw = round(im.height * 1080 / 1920)
-    if cw <= im.width:
+    if x == 'auto' and cw < 0.7 * im.width and uniform_bg(im):
+        x = 'fit'  # fast quadratisches Device mit glattem Hintergrund: ganz zeigen statt anschneiden
+    if x == 'fit':
+        # Device ganz in voller Breite (Rand auf den Inhalt gekuerzt), Hintergrund in Device-Farbe auffuellen,
+        # oberhalb des Textfelds senkrecht mittig
+        import numpy as np
+        g = np.asarray(im.convert('L')).astype(int)
+        m = abs(g - g[2, 2]) > 18
+        ys, xs = np.where(m)
+        x0, x1, y0, y1 = max(0, xs.min() - 40), min(im.width, xs.max() + 40), max(0, ys.min() - 40), min(im.height, ys.max() + 40)
+        dev_im = im.crop((x0, y0, x1, y1))
+        sc = min(1080 / dev_im.width, 1240 / dev_im.height)
+        dev_im = dev_im.resize((round(dev_im.width * sc), round(dev_im.height * sc)), Image.LANCZOS)
+        bg = Image.new('RGB', (1080, 1920), im.getpixel((2, 2)))
+        bg.paste(dev_im, ((1080 - dev_im.width) // 2, max(40, (1300 - dev_im.height) // 2)))
+    elif cw <= im.width:
         x0 = auto_x(im, cw) if x == 'auto' else round((im.width - cw) * float(x))
         crop = im.crop((x0, 0, x0 + cw, im.height))
     else:  # schmales Device: volle Breite, Hoehe passend
         ch = round(im.width * 1920 / 1080)
         y0 = max(0, (im.height - ch) // 2)
         crop = im.crop((0, y0, im.width, y0 + ch))
-    bg = crop.resize((1080, 1920), Image.LANCZOS)
+    if x != 'fit':
+        bg = crop.resize((1080, 1920), Image.LANCZOS)
     d = ImageDraw.Draw(bg)
     pad, x = 44, 60
     fs = 150
