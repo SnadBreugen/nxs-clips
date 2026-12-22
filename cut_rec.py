@@ -1,13 +1,13 @@
 """cut_rec.py: NXS-Clip aus einer Bildschirmaufnahme von Snad (Device im Audiotool-Studio), im Stil von cut4.py.
 
-python3 cut_rec.py <aufnahme.mp4> <device-id> <t0> <t1> <out.mp4> [--box x0,y0,x1,y1] [--zoom x0,y0,x1,y1] [--more a-b,c-d] [--nozoom]
+python3 cut_rec.py <aufnahme.mp4> <device-id> <t0> <t1> <out.mp4> [--box x0,y0,x1,y1] [--zoom x0,y0,x1,y1] [--more a-b,c-d] [--nozoom] [--fadein s]
 
 t0..t1: ein durchgehendes Stueck der Aufnahme. --more haengt weitere Stuecke mit hartem Schnitt an
 (Ton mit kurzer Ueberblendung). Nur Stellen nehmen, an denen sich im Device etwas bewegt. Danach haengt die
 Karte "NXS DEVICES" (2,6 s, Ton laeuft darunter weiter und blendet aus).
 box: Device in der Aufnahme (1920x1080). zoom: Ausschnitt fuer die Nahaufnahme oben.
 Ablauf im Bild: ganzes Device gross (3 s), dann Nahaufnahme oben plus ganzes Device darunter, Name und "by".
-Ton: statischer Gain auf -13,6 LUFS plus Limiter, wie level.py.
+Ton: wie die Pipeline, Stuecke auf gleiche Lautheit (level.py) und master.py, ohne zusaetzlichen Hall/Delay.
 """
 import json, os, subprocess, sys, re
 import numpy as np
@@ -29,6 +29,7 @@ def arg(name, default):
 src, dev, t0, t1, out = sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), sys.argv[5]
 BOX = arg('--box', [318, 172, 1447, 918])
 ZOOM = arg('--zoom', None)
+FADEIN = float(sys.argv[sys.argv.index('--fadein') + 1]) if '--fadein' in sys.argv else 0  # Sekunden, sanfter Einstieg
 NOZOOM = '--nozoom' in sys.argv  # kleine, fast quadratische Devices: die ganze Zeit nur das ganze Device gross
 INFO = json.load(open(os.path.join(ROOT, 'info.json')))[dev]
 sys.path.insert(0, ROOT)
@@ -59,13 +60,38 @@ else:
     for j in range(1, len(parts)):
         o = f'[x{j}]'; fc += f'{last}[{j}:a]acrossfade=d={XF}:c1=tri:c2=tri{o};'; last = o
     subprocess.run(cmd + ['-filter_complex', fc.rstrip(';'), '-map', last, raw], check=True)
-r = subprocess.run(['ffmpeg', '-hide_banner', '-i', raw, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
-I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1])
-gain = -13.6 - I
-subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', raw, '-af',
-                f'highpass=f=28,volume={gain:.2f}dB,alimiter=limit=0.89:level=false,afade=t=out:st={dur - 0.8:.2f}:d=0.8', wav], check=True)
+# Mastering wie in der Pipeline (level.py + master.py): Stuecke auf gleiche Lautheit, dann master()
+# ohne zusaetzlichen Hall/Delay (die Aufnahme hat schon Snads eigenen Raum), Ceiling -4 dB fuer AAC, Ausblenden.
+import numpy as np
+from master import master
+sr = 48000
+def readwav(p):
+    return np.frombuffer(subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', p, '-f', 'f32le', '-ac', '2', '-ar', str(sr), '-'],
+                                        capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).astype(np.float64)
+lv = []
+for j, (a, b) in enumerate(SEGS):
+    x = readwav(parts[j] if len(parts) > 1 else raw)[:int((min(b, a + (b - a) - (CARD_T if j == len(SEGS) - 1 else 0)) - a) * sr)]
+    lv.append(20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9))
+ref = float(np.median(lv))
+gains = [min(9, max(-6, ref - l)) for l in lv]
+y = readwav(raw)
+if len(SEGS) > 1:
+    g = np.ones(len(y)); pos = 0.0
+    for j, (a, b) in enumerate(SEGS):
+        i0 = int(max(0, pos - XF / 2) * sr) if j else 0
+        g[i0:] = 10 ** (gains[j] / 20)
+        pos += b - a
+    k = int(XF * sr); g = np.convolve(np.pad(g, (k, k), 'edge'), np.ones(k) / k, 'same')[k:-k]
+    y = y * g[:, None]
+y, L = master(y, sr, 120, 0, 0)
+fo = int(0.8 * sr); y[-fo:] *= np.linspace(1, 0, fo)[:, None]
+if FADEIN:
+    fi = int(FADEIN * sr); y[:fi] *= np.linspace(0, 1, fi)[:, None]
+y.astype(np.float32).tofile(os.path.join(tmp, 'm.f32'))
+subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'f32le', '-ar', str(sr), '-ac', '2', '-i', os.path.join(tmp, 'm.f32'), '-c:a', 'pcm_s24le', wav], check=True)
 r = subprocess.run(['ffmpeg', '-hide_banner', '-i', wav, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
-print('Ton: vorher', I, 'LUFS, Gain', round(gain, 1), 'dB, nachher', re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1], 'LUFS, Peak', re.findall(r'Peak:\s+(-?[\d.]+) dBFS', r)[-1])
+print('Ton: Stuecke dB', [round(v, 1) for v in lv], 'Ausgleich', [round(v, 1) for v in gains], 'nachher',
+      re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1], 'LUFS, Peak', re.findall(r'Peak:\s+(-?[\d.]+) dBFS', r)[-1])
 
 
 def label(img, x, y, hs=58, ss=30):
