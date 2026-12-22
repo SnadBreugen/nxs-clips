@@ -1,6 +1,6 @@
 """cut_rec.py: NXS-Clip aus einer Bildschirmaufnahme von Snad (Device im Audiotool-Studio), im Stil von cut4.py.
 
-python3 cut_rec.py <aufnahme.mp4> <device-id> <t0> <t1> <out.mp4> [--box x0,y0,x1,y1] [--zoom x0,y0,x1,y1] [--more a-b,c-d]
+python3 cut_rec.py <aufnahme.mp4> <device-id> <t0> <t1> <out.mp4> [--box x0,y0,x1,y1] [--zoom x0,y0,x1,y1] [--more a-b,c-d] [--nozoom]
 
 t0..t1: ein durchgehendes Stueck der Aufnahme. --more haengt weitere Stuecke mit hartem Schnitt an
 (Ton mit kurzer Ueberblendung). Nur Stellen nehmen, an denen sich im Device etwas bewegt. Danach haengt die
@@ -29,6 +29,7 @@ def arg(name, default):
 src, dev, t0, t1, out = sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), sys.argv[5]
 BOX = arg('--box', [318, 172, 1447, 918])
 ZOOM = arg('--zoom', None)
+NOZOOM = '--nozoom' in sys.argv  # kleine, fast quadratische Devices: die ganze Zeit nur das ganze Device gross
 INFO = json.load(open(os.path.join(ROOT, 'info.json')))[dev]
 sys.path.insert(0, ROOT)
 import authors
@@ -123,7 +124,7 @@ for i in range(n):
     top = max(60, (1920 - z.height - 40 - full0.height - 190) // 2)
     v.paste(z, (0, top)); v.paste(full0, (0, top + z.height + 40))
     label(v, 60, min(top + z.height + 40 + full0.height, 1720) + 60)
-    k = min(1, max(0, (t - INTRO) / 0.4))
+    k = 0 if NOZOOM else min(1, max(0, (t - INTRO) / 0.4))
     img = v0 if k == 0 else (v if k >= 1 else Image.blend(v0, v, k))
     a = min(1, max(0, (t - body) / 0.3))
     if a > 0:
