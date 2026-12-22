@@ -74,8 +74,8 @@ def main(dev, name, by, out, x='auto', shot=None):
         asyncio.run(shoot(dev, shot))
     im = Image.open(shot).convert('RGB')
     cw = round(im.height * 1080 / 1920)
-    if x == 'auto' and cw < 0.7 * im.width and uniform_bg(im):
-        x = 'fit'  # fast quadratisches Device mit glattem Hintergrund: ganz zeigen statt anschneiden
+    if x == 'auto' and im.width / im.height < 1.3:
+        x = 'fit'  # fast quadratisches Device: ganz zeigen statt anschneiden
     if x == 'fit':
         # Device ganz in voller Breite (Rand auf den Inhalt gekuerzt), Hintergrund in Device-Farbe auffuellen,
         # oberhalb des Textfelds senkrecht mittig
