@@ -1,6 +1,7 @@
 """cut_rec.py: NXS-Clip aus einer Bildschirmaufnahme von Snad (Device im Audiotool-Studio), im Stil von cut4.py.
 
-python3 cut_rec.py <aufnahme.mp4> <device-id> <t0> <t1> <out.mp4> [--box x0,y0,x1,y1] [--zoom x0,y0,x1,y1] [--more a-b,c-d] [--nozoom] [--fadein s]
+python3 cut_rec.py <aufnahme.mp4> <device-id> <t0> <t1> <out.mp4> [--box x0,y0,x1,y1] [--zoom x0,y0,x1,y1] [--more a-b,c-d] [--nozoom] [--fadein s] [--new]
+Ohne --new: Plugin ist schon laenger auf der Plugin-Seite, Karte sagt 'Free on Audiotool' statt 'New on Audiotool'.
 
 t0..t1: ein durchgehendes Stueck der Aufnahme. --more haengt weitere Stuecke mit hartem Schnitt an
 (Ton mit kurzer Ueberblendung). Nur Stellen nehmen, an denen sich im Device etwas bewegt. Danach haengt die
@@ -30,6 +31,8 @@ src, dev, t0, t1, out = sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.
 BOX = arg('--box', [318, 172, 1447, 918])
 ZOOM = arg('--zoom', None)
 FADEIN = float(sys.argv[sys.argv.index('--fadein') + 1]) if '--fadein' in sys.argv else 0  # Sekunden, sanfter Einstieg
+NEW = '--new' in sys.argv  # nur fuer Plugins, die gerade neu rausgekommen sind
+CARD_SUB = 'New on Audiotool' if NEW else 'Free on Audiotool'
 NOZOOM = '--nozoom' in sys.argv  # kleine, fast quadratische Devices: die ganze Zeit nur das ganze Device gross
 INFO = json.load(open(os.path.join(ROOT, 'info.json')))[dev]
 sys.path.insert(0, ROOT)
@@ -104,7 +107,7 @@ def card(w, h):
     im = Image.new('RGB', (w, h), BG); d = ImageDraw.Draw(im)
     s = w / 1080; x = int(80 * s); y = int(h * 0.36)
     d.text((x, y), 'NXS DEVICES', font=ImageFont.truetype(EB, int(150 * s)), fill=(240, 240, 240))
-    d.text((x + 4, y + int(185 * s)), 'New on Audiotool', font=ImageFont.truetype(ER, int(64 * s)), fill=(240, 240, 240))
+    d.text((x + 4, y + int(185 * s)), CARD_SUB, font=ImageFont.truetype(ER, int(64 * s)), fill=(240, 240, 240))
     d.text((x + 4, y + int(300 * s)), 'audiotool.com/a-plugins', font=ImageFont.truetype(SM, int(44 * s)), fill=CY)
     return im
 

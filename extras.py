@@ -42,15 +42,18 @@ def orig_desc(d):
     return ''
 
 
-def captions(e):
+def captions(e, new=True):
+    # new=False: Plugin ist schon laenger auf der Plugin-Seite, kein 'is now on' / 'New on'
     parts = e['caption'].split('\n\n')
     head, tags = parts[0], parts[-1]
+    if not new:
+        head = f'{e["name"]} by {e["by"]}, free on Audiotool.'
     desc = orig_desc(e['id']) or '\n\n'.join(p for p in parts[1:-1] if not p.startswith('Find all NXS devices'))
     body = head + '\n\n' + (desc + '\n\n' if desc else '')
     url = f'https://www.audiotool.com/nxs-plugins/{e["id"]}/'
     return (f'INSTAGRAM\n\n{body}Find all NXS devices at audiotool.com/a-plugins. Link in bio.\n\n{tags}\n\n\n'
             f'TIKTOK\n\n{body}Find all NXS devices at audiotool.com/a-plugins\n\n{tags}\n\n\n'
-            f'YOUTUBE\n\nTitle:\n{e["name"]} by {e["by"]} | New on Audiotool\n\nDescription:\n{body}'
+            f'YOUTUBE\n\nTitle:\n{e["name"]} by {e["by"]} | ' + ('New on Audiotool' if new else 'Free on Audiotool') + f'\n\nDescription:\n{body}'
             f'{e["name"]}: {url}\nAll NXS devices: https://www.audiotool.com/a-plugins/\n\n{tags}\n')
 
 
